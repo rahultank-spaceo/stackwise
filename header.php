@@ -34,11 +34,12 @@
             <?php if ( has_custom_logo() ) : ?>
                 <?php the_custom_logo(); ?>
             <?php else : ?>
-                <h1 class="site-title">
+                <?php // The page's own h1 is in the content area, so the site title is a paragraph. ?>
+                <p class="site-title">
                     <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-                        <span class="sw-bracket">&lt;</span><?php bloginfo( 'name' ); ?><span class="sw-bracket">/&gt;</span>
+                        <span class="sw-bracket" aria-hidden="true">&lt;</span><?php bloginfo( 'name' ); ?><span class="sw-bracket" aria-hidden="true">/&gt;</span>
                     </a>
-                </h1>
+                </p>
             <?php endif; ?>
 
             <?php

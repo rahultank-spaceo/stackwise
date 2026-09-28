@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-28T10:46:28+00:00\n"
+"POT-Creation-Date: 2026-09-28T11:09:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackwise\n"
@@ -105,7 +105,7 @@ msgstr ""
 
 #: functions.php:55
 #: functions.php:349
-#: header.php:52
+#: header.php:53
 msgid "Primary Menu"
 msgstr ""
 
@@ -175,11 +175,11 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: header.php:54
+#: header.php:55
 msgid "Menu"
 msgstr ""
 
-#: header.php:72
+#: header.php:73
 msgid "Toggle dark/light mode"
 msgstr ""
 
@@ -188,7 +188,7 @@ msgid "Patterns for the Stackwise developer portfolio theme."
 msgstr ""
 
 #: inc/block-patterns.php:33
-#: inc/customizer.php:87
+#: inc/customizer.php:86
 msgid "Hero Section"
 msgstr ""
 
@@ -212,267 +212,335 @@ msgstr ""
 msgid "A 3-column grid listing technical skills grouped by category."
 msgstr ""
 
+#: inc/block-patterns.php:107
+msgid "Frontend"
+msgstr ""
+
 #: inc/block-patterns.php:108
+msgid "React and Next.js"
+msgstr ""
+
+#: inc/block-patterns.php:108
+msgid "TypeScript"
+msgstr ""
+
+#: inc/block-patterns.php:108
+msgid "CSS and Tailwind"
+msgstr ""
+
+#: inc/block-patterns.php:108
+msgid "Accessible HTML"
+msgstr ""
+
+#: inc/block-patterns.php:111
+msgid "Backend"
+msgstr ""
+
+#: inc/block-patterns.php:112
+msgid "PHP and WordPress"
+msgstr ""
+
+#: inc/block-patterns.php:112
+msgid "Node.js"
+msgstr ""
+
+#: inc/block-patterns.php:112
+msgid "REST and GraphQL APIs"
+msgstr ""
+
+#: inc/block-patterns.php:112
+msgid "MySQL"
+msgstr ""
+
+#: inc/block-patterns.php:115
+msgid "Tools"
+msgstr ""
+
+#: inc/block-patterns.php:116
+msgid "Git and GitHub"
+msgstr ""
+
+#: inc/block-patterns.php:116
+msgid "Docker"
+msgstr ""
+
+#: inc/block-patterns.php:116
+msgid "CI/CD"
+msgstr ""
+
+#: inc/block-patterns.php:116
+msgid "Linux"
+msgstr ""
+
+#: inc/block-patterns.php:135
+msgid "Skills Columns"
+msgstr ""
+
+#: inc/block-patterns.php:136
+msgid "Three cards of skills grouped by area, without a section heading."
+msgstr ""
+
+#: inc/block-patterns.php:148
 msgid "Experience Timeline Item"
 msgstr ""
 
-#: inc/block-patterns.php:109
+#: inc/block-patterns.php:149
 msgid "A single timeline entry with date, role, company, and description."
 msgstr ""
 
-#: inc/block-patterns.php:126
+#: inc/block-patterns.php:166
 msgid "Call to Action"
 msgstr ""
 
-#: inc/block-patterns.php:127
+#: inc/block-patterns.php:167
 msgid "A centered call-to-action block with headline and a button."
 msgstr ""
 
-#: inc/block-patterns.php:145
+#: inc/block-patterns.php:185
 msgid "Code Showcase"
 msgstr ""
 
-#: inc/block-patterns.php:146
+#: inc/block-patterns.php:186
 msgid "A two-column layout with explanatory text alongside a code block."
 msgstr ""
 
-#: inc/block-patterns.php:170
+#: inc/block-patterns.php:210
 msgid "Testimonial"
 msgstr ""
 
-#: inc/block-patterns.php:171
+#: inc/block-patterns.php:211
 msgid "A blockquote-style testimonial with attribution."
 msgstr ""
 
-#: inc/block-patterns.php:196
+#: inc/block-patterns.php:236
 msgid "Outline"
 msgstr ""
 
-#: inc/block-patterns.php:205
+#: inc/block-patterns.php:245
 msgid "Terminal"
 msgstr ""
 
-#: inc/block-patterns.php:214
+#: inc/block-patterns.php:254
 msgid "Card"
 msgstr ""
 
-#: inc/block-patterns.php:223
+#: inc/block-patterns.php:263
 msgid "Accent Border"
 msgstr ""
 
-#: inc/customizer.php:42
+#: inc/customizer.php:41
 msgid "Theme Options"
 msgstr ""
 
-#: inc/customizer.php:43
+#: inc/customizer.php:42
 msgid "Customize the Stackwise theme settings."
 msgstr ""
 
-#: inc/customizer.php:54
+#: inc/customizer.php:53
 msgid "Theme Colors"
 msgstr ""
 
-#: inc/customizer.php:75
+#: inc/customizer.php:74
 msgid "Accent Color"
 msgstr ""
 
-#: inc/customizer.php:105
+#: inc/customizer.php:104
 msgid "Show Hero Section"
 msgstr ""
 
-#: inc/customizer.php:115
+#: inc/customizer.php:114
 #: template-parts/homepage/hero.php:10
 msgid "Hello, I'm"
 msgstr ""
 
-#: inc/customizer.php:123
+#: inc/customizer.php:122
 msgid "Greeting Text"
 msgstr ""
 
-#: inc/customizer.php:141
+#: inc/customizer.php:140
 msgid "Your Name"
 msgstr ""
 
-#: inc/customizer.php:151
+#: inc/customizer.php:150
 #: template-parts/homepage/hero.php:12
 msgid "Full Stack Developer"
 msgstr ""
 
-#: inc/customizer.php:159
+#: inc/customizer.php:158
 msgid "Subtitle / Job Title"
 msgstr ""
 
-#: inc/customizer.php:177
+#: inc/customizer.php:176
 msgid "Enable Typing Effect"
 msgstr ""
 
-#: inc/customizer.php:195
+#: inc/customizer.php:194
 msgid "Typing Text (one per line)"
 msgstr ""
 
-#: inc/customizer.php:198
+#: inc/customizer.php:197
 msgid "Enter each text on a new line."
 msgstr ""
 
-#: inc/customizer.php:206
+#: inc/customizer.php:205
 #: template-parts/homepage/hero.php:13
 msgid "I build things for the web. Passionate about creating elegant solutions to complex problems."
 msgstr ""
 
-#: inc/customizer.php:214
+#: inc/customizer.php:213
 msgid "Description"
 msgstr ""
 
-#: inc/customizer.php:224
+#: inc/customizer.php:223
 #: template-parts/homepage/hero.php:14
 msgid "Read the Blog"
 msgstr ""
 
-#: inc/customizer.php:232
+#: inc/customizer.php:231
 msgid "Primary Button Text"
 msgstr ""
 
-#: inc/customizer.php:250
+#: inc/customizer.php:249
 msgid "Primary Button URL"
 msgstr ""
 
-#: inc/customizer.php:251
+#: inc/customizer.php:250
 msgid "Leave blank to link to your posts page."
 msgstr ""
 
-#: inc/customizer.php:261
+#: inc/customizer.php:260
 #: template-parts/homepage/hero.php:16
 msgid "Download CV"
 msgstr ""
 
-#: inc/customizer.php:269
+#: inc/customizer.php:268
 msgid "Secondary Button Text"
 msgstr ""
 
-#: inc/customizer.php:287
+#: inc/customizer.php:286
 msgid "Secondary Button URL"
 msgstr ""
 
-#: inc/customizer.php:288
+#: inc/customizer.php:287
 msgid "Leave blank to hide this button."
 msgstr ""
 
-#: inc/customizer.php:303
+#: inc/customizer.php:302
 msgid "Front Page Sections"
 msgstr ""
 
-#: inc/customizer.php:304
+#: inc/customizer.php:303
 msgid "Choose a page or category for each section. A section is hidden when nothing is selected. These sections appear when Settings > Reading shows a static front page."
 msgstr ""
 
-#: inc/customizer.php:311
+#: inc/customizer.php:310
 msgid "About Section: Page"
 msgstr ""
 
-#: inc/customizer.php:312
+#: inc/customizer.php:311
 msgid "Services / Skills Section: Page"
 msgstr ""
 
-#: inc/customizer.php:313
+#: inc/customizer.php:312
 msgid "Contact Section: Page"
 msgstr ""
 
-#: inc/customizer.php:348
+#: inc/customizer.php:347
 msgid "Contact Section: Email Address"
 msgstr ""
 
-#: inc/customizer.php:349
+#: inc/customizer.php:348
 msgid "Optional. Shown as a button in the Contact section. Your social links are shown there too."
 msgstr ""
 
-#: inc/customizer.php:356
+#: inc/customizer.php:355
 msgid "&mdash; Select &mdash;"
 msgstr ""
 
-#: inc/customizer.php:372
+#: inc/customizer.php:371
 msgid "Projects Section: Category"
 msgstr ""
 
-#: inc/customizer.php:373
+#: inc/customizer.php:372
 msgid "Posts from this category are shown as project cards."
 msgstr ""
 
-#: inc/customizer.php:383
+#: inc/customizer.php:382
 #: template-parts/homepage/projects.php:29
 msgid "Featured Projects"
 msgstr ""
 
-#: inc/customizer.php:391
+#: inc/customizer.php:390
 msgid "Projects Section: Title"
 msgstr ""
 
-#: inc/customizer.php:408
+#: inc/customizer.php:407
 msgid "Projects Section: Number of Projects"
 msgstr ""
 
-#: inc/customizer.php:425
+#: inc/customizer.php:424
 msgid "Blog Section"
 msgstr ""
 
-#: inc/customizer.php:443
+#: inc/customizer.php:442
 msgid "Show Blog Section"
 msgstr ""
 
-#: inc/customizer.php:453
+#: inc/customizer.php:452
 #: template-parts/homepage/blog-preview.php:10
 msgid "Latest Articles"
 msgstr ""
 
-#: inc/customizer.php:461
+#: inc/customizer.php:460
 msgid "Section Title"
 msgstr ""
 
-#: inc/customizer.php:471
+#: inc/customizer.php:470
 #: template-parts/homepage/blog-preview.php:11
 msgid "Thoughts, tutorials, and insights"
 msgstr ""
 
-#: inc/customizer.php:479
+#: inc/customizer.php:478
 msgid "Section Subtitle"
 msgstr ""
 
-#: inc/customizer.php:497
+#: inc/customizer.php:496
 msgid "Number of Posts"
 msgstr ""
 
-#: inc/customizer.php:513
+#: inc/customizer.php:512
 msgid "Social Links"
 msgstr ""
 
-#: inc/customizer.php:520
+#: inc/customizer.php:519
 msgid "GitHub URL"
 msgstr ""
 
-#: inc/customizer.php:521
+#: inc/customizer.php:520
 msgid "LinkedIn URL"
 msgstr ""
 
-#: inc/customizer.php:522
+#: inc/customizer.php:521
 msgid "Twitter/X URL"
 msgstr ""
 
-#: inc/customizer.php:523
+#: inc/customizer.php:522
 msgid "Instagram URL"
 msgstr ""
 
-#: inc/customizer.php:524
+#: inc/customizer.php:523
 msgid "YouTube URL"
 msgstr ""
 
-#: inc/customizer.php:525
+#: inc/customizer.php:524
 msgid "Dev.to URL"
 msgstr ""
 
-#: inc/customizer.php:526
+#: inc/customizer.php:525
 msgid "CodePen URL"
 msgstr ""
 
-#: inc/customizer.php:527
+#: inc/customizer.php:526
 msgid "Dribbble URL"
 msgstr ""
 
@@ -692,18 +760,18 @@ msgstr ""
 msgid "Featured"
 msgstr ""
 
-#: template-parts/content/content.php:63
+#: template-parts/content/content.php:58
 msgid "Read more"
 msgstr ""
 
 #. translators: %s: post title.
-#: template-parts/content/content.php:67
+#: template-parts/content/content.php:62
 #, php-format
 msgid "about %s"
 msgstr ""
 
 #: template-parts/homepage/blog-preview.php:65
-msgid "View All Articles"
+msgid "View all articles"
 msgstr ""
 
 #: template-parts/homepage/blog-preview.php:78
@@ -716,10 +784,8 @@ msgstr ""
 msgid "Edit %s"
 msgstr ""
 
-#. translators: %s: category name.
-#: template-parts/homepage/projects.php:56
-#, php-format
-msgid "View all in %s"
+#: template-parts/homepage/projects.php:54
+msgid "View all projects"
 msgstr ""
 
 #: template-parts/related-posts.php:32

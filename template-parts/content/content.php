@@ -44,11 +44,6 @@ $stackwise_categories = 'post' === get_post_type() ? get_the_category() : array(
 				<?php echo esc_html( get_the_date() ); ?>
 			</time>
 
-			<?php if ( 'post' === get_post_type() ) : ?>
-				<span class="sw-blog-reading-time">
-					<?php echo esc_html( stackwise_get_reading_time() ); ?>
-				</span>
-			<?php endif; ?>
 		</div>
 
 		<<?php echo esc_attr( $stackwise_heading ); ?> class="sw-blog-title">

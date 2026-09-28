@@ -24,8 +24,9 @@ if ( ! $stackwise_btn_primary_url ) {
 $stackwise_enable_typing = get_theme_mod( 'stackwise_hero_enable_typing', true );
 ?>
 
-<section id="hero" class="sw-hero sw-section">
+<section id="hero" class="sw-hero sw-section<?php echo has_header_image() ? ' has-hero-image' : ''; ?>">
     <div class="sw-container">
+        <div class="sw-hero-layout">
         <div class="sw-hero-content">
             <?php if ( $stackwise_greeting ) : ?>
                 <span class="sw-hero-greeting"><?php echo esc_html( $stackwise_greeting ); ?></span>
@@ -74,5 +75,28 @@ $stackwise_enable_typing = get_theme_mod( 'stackwise_hero_enable_typing', true )
                 <?php endif; ?>
             </div>
         </div>
+
+        <?php if ( has_header_image() ) : ?>
+            <div class="sw-hero-media">
+                <?php the_header_image_tag( array( 'class' => 'sw-hero-image', 'sizes' => '(min-width: 1024px) 40vw, 100vw' ) ); ?>
+            </div>
+        <?php else : ?>
+            <?php
+            // Decorative code window built from the hero settings above. Hidden from assistive technology.
+            $stackwise_site_host = wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+            ?>
+            <div class="sw-hero-code" aria-hidden="true">
+                <div class="sw-hero-code-bar">
+                    <span class="sw-dot"></span><span class="sw-dot"></span><span class="sw-dot"></span>
+                    <span class="sw-hero-code-file">about.js</span>
+                </div>
+<pre class="sw-hero-code-body"><code><span class="sw-code-key">const</span> developer = {
+  name: <span class="sw-code-string">'<?php echo esc_html( $stackwise_name ); ?>'</span>,
+  role: <span class="sw-code-string">'<?php echo esc_html( $stackwise_subtitle ); ?>'</span>,
+  site: <span class="sw-code-string">'<?php echo esc_html( $stackwise_site_host ); ?>'</span>,
+};</code></pre>
+            </div>
+        <?php endif; ?>
+        </div><!-- .sw-hero-layout -->
     </div>
 </section><!-- #hero -->

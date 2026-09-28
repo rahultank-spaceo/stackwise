@@ -100,6 +100,46 @@ function stackwise_register_block_patterns() {
 	);
 
 	// -------------------------------------------------------------------------
+	// Pattern: Skills Columns (no section heading, for the Services section)
+	// -------------------------------------------------------------------------
+	$stackwise_skill_groups = array(
+		array(
+			'title' => __( 'Frontend', 'stackwise' ),
+			'items' => array( __( 'React and Next.js', 'stackwise' ), __( 'TypeScript', 'stackwise' ), __( 'CSS and Tailwind', 'stackwise' ), __( 'Accessible HTML', 'stackwise' ) ),
+		),
+		array(
+			'title' => __( 'Backend', 'stackwise' ),
+			'items' => array( __( 'PHP and WordPress', 'stackwise' ), __( 'Node.js', 'stackwise' ), __( 'REST and GraphQL APIs', 'stackwise' ), __( 'MySQL', 'stackwise' ) ),
+		),
+		array(
+			'title' => __( 'Tools', 'stackwise' ),
+			'items' => array( __( 'Git and GitHub', 'stackwise' ), __( 'Docker', 'stackwise' ), __( 'CI/CD', 'stackwise' ), __( 'Linux', 'stackwise' ) ),
+		),
+	);
+
+	$stackwise_columns = '';
+	foreach ( $stackwise_skill_groups as $stackwise_group ) {
+		$stackwise_items = '';
+		foreach ( $stackwise_group['items'] as $stackwise_item ) {
+			$stackwise_items .= '<li>' . esc_html( $stackwise_item ) . '</li>';
+		}
+		$stackwise_columns .= '<!-- wp:column {"className":"sw-skill-card"} --><div class="wp-block-column sw-skill-card">'
+			. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html( $stackwise_group['title'] ) . '</h3><!-- /wp:heading -->'
+			. '<!-- wp:list --><ul class="wp-block-list">' . $stackwise_items . '</ul><!-- /wp:list -->'
+			. '</div><!-- /wp:column -->';
+	}
+
+	register_block_pattern(
+		'stackwise/skills-columns',
+		array(
+			'title'       => esc_html__( 'Skills Columns', 'stackwise' ),
+			'description' => esc_html__( 'Three cards of skills grouped by area, without a section heading.', 'stackwise' ),
+			'categories'  => array( 'stackwise' ),
+			'content'     => '<!-- wp:columns {"className":"sw-skill-cards"} --><div class="wp-block-columns sw-skill-cards">' . $stackwise_columns . '</div><!-- /wp:columns -->',
+		)
+	);
+
+	// -------------------------------------------------------------------------
 	// Pattern: Experience Timeline Item
 	// -------------------------------------------------------------------------
 	register_block_pattern(

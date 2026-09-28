@@ -140,9 +140,9 @@ function stackwise_setup() {
             'stackwise_custom_header_args',
             array(
                 'default-image'      => '',
-                'default-text-color' => 'e6edf3',
+                'header-text'        => false,
                 'width'              => 1200,
-                'height'             => 400,
+                'height'             => 900,
                 'flex-height'        => true,
                 'flex-width'         => true,
             )
