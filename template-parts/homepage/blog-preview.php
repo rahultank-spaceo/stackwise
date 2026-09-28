@@ -10,7 +10,6 @@
 $stackwise_section_title    = get_theme_mod( 'stackwise_blog_title', __( 'Latest Articles', 'stackwise' ) );
 $stackwise_section_subtitle = get_theme_mod( 'stackwise_blog_subtitle', __( 'Thoughts, tutorials, and insights', 'stackwise' ) );
 $stackwise_posts_count      = get_theme_mod( 'stackwise_blog_posts_count', 3 );
-$stackwise_project_category = get_theme_mod( 'stackwise_project_category', 'portfolio' );
 
 // Query for recent posts (excluding portfolio category)
 $stackwise_args = array(
@@ -21,10 +20,10 @@ $stackwise_args = array(
     'category__not_in'    => array(),
 );
 
-// Exclude portfolio category if it exists
-$stackwise_portfolio_cat = get_category_by_slug( $stackwise_project_category );
-if ( $stackwise_portfolio_cat ) {
-    $stackwise_args['category__not_in'] = array( $stackwise_portfolio_cat->term_id );
+// Posts shown in the Projects section are left out of Latest Articles.
+$stackwise_projects_category = absint( get_theme_mod( 'stackwise_fp_projects_category', 0 ) );
+if ( $stackwise_projects_category ) {
+    $stackwise_args['category__not_in'] = array( $stackwise_projects_category );
 }
 
 $stackwise_blog_query = new WP_Query( $stackwise_args );
@@ -37,10 +36,11 @@ if ( ! $stackwise_blog_query->have_posts() && ! current_user_can( 'publish_posts
 
 <section id="blog" class="sw-blog-preview sw-section">
     <div class="sw-container">
-        <header class="sw-section-header">
-            <h2 class="sw-section-title"><?php echo esc_html( $stackwise_section_title ); ?></h2>
+        <header class="sw-fp-header sw-fp-header--center">
+            <p class="sw-fp-label"><?php esc_html_e( 'Blog', 'stackwise' ); ?></p>
+            <h2 class="sw-fp-title"><?php echo esc_html( $stackwise_section_title ); ?></h2>
             <?php if ( $stackwise_section_subtitle ) : ?>
-                <p class="sw-section-subtitle"><?php echo esc_html( $stackwise_section_subtitle ); ?></p>
+                <p class="sw-fp-intro"><?php echo esc_html( $stackwise_section_subtitle ); ?></p>
             <?php endif; ?>
         </header>
 
@@ -60,7 +60,7 @@ if ( ! $stackwise_blog_query->have_posts() && ! current_user_can( 'publish_posts
             $stackwise_blog_page_url = $stackwise_posts_page ? get_permalink( $stackwise_posts_page ) : '';
             if ( $stackwise_blog_page_url ) :
                 ?>
-                <div class="sw-section-footer text-center mt-2">
+                <div class="sw-section-footer">
                     <a href="<?php echo esc_url( $stackwise_blog_page_url ); ?>" class="sw-btn sw-btn-secondary">
                         <?php esc_html_e( 'View All Articles', 'stackwise' ); ?>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

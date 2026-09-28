@@ -486,37 +486,6 @@ function stackwise_excerpt_more( $more ) {
 add_filter( 'excerpt_more', 'stackwise_excerpt_more' );
 
 /**
- * Get project category for posts
- *
- * @return WP_Term|false Project category term or false.
- */
-function stackwise_get_project_category() {
-    $category_slug = get_theme_mod( 'stackwise_project_category', 'portfolio' );
-    $category = get_term_by( 'slug', $category_slug, 'category' );
-    return $category;
-}
-
-/**
- * Check if post is a project
- *
- * @param int|WP_Post $post Post ID or post object.
- * @return bool True if post is a project.
- */
-function stackwise_is_project( $post = null ) {
-    $post = get_post( $post );
-    if ( ! $post ) {
-        return false;
-    }
-
-    $project_category = stackwise_get_project_category();
-    if ( ! $project_category ) {
-        return false;
-    }
-
-    return has_category( $project_category->term_id, $post );
-}
-
-/**
  * Enqueue block editor assets
  */
 function stackwise_block_editor_assets() {

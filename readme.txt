@@ -17,7 +17,9 @@ Key features:
 
 * Dark mode by default with a light mode toggle
 * Hero section with an optional typing effect and two call-to-action buttons
-* Latest posts preview on the static front page
+* Front page sections: About, Services, Projects, Latest Articles and Contact.
+  Each section shows a page or a category you choose, so your content stays
+  yours when you change themes
 * Social links in the footer (GitHub, LinkedIn, Twitter, Instagram, YouTube,
   Dev.to, CodePen, Dribbble)
 * Footer widget area
@@ -50,10 +52,16 @@ When "Your latest posts" is selected, the homepage shows your blog posts.
 Go to Appearance > Customize > Theme Options > Theme Colors and choose a
 color for the accent. The change previews live.
 
-= How do I show or hide the homepage sections? =
+= How do I set up the front page sections? =
 
-The Hero and Blog sections each have a Show/Hide toggle in
-Appearance > Customize > Theme Options.
+1. Set a static front page in Settings > Reading.
+2. Go to Appearance > Customize > Theme Options > Front Page Sections.
+3. Choose a page for the About, Services and Contact sections, and a
+   category for the Projects section. You can also create a new page there.
+4. Add a featured image to the About page to show it next to the text.
+
+A section is hidden until you choose a page or category for it. The Hero
+and Latest Articles sections have Show/Hide toggles.
 
 = How do I add social media links? =
 
@@ -75,6 +83,9 @@ Yes. Create a standard WordPress child theme using Stackwise as the Template.
 * Fixed: the mobile menu toggle now works when no menu is assigned.
 * Fixed: the front page now respects Settings > Reading, including "Your latest posts".
 * Fixed: the static front page now shows the page's own content.
+* Added: front page sections for About, Services, Projects and Contact, filled from a page or category you choose.
+* Added: redesigned blog listings, single posts, pages, comments, footer, search and 404 page, for mobile, tablet, laptop and desktop screens.
+* Added: related posts, author box, and previous and next post cards.
 * Changed: the Tech Stack, Projects, Experience and Contact sections and their Customizer options were removed from the theme.
 * Changed: the footer widget area is now displayed. The unused sidebar was removed.
 * Changed: the footer credit link now points to the Author URI.

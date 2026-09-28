@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-28T10:24:50+00:00\n"
+"POT-Creation-Date: 2026-09-28T10:46:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackwise\n"
@@ -89,6 +89,18 @@ msgstr ""
 
 #: footer.php:69
 msgid "WordPress"
+msgstr ""
+
+#: front-page.php:52
+msgid "About"
+msgstr ""
+
+#: front-page.php:62
+msgid "Services"
+msgstr ""
+
+#: front-page.php:89
+msgid "Contact"
 msgstr ""
 
 #: functions.php:55
@@ -345,69 +357,122 @@ msgstr ""
 msgid "Leave blank to hide this button."
 msgstr ""
 
-#: inc/customizer.php:300
+#: inc/customizer.php:303
+msgid "Front Page Sections"
+msgstr ""
+
+#: inc/customizer.php:304
+msgid "Choose a page or category for each section. A section is hidden when nothing is selected. These sections appear when Settings > Reading shows a static front page."
+msgstr ""
+
+#: inc/customizer.php:311
+msgid "About Section: Page"
+msgstr ""
+
+#: inc/customizer.php:312
+msgid "Services / Skills Section: Page"
+msgstr ""
+
+#: inc/customizer.php:313
+msgid "Contact Section: Page"
+msgstr ""
+
+#: inc/customizer.php:348
+msgid "Contact Section: Email Address"
+msgstr ""
+
+#: inc/customizer.php:349
+msgid "Optional. Shown as a button in the Contact section. Your social links are shown there too."
+msgstr ""
+
+#: inc/customizer.php:356
+msgid "&mdash; Select &mdash;"
+msgstr ""
+
+#: inc/customizer.php:372
+msgid "Projects Section: Category"
+msgstr ""
+
+#: inc/customizer.php:373
+msgid "Posts from this category are shown as project cards."
+msgstr ""
+
+#: inc/customizer.php:383
+#: template-parts/homepage/projects.php:29
+msgid "Featured Projects"
+msgstr ""
+
+#: inc/customizer.php:391
+msgid "Projects Section: Title"
+msgstr ""
+
+#: inc/customizer.php:408
+msgid "Projects Section: Number of Projects"
+msgstr ""
+
+#: inc/customizer.php:425
 msgid "Blog Section"
 msgstr ""
 
-#: inc/customizer.php:318
+#: inc/customizer.php:443
 msgid "Show Blog Section"
 msgstr ""
 
-#: inc/customizer.php:328
+#: inc/customizer.php:453
 #: template-parts/homepage/blog-preview.php:10
 msgid "Latest Articles"
 msgstr ""
 
-#: inc/customizer.php:336
+#: inc/customizer.php:461
 msgid "Section Title"
 msgstr ""
 
-#: inc/customizer.php:346
+#: inc/customizer.php:471
 #: template-parts/homepage/blog-preview.php:11
 msgid "Thoughts, tutorials, and insights"
 msgstr ""
 
-#: inc/customizer.php:354
+#: inc/customizer.php:479
 msgid "Section Subtitle"
 msgstr ""
 
-#: inc/customizer.php:372
+#: inc/customizer.php:497
 msgid "Number of Posts"
 msgstr ""
 
-#: inc/customizer.php:388
+#: inc/customizer.php:513
 msgid "Social Links"
 msgstr ""
 
-#: inc/customizer.php:395
+#: inc/customizer.php:520
 msgid "GitHub URL"
 msgstr ""
 
-#: inc/customizer.php:396
+#: inc/customizer.php:521
 msgid "LinkedIn URL"
 msgstr ""
 
-#: inc/customizer.php:397
+#: inc/customizer.php:522
 msgid "Twitter/X URL"
 msgstr ""
 
-#: inc/customizer.php:398
+#: inc/customizer.php:523
 msgid "Instagram URL"
 msgstr ""
 
-#: inc/customizer.php:399
+#: inc/customizer.php:524
 msgid "YouTube URL"
 msgstr ""
 
-#: inc/customizer.php:400
+#: inc/customizer.php:525
 msgid "Dev.to URL"
 msgstr ""
 
-#: inc/customizer.php:401
+#: inc/customizer.php:526
 msgid "CodePen URL"
 msgstr ""
 
-#: inc/customizer.php:402
+#: inc/customizer.php:527
 msgid "Dribbble URL"
 msgstr ""
 
@@ -550,6 +615,7 @@ msgid "Results for &ldquo;%s&rdquo;"
 msgstr ""
 
 #: template-parts/archive-header.php:20
+#: template-parts/homepage/blog-preview.php:40
 msgid "Blog"
 msgstr ""
 
@@ -642,6 +708,18 @@ msgstr ""
 
 #: template-parts/homepage/blog-preview.php:78
 msgid "No posts found. Start writing to display articles here."
+msgstr ""
+
+#. translators: %s: page title, only visible to screen readers.
+#: template-parts/homepage/page-section.php:69
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: category name.
+#: template-parts/homepage/projects.php:56
+#, php-format
+msgid "View all in %s"
 msgstr ""
 
 #: template-parts/related-posts.php:32

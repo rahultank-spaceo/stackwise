@@ -292,6 +292,131 @@ function stackwise_customize_register( $wp_customize ) {
     );
 
     /*
+     * Front Page Sections
+     *
+     * Each section shows existing content (a page or a category), so nothing
+     * is lost when the user switches themes.
+     */
+    $wp_customize->add_section(
+        'stackwise_frontpage_sections',
+        array(
+            'title'       => __( 'Front Page Sections', 'stackwise' ),
+            'description' => __( 'Choose a page or category for each section. A section is hidden when nothing is selected. These sections appear when Settings > Reading shows a static front page.', 'stackwise' ),
+            'panel'       => 'stackwise_theme_options',
+            'priority'    => 50,
+        )
+    );
+
+    $stackwise_page_sections = array(
+        'stackwise_fp_about_page'    => __( 'About Section: Page', 'stackwise' ),
+        'stackwise_fp_services_page' => __( 'Services / Skills Section: Page', 'stackwise' ),
+        'stackwise_fp_contact_page'  => __( 'Contact Section: Page', 'stackwise' ),
+    );
+
+    foreach ( $stackwise_page_sections as $stackwise_setting_id => $stackwise_label ) {
+        $wp_customize->add_setting(
+            $stackwise_setting_id,
+            array(
+                'default'           => 0,
+                'sanitize_callback' => 'absint',
+            )
+        );
+
+        $wp_customize->add_control(
+            $stackwise_setting_id,
+            array(
+                'label'          => $stackwise_label,
+                'section'        => 'stackwise_frontpage_sections',
+                'type'           => 'dropdown-pages',
+                'allow_addition' => true,
+            )
+        );
+    }
+
+    // Contact email shown in the Contact section.
+    $wp_customize->add_setting(
+        'stackwise_fp_contact_email',
+        array(
+            'default'           => '',
+            'sanitize_callback' => 'sanitize_email',
+        )
+    );
+
+    $wp_customize->add_control(
+        'stackwise_fp_contact_email',
+        array(
+            'label'       => __( 'Contact Section: Email Address', 'stackwise' ),
+            'description' => __( 'Optional. Shown as a button in the Contact section. Your social links are shown there too.', 'stackwise' ),
+            'section'     => 'stackwise_frontpage_sections',
+            'type'        => 'email',
+        )
+    );
+
+    // Projects: a category of posts.
+    $stackwise_category_choices = array( 0 => __( '&mdash; Select &mdash;', 'stackwise' ) );
+    foreach ( get_categories( array( 'hide_empty' => false ) ) as $stackwise_category ) {
+        $stackwise_category_choices[ $stackwise_category->term_id ] = $stackwise_category->name;
+    }
+
+    $wp_customize->add_setting(
+        'stackwise_fp_projects_category',
+        array(
+            'default'           => 0,
+            'sanitize_callback' => 'stackwise_sanitize_category',
+        )
+    );
+
+    $wp_customize->add_control(
+        'stackwise_fp_projects_category',
+        array(
+            'label'       => __( 'Projects Section: Category', 'stackwise' ),
+            'description' => __( 'Posts from this category are shown as project cards.', 'stackwise' ),
+            'section'     => 'stackwise_frontpage_sections',
+            'type'        => 'select',
+            'choices'     => $stackwise_category_choices,
+        )
+    );
+
+    $wp_customize->add_setting(
+        'stackwise_fp_projects_title',
+        array(
+            'default'           => __( 'Featured Projects', 'stackwise' ),
+            'sanitize_callback' => 'sanitize_text_field',
+        )
+    );
+
+    $wp_customize->add_control(
+        'stackwise_fp_projects_title',
+        array(
+            'label'   => __( 'Projects Section: Title', 'stackwise' ),
+            'section' => 'stackwise_frontpage_sections',
+            'type'    => 'text',
+        )
+    );
+
+    $wp_customize->add_setting(
+        'stackwise_fp_projects_count',
+        array(
+            'default'           => 3,
+            'sanitize_callback' => 'stackwise_sanitize_projects_count',
+        )
+    );
+
+    $wp_customize->add_control(
+        'stackwise_fp_projects_count',
+        array(
+            'label'   => __( 'Projects Section: Number of Projects', 'stackwise' ),
+            'section' => 'stackwise_frontpage_sections',
+            'type'    => 'select',
+            'choices' => array(
+                3 => '3',
+                6 => '6',
+                9 => '9',
+            ),
+        )
+    );
+
+    /*
      * Blog Section
      */
     $wp_customize->add_section(
@@ -463,4 +588,26 @@ add_action( 'customize_preview_init', 'stackwise_customize_preview_js' );
  */
 function stackwise_sanitize_checkbox( $checked ) {
     return ( ( isset( $checked ) && true === $checked ) ? true : false );
+}
+
+/**
+ * Sanitize a category ID: it must be an existing category, otherwise 0.
+ *
+ * @param mixed $value Category ID.
+ * @return int
+ */
+function stackwise_sanitize_category( $value ) {
+    $value = absint( $value );
+    return ( $value && term_exists( $value, 'category' ) ) ? $value : 0;
+}
+
+/**
+ * Sanitize the number of projects: 3, 6 or 9.
+ *
+ * @param mixed $value Number of projects.
+ * @return int
+ */
+function stackwise_sanitize_projects_count( $value ) {
+    $value = absint( $value );
+    return in_array( $value, array( 3, 6, 9 ), true ) ? $value : 3;
 }
