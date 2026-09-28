@@ -2229,6 +2229,7 @@ object {
 
 /* Sections without an image: centred column, a little wider for grids and patterns. */
 .sw-fp-section:not(.has-media) .sw-fp-text {
+    width: 100%;
     max-width: 960px;
     margin-left: auto;
     margin-right: auto;
