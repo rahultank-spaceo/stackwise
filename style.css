@@ -1299,24 +1299,153 @@ body.admin-bar .site-header {
 /* Footer widget area */
 .sw-footer-widgets {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 2rem;
-    padding-bottom: 2rem;
-    margin-bottom: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--sw-spacing-xl);
+    padding-bottom: var(--sw-spacing-2xl);
+    margin-bottom: var(--sw-spacing-xl);
     border-bottom: 1px solid var(--sw-color-border);
+    font-size: var(--sw-font-size-sm);
+    color: var(--sw-color-text-secondary);
 }
 
-.sw-footer-widgets .widget-title {
-    margin: 0 0 0.75rem;
-    font-size: var(--sw-font-size-base);
+.sw-footer-widgets .widget {
+    min-width: 0;
+    margin: 0;
+}
+
+/* Widget titles: classic widgets use .widget-title, block widgets use headings. */
+.sw-footer-widgets .widget-title,
+.sw-footer-widgets .widget h1,
+.sw-footer-widgets .widget h2,
+.sw-footer-widgets .widget h3,
+.sw-footer-widgets .widget h4,
+.sw-footer-widgets .wp-block-heading {
+    margin: 0 0 var(--sw-spacing-md);
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sw-color-text-primary);
+}
+
+.sw-footer-widgets .widget ul,
+.sw-footer-widgets .widget ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sw-footer-widgets .widget li {
+    margin: 0;
+    padding: var(--sw-spacing-xs) 0;
+    line-height: 1.5;
+}
+
+.sw-footer-widgets .widget li ul {
+    padding-left: var(--sw-spacing-md);
+}
+
+/* Long lists (for example many categories) scroll instead of stretching the footer. */
+.sw-footer-widgets .widget > ul,
+.sw-footer-widgets .widget .wp-block-group__inner-container > ul,
+.sw-footer-widgets .widget > div > ul {
+    max-height: 16rem;
+    overflow-y: auto;
+    padding-right: var(--sw-spacing-sm);
+    scrollbar-width: thin;
+}
+
+/* Navigation-style list links: no underline until hover or focus. Links in text keep the underline. */
+.sw-footer-widgets .widget li > a {
+    color: var(--sw-color-text-secondary);
+    text-decoration: none;
+}
+
+.sw-footer-widgets .widget li > a:hover,
+.sw-footer-widgets .widget li > a:focus {
+    color: var(--sw-color-accent);
+    text-decoration: underline;
+}
+
+.sw-footer-widgets .widget p {
+    margin: 0 0 var(--sw-spacing-sm);
+}
+
+.sw-footer-widgets .widget select {
+    width: 100%;
+    max-width: 100%;
+}
+
+.sw-footer-widgets .wp-block-search__inside-wrapper {
+    display: flex;
+    gap: var(--sw-spacing-xs);
+}
+
+.sw-footer-widgets .wp-block-calendar table {
+    width: 100%;
+    font-size: var(--sw-font-size-xs);
+}
+
+.sw-footer-widgets .tagcloud a,
+.sw-footer-widgets .wp-block-tag-cloud a {
+    display: inline-block;
+    margin: 0 var(--sw-spacing-xs) var(--sw-spacing-xs) 0;
+    padding: 2px var(--sw-spacing-sm);
+    border: 1px solid var(--sw-color-border);
+    border-radius: var(--sw-radius-full);
+    font-size: var(--sw-font-size-xs) !important;
+    text-decoration: none;
 }
 
 .sw-footer-content {
     display: flex;
     flex-direction: column;
+    gap: var(--sw-spacing-lg);
+}
+
+.sw-footer-top,
+.sw-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: var(--sw-spacing-md);
-    text-align: center;
+}
+
+.sw-footer-bottom {
+    padding-top: var(--sw-spacing-lg);
+    border-top: 1px solid var(--sw-color-border);
+}
+
+.sw-footer-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sw-spacing-xs) var(--sw-spacing-lg);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sw-footer-menu a {
+    color: var(--sw-color-text-secondary);
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-sm);
+    text-decoration: none;
+}
+
+.sw-footer-menu a:hover,
+.sw-footer-menu a:focus {
+    color: var(--sw-color-text-primary);
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 600px) {
+    .sw-footer-top,
+    .sw-footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
 }
 
 .sw-footer-social {
