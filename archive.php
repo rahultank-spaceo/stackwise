@@ -13,42 +13,26 @@ get_header();
 
 <main id="primary" class="site-main" role="main">
     <div class="sw-container">
-        <?php if ( have_posts() ) : ?>
+        <?php get_template_part( 'template-parts/archive-header' ); ?>
 
-            <header class="page-header">
-                <?php
-                the_archive_title( '<h1 class="page-title sw-section-title">', '</h1>' );
-                the_archive_description( '<div class="archive-description sw-section-subtitle">', '</div>' );
-                ?>
-            </header><!-- .page-header -->
+        <?php if ( have_posts() ) : ?>
 
             <div class="sw-blog-grid">
                 <?php
-                /* Start the Loop */
                 while ( have_posts() ) :
                     the_post();
-
-                    get_template_part( 'template-parts/content/content', get_post_type() );
-
+                    get_template_part( 'template-parts/content/content' );
                 endwhile;
                 ?>
             </div><!-- .sw-blog-grid -->
 
-            <?php
-            the_posts_pagination(
-                array(
-                    'prev_text'          => '<span class="screen-reader-text">' . esc_html__( 'Previous', 'stackwise' ) . '</span><span aria-hidden="true">&larr;</span>',
-                    'next_text'          => '<span class="screen-reader-text">' . esc_html__( 'Next', 'stackwise' ) . '</span><span aria-hidden="true">&rarr;</span>',
-                    'before_page_number' => '<span class="meta-nav screen-reader-text">' . esc_html__( 'Page', 'stackwise' ) . ' </span>',
-                )
-            );
+            <?php stackwise_posts_pagination(); ?>
 
-        else :
+        <?php else : ?>
 
-            get_template_part( 'template-parts/content/content', 'none' );
+            <?php get_template_part( 'template-parts/content/content', 'none' ); ?>
 
-        endif;
-        ?>
+        <?php endif; ?>
     </div><!-- .sw-container -->
 </main><!-- #primary -->
 

@@ -14,9 +14,11 @@ $stackwise_project_category = get_theme_mod( 'stackwise_project_category', 'port
 
 // Query for recent posts (excluding portfolio category)
 $stackwise_args = array(
-    'post_type'      => 'post',
-    'posts_per_page' => absint( $stackwise_posts_count ),
-    'category__not_in' => array(),
+    'post_type'           => 'post',
+    'posts_per_page'      => absint( $stackwise_posts_count ),
+    'ignore_sticky_posts' => true,
+    'no_found_rows'       => true,
+    'category__not_in'    => array(),
 );
 
 // Exclude portfolio category if it exists
@@ -26,6 +28,11 @@ if ( $stackwise_portfolio_cat ) {
 }
 
 $stackwise_blog_query = new WP_Query( $stackwise_args );
+
+// Visitors see nothing when there are no posts; editors get a hint.
+if ( ! $stackwise_blog_query->have_posts() && ! current_user_can( 'publish_posts' ) ) {
+    return;
+}
 ?>
 
 <section id="blog" class="sw-blog-preview sw-section">
@@ -42,36 +49,15 @@ $stackwise_blog_query = new WP_Query( $stackwise_args );
                 <?php
                 while ( $stackwise_blog_query->have_posts() ) :
                     $stackwise_blog_query->the_post();
-                    ?>
-                    <article class="sw-blog-card">
-                        <div class="sw-blog-meta">
-                            <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
-                                <?php echo esc_html( get_the_date() ); ?>
-                            </time>
-                            <span class="sw-blog-reading-time">
-                                <?php echo esc_html( stackwise_get_reading_time() ); ?>
-                            </span>
-                        </div>
-
-                        <h3 class="sw-blog-title">
-                            <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
-                        </h3>
-
-                        <div class="sw-blog-excerpt">
-                            <?php echo wp_kses_post( get_the_excerpt() ); ?>
-                        </div>
-
-                        <a href="<?php the_permalink(); ?>" class="sw-blog-read-more">
-                            <?php esc_html_e( 'Read more', 'stackwise' ); ?>
-                            <span aria-hidden="true">&rarr;</span>
-                        </a>
-                    </article>
-                <?php endwhile; ?>
+                    get_template_part( 'template-parts/content/content', null, array( 'heading' => 'h3' ) );
+                endwhile;
+                ?>
             </div>
 
             <?php
-            // View all posts link
-            $stackwise_blog_page_url = get_permalink( get_option( 'page_for_posts' ) );
+            // "View all" link: only when a posts page is set in Settings > Reading.
+            $stackwise_posts_page    = (int) get_option( 'page_for_posts' );
+            $stackwise_blog_page_url = $stackwise_posts_page ? get_permalink( $stackwise_posts_page ) : '';
             if ( $stackwise_blog_page_url ) :
                 ?>
                 <div class="sw-section-footer text-center mt-2">
@@ -87,7 +73,7 @@ $stackwise_blog_query = new WP_Query( $stackwise_args );
 
             <?php wp_reset_postdata(); ?>
 
-        <?php else : ?>
+        <?php elseif ( current_user_can( 'publish_posts' ) ) : ?>
             <div class="sw-no-posts">
                 <p><?php esc_html_e( 'No posts found. Start writing to display articles here.', 'stackwise' ); ?></p>
             </div>

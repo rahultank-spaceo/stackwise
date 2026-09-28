@@ -11,9 +11,7 @@
 ?>
 
 <section class="no-results not-found">
-    <header class="page-header">
-        <h1 class="page-title sw-section-title"><?php esc_html_e( 'Nothing Found', 'stackwise' ); ?></h1>
-    </header><!-- .page-header -->
+    <h2 class="sw-no-results-title"><?php esc_html_e( 'Nothing found', 'stackwise' ); ?></h2>
 
     <div class="page-content">
         <?php
@@ -37,7 +35,7 @@
 
             <p><?php esc_html_e( 'Sorry, but nothing matched your search terms. Please try again with some different keywords.', 'stackwise' ); ?></p>
             <?php
-            get_search_form();
+            // The search form is already shown in the listing header.
 
         else :
             ?>

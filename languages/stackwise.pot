@@ -9,14 +9,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-28T08:58:48+00:00\n"
+"POT-Creation-Date: 2026-09-28T10:12:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackwise\n"
 
 #. Theme Name of the theme
 #: style.css
-#: inc/block-patterns.php:23
+#: inc/block-patterns.php:22
 msgid "Stackwise"
 msgstr ""
 
@@ -51,24 +51,6 @@ msgstr ""
 msgid "Or try searching:"
 msgstr ""
 
-#: archive.php:40
-#: index.php:45
-#: search.php:42
-msgid "Previous"
-msgstr ""
-
-#: archive.php:41
-#: index.php:46
-#: search.php:43
-msgid "Next"
-msgstr ""
-
-#: archive.php:42
-#: index.php:47
-#: search.php:44
-msgid "Page"
-msgstr ""
-
 #. translators: 1: title.
 #: comments.php:36
 #, php-format
@@ -88,19 +70,24 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
+#: footer.php:29
+#: functions.php:56
+msgid "Footer Menu"
+msgstr ""
+
 #. translators: %1$s: current year, %2$s: site name
-#: footer.php:36
+#: footer.php:56
 #, php-format
 msgid "© %1$s %2$s. All rights reserved."
 msgstr ""
 
 #. translators: %1$s: Theme name link, %2$s: WordPress link
-#: footer.php:47
+#: footer.php:67
 #, php-format
 msgid "Theme: %1$s | Powered by %2$s"
 msgstr ""
 
-#: footer.php:49
+#: footer.php:69
 msgid "WordPress"
 msgstr ""
 
@@ -108,10 +95,6 @@ msgstr ""
 #: functions.php:349
 #: header.php:52
 msgid "Primary Menu"
-msgstr ""
-
-#: functions.php:56
-msgid "Footer Menu"
 msgstr ""
 
 #: functions.php:178
@@ -188,80 +171,80 @@ msgstr ""
 msgid "Toggle dark/light mode"
 msgstr ""
 
-#: inc/block-patterns.php:24
+#: inc/block-patterns.php:23
 msgid "Patterns for the Stackwise developer portfolio theme."
 msgstr ""
 
-#: inc/block-patterns.php:39
+#: inc/block-patterns.php:33
 #: inc/customizer.php:87
 msgid "Hero Section"
 msgstr ""
 
-#: inc/block-patterns.php:40
+#: inc/block-patterns.php:34
 msgid "A full-width hero section with headline, subheadline, and call-to-action buttons."
 msgstr ""
 
-#: inc/block-patterns.php:60
+#: inc/block-patterns.php:54
 msgid "Project Card"
 msgstr ""
 
-#: inc/block-patterns.php:61
+#: inc/block-patterns.php:55
 msgid "A card displaying a project with title, description, tech tags, and links."
 msgstr ""
 
-#: inc/block-patterns.php:85
+#: inc/block-patterns.php:79
 msgid "Skills Grid"
 msgstr ""
 
-#: inc/block-patterns.php:86
+#: inc/block-patterns.php:80
 msgid "A 3-column grid listing technical skills grouped by category."
 msgstr ""
 
-#: inc/block-patterns.php:114
+#: inc/block-patterns.php:108
 msgid "Experience Timeline Item"
 msgstr ""
 
-#: inc/block-patterns.php:115
+#: inc/block-patterns.php:109
 msgid "A single timeline entry with date, role, company, and description."
 msgstr ""
 
-#: inc/block-patterns.php:132
+#: inc/block-patterns.php:126
 msgid "Call to Action"
 msgstr ""
 
-#: inc/block-patterns.php:133
+#: inc/block-patterns.php:127
 msgid "A centered call-to-action block with headline and a button."
 msgstr ""
 
-#: inc/block-patterns.php:151
+#: inc/block-patterns.php:145
 msgid "Code Showcase"
 msgstr ""
 
-#: inc/block-patterns.php:152
+#: inc/block-patterns.php:146
 msgid "A two-column layout with explanatory text alongside a code block."
 msgstr ""
 
-#: inc/block-patterns.php:176
+#: inc/block-patterns.php:170
 msgid "Testimonial"
 msgstr ""
 
-#: inc/block-patterns.php:177
+#: inc/block-patterns.php:171
 msgid "A blockquote-style testimonial with attribution."
 msgstr ""
 
-#: inc/block-patterns.php:205
+#: inc/block-patterns.php:196
 msgid "Outline"
 msgstr ""
 
-#: inc/block-patterns.php:214
+#: inc/block-patterns.php:205
 msgid "Terminal"
 msgstr ""
 
-#: inc/block-patterns.php:223
+#: inc/block-patterns.php:214
 msgid "Card"
 msgstr ""
 
-#: inc/block-patterns.php:232
+#: inc/block-patterns.php:223
 msgid "Accent Border"
 msgstr ""
 
@@ -526,10 +509,16 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#. translators: %s: search query.
-#: search.php:22
-#, php-format
-msgid "Search Results for: %s"
+#: inc/template-tags.php:266
+msgid "Previous"
+msgstr ""
+
+#: inc/template-tags.php:267
+msgid "Next"
+msgstr ""
+
+#: inc/template-tags.php:268
+msgid "Page"
 msgstr ""
 
 #: searchform.php:14
@@ -555,21 +544,63 @@ msgstr ""
 msgid "Next:"
 msgstr ""
 
-#: template-parts/content/content-none.php:15
-msgid "Nothing Found"
+#: template-parts/archive-header.php:16
+msgid "Search results"
+msgstr ""
+
+#. translators: %s: search query.
+#: template-parts/archive-header.php:18
+#, php-format
+msgid "Results for &ldquo;%s&rdquo;"
+msgstr ""
+
+#: template-parts/archive-header.php:20
+msgid "Blog"
+msgstr ""
+
+#: template-parts/archive-header.php:21
+msgid "Latest Posts"
+msgstr ""
+
+#: template-parts/archive-header.php:23
+msgid "Category"
+msgstr ""
+
+#: template-parts/archive-header.php:27
+msgid "Tag"
+msgstr ""
+
+#: template-parts/archive-header.php:31
+msgid "Author"
+msgstr ""
+
+#: template-parts/archive-header.php:35
+msgid "Archive"
+msgstr ""
+
+#. translators: %s: number of posts.
+#: template-parts/archive-header.php:55
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/content/content-none.php:14
+msgid "Nothing found"
 msgstr ""
 
 #. translators: 1: link to WP admin new post page.
-#: template-parts/content/content-none.php:25
+#: template-parts/content/content-none.php:23
 #, php-format
 msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
-#: template-parts/content/content-none.php:38
+#: template-parts/content/content-none.php:36
 msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
 msgstr ""
 
-#: template-parts/content/content-none.php:45
+#: template-parts/content/content-none.php:43
 msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
@@ -578,25 +609,34 @@ msgstr ""
 msgid "Pages:"
 msgstr ""
 
-#: template-parts/content/content-search.php:30
-msgid "View"
-msgstr ""
-
 #. translators: %s: Name of current post. Only visible to screen readers
 #: template-parts/content/content-single.php:40
 #, php-format
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr ""
 
+#: template-parts/content/content.php:16
+msgid "(no title)"
+msgstr ""
+
 #: template-parts/content/content.php:32
-#: template-parts/homepage/blog-preview.php:65
+msgid "Featured"
+msgstr ""
+
+#: template-parts/content/content.php:63
 msgid "Read more"
 msgstr ""
 
-#: template-parts/homepage/blog-preview.php:79
+#. translators: %s: post title.
+#: template-parts/content/content.php:67
+#, php-format
+msgid "about %s"
+msgstr ""
+
+#: template-parts/homepage/blog-preview.php:65
 msgid "View All Articles"
 msgstr ""
 
-#: template-parts/homepage/blog-preview.php:92
+#: template-parts/homepage/blog-preview.php:78
 msgid "No posts found. Start writing to display articles here."
 msgstr ""

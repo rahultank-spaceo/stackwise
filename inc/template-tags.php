@@ -254,3 +254,19 @@ if ( ! function_exists( 'stackwise_fallback_menu' ) ) :
         echo '</ul>';
     }
 endif;
+
+if ( ! function_exists( 'stackwise_posts_pagination' ) ) :
+    /**
+     * Numbered pagination for post listings.
+     */
+    function stackwise_posts_pagination() {
+        the_posts_pagination(
+            array(
+                'mid_size'           => 1,
+                'prev_text'          => '<span class="screen-reader-text">' . esc_html__( 'Previous', 'stackwise' ) . '</span><span aria-hidden="true">&larr;</span>',
+                'next_text'          => '<span class="screen-reader-text">' . esc_html__( 'Next', 'stackwise' ) . '</span><span aria-hidden="true">&rarr;</span>',
+                'before_page_number' => '<span class="meta-nav screen-reader-text">' . esc_html__( 'Page', 'stackwise' ) . ' </span>',
+            )
+        );
+    }
+endif;
