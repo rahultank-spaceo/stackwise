@@ -2,13 +2,20 @@
 /**
  * The front page template file
  *
- * This template is used for the homepage when a static page is set.
+ * Respects Settings > Reading. When "Your latest posts" is selected, the
+ * blog posts index is shown. When a static page is selected, the hero, the
+ * page's own content and the homepage sections are shown.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
  * @package Stackwise
  * @since 1.0.0
  */
+
+if ( 'page' !== get_option( 'show_on_front' ) ) {
+	get_template_part( 'index' );
+	return;
+}
 
 get_header();
 ?>
@@ -20,6 +27,16 @@ get_header();
 	if ( get_theme_mod( 'stackwise_show_hero', true ) ) :
 		get_template_part( 'template-parts/homepage/hero' );
 	endif;
+
+	// Content of the page selected as the static front page.
+	while ( have_posts() ) :
+		the_post();
+		if ( '' !== trim( get_the_content() ) ) :
+			echo '<div class="sw-container">';
+			get_template_part( 'template-parts/content/content', 'page' );
+			echo '</div>';
+		endif;
+	endwhile;
 
 	// Tech Stack Section — provided by Stackwise Companion plugin.
 	if ( get_theme_mod( 'stackwise_show_tech_stack', true ) ) :
