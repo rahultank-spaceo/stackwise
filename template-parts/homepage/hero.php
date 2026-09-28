@@ -11,10 +11,16 @@ $stackwise_greeting    = get_theme_mod( 'stackwise_hero_greeting', __( 'Hello, I
 $stackwise_name        = get_theme_mod( 'stackwise_hero_name', get_bloginfo( 'name' ) );
 $stackwise_subtitle    = get_theme_mod( 'stackwise_hero_subtitle', __( 'Full Stack Developer', 'stackwise' ) );
 $stackwise_description = get_theme_mod( 'stackwise_hero_description', __( 'I build things for the web. Passionate about creating elegant solutions to complex problems.', 'stackwise' ) );
-$stackwise_btn_primary_text = get_theme_mod( 'stackwise_hero_btn_primary_text', __( 'View Projects', 'stackwise' ) );
-$stackwise_btn_primary_url  = get_theme_mod( 'stackwise_hero_btn_primary_url', '#projects' );
+$stackwise_btn_primary_text = get_theme_mod( 'stackwise_hero_btn_primary_text', __( 'Read the Blog', 'stackwise' ) );
+$stackwise_btn_primary_url  = get_theme_mod( 'stackwise_hero_btn_primary_url', '' );
 $stackwise_btn_secondary_text = get_theme_mod( 'stackwise_hero_btn_secondary_text', __( 'Download CV', 'stackwise' ) );
-$stackwise_btn_secondary_url  = get_theme_mod( 'stackwise_hero_btn_secondary_url', '#' );
+$stackwise_btn_secondary_url  = get_theme_mod( 'stackwise_hero_btn_secondary_url', '' );
+
+// Without a custom URL, the primary button links to the posts page.
+if ( ! $stackwise_btn_primary_url ) {
+	$stackwise_posts_page      = (int) get_option( 'page_for_posts' );
+	$stackwise_btn_primary_url = $stackwise_posts_page ? get_permalink( $stackwise_posts_page ) : home_url( '/' );
+}
 $stackwise_enable_typing = get_theme_mod( 'stackwise_hero_enable_typing', true );
 ?>
 

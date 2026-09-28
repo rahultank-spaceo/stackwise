@@ -221,7 +221,7 @@ function stackwise_customize_register( $wp_customize ) {
     $wp_customize->add_setting(
         'stackwise_hero_btn_primary_text',
         array(
-            'default'           => __( 'View Projects', 'stackwise' ),
+            'default'           => __( 'Read the Blog', 'stackwise' ),
             'sanitize_callback' => 'sanitize_text_field',
         )
     );
@@ -239,7 +239,7 @@ function stackwise_customize_register( $wp_customize ) {
     $wp_customize->add_setting(
         'stackwise_hero_btn_primary_url',
         array(
-            'default'           => '#projects',
+            'default'           => '',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -248,6 +248,7 @@ function stackwise_customize_register( $wp_customize ) {
         'stackwise_hero_btn_primary_url',
         array(
             'label'   => __( 'Primary Button URL', 'stackwise' ),
+            'description' => __( 'Leave blank to link to your posts page.', 'stackwise' ),
             'section' => 'stackwise_hero_section',
             'type'    => 'url',
         )
@@ -275,7 +276,7 @@ function stackwise_customize_register( $wp_customize ) {
     $wp_customize->add_setting(
         'stackwise_hero_btn_secondary_url',
         array(
-            'default'           => '#',
+            'default'           => '',
             'sanitize_callback' => 'esc_url_raw',
         )
     );
@@ -284,6 +285,7 @@ function stackwise_customize_register( $wp_customize ) {
         'stackwise_hero_btn_secondary_url',
         array(
             'label'   => __( 'Secondary Button URL', 'stackwise' ),
+            'description' => __( 'Leave blank to hide this button.', 'stackwise' ),
             'section' => 'stackwise_hero_section',
             'type'    => 'url',
         )
