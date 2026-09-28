@@ -7,63 +7,63 @@
  */
 
 // Get customizer values
-$greeting    = get_theme_mod( 'stackwise_hero_greeting', __( 'Hello, I\'m', 'stackwise' ) );
-$name        = get_theme_mod( 'stackwise_hero_name', get_bloginfo( 'name' ) );
-$subtitle    = get_theme_mod( 'stackwise_hero_subtitle', __( 'Full Stack Developer', 'stackwise' ) );
-$description = get_theme_mod( 'stackwise_hero_description', __( 'I build things for the web. Passionate about creating elegant solutions to complex problems.', 'stackwise' ) );
-$btn_primary_text = get_theme_mod( 'stackwise_hero_btn_primary_text', __( 'View Projects', 'stackwise' ) );
-$btn_primary_url  = get_theme_mod( 'stackwise_hero_btn_primary_url', '#projects' );
-$btn_secondary_text = get_theme_mod( 'stackwise_hero_btn_secondary_text', __( 'Download CV', 'stackwise' ) );
-$btn_secondary_url  = get_theme_mod( 'stackwise_hero_btn_secondary_url', '#' );
-$enable_typing = get_theme_mod( 'stackwise_hero_enable_typing', true );
+$stackwise_greeting    = get_theme_mod( 'stackwise_hero_greeting', __( 'Hello, I\'m', 'stackwise' ) );
+$stackwise_name        = get_theme_mod( 'stackwise_hero_name', get_bloginfo( 'name' ) );
+$stackwise_subtitle    = get_theme_mod( 'stackwise_hero_subtitle', __( 'Full Stack Developer', 'stackwise' ) );
+$stackwise_description = get_theme_mod( 'stackwise_hero_description', __( 'I build things for the web. Passionate about creating elegant solutions to complex problems.', 'stackwise' ) );
+$stackwise_btn_primary_text = get_theme_mod( 'stackwise_hero_btn_primary_text', __( 'View Projects', 'stackwise' ) );
+$stackwise_btn_primary_url  = get_theme_mod( 'stackwise_hero_btn_primary_url', '#projects' );
+$stackwise_btn_secondary_text = get_theme_mod( 'stackwise_hero_btn_secondary_text', __( 'Download CV', 'stackwise' ) );
+$stackwise_btn_secondary_url  = get_theme_mod( 'stackwise_hero_btn_secondary_url', '#' );
+$stackwise_enable_typing = get_theme_mod( 'stackwise_hero_enable_typing', true );
 ?>
 
 <section id="hero" class="sw-hero sw-section">
     <div class="sw-container">
         <div class="sw-hero-content">
-            <?php if ( $greeting ) : ?>
-                <span class="sw-hero-greeting"><?php echo esc_html( $greeting ); ?></span>
+            <?php if ( $stackwise_greeting ) : ?>
+                <span class="sw-hero-greeting"><?php echo esc_html( $stackwise_greeting ); ?></span>
             <?php endif; ?>
 
             <h1 class="sw-hero-title">
-                <?php echo esc_html( $name ); ?><span class="highlight">_</span>
+                <?php echo esc_html( $stackwise_name ); ?><span class="highlight">_</span>
             </h1>
 
-            <?php if ( $subtitle ) : ?>
+            <?php if ( $stackwise_subtitle ) : ?>
                 <p class="sw-hero-subtitle">
                     <span class="sw-terminal-prompt">&gt;</span>
-                    <?php if ( $enable_typing ) : ?>
+                    <?php if ( $stackwise_enable_typing ) : ?>
                         <span class="sw-typing-text" id="typing-text" data-typing="true"></span>
                     <?php else : ?>
-                        <?php echo esc_html( $subtitle ); ?>
+                        <?php echo esc_html( $stackwise_subtitle ); ?>
                     <?php endif; ?>
                 </p>
             <?php endif; ?>
 
-            <?php if ( $description ) : ?>
+            <?php if ( $stackwise_description ) : ?>
                 <p class="sw-hero-description">
-                    <?php echo esc_html( $description ); ?>
+                    <?php echo esc_html( $stackwise_description ); ?>
                 </p>
             <?php endif; ?>
 
             <div class="sw-hero-cta">
-                <?php if ( $btn_primary_text && $btn_primary_url ) : ?>
-                    <a href="<?php echo esc_url( $btn_primary_url ); ?>" class="sw-btn sw-btn-primary">
+                <?php if ( $stackwise_btn_primary_text && $stackwise_btn_primary_url ) : ?>
+                    <a href="<?php echo esc_url( $stackwise_btn_primary_url ); ?>" class="sw-btn sw-btn-primary">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                         </svg>
-                        <?php echo esc_html( $btn_primary_text ); ?>
+                        <?php echo esc_html( $stackwise_btn_primary_text ); ?>
                     </a>
                 <?php endif; ?>
 
-                <?php if ( $btn_secondary_text && $btn_secondary_url ) : ?>
-                    <a href="<?php echo esc_url( $btn_secondary_url ); ?>" class="sw-btn sw-btn-secondary">
+                <?php if ( $stackwise_btn_secondary_text && $stackwise_btn_secondary_url ) : ?>
+                    <a href="<?php echo esc_url( $stackwise_btn_secondary_url ); ?>" class="sw-btn sw-btn-secondary">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
-                        <?php echo esc_html( $btn_secondary_text ); ?>
+                        <?php echo esc_html( $stackwise_btn_secondary_text ); ?>
                     </a>
                 <?php endif; ?>
             </div>

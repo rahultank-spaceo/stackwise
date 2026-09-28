@@ -7,41 +7,41 @@
  */
 
 // Get customizer values
-$section_title    = get_theme_mod( 'stackwise_blog_title', __( 'Latest Articles', 'stackwise' ) );
-$section_subtitle = get_theme_mod( 'stackwise_blog_subtitle', __( 'Thoughts, tutorials, and insights', 'stackwise' ) );
-$posts_count      = get_theme_mod( 'stackwise_blog_posts_count', 3 );
-$project_category = get_theme_mod( 'stackwise_project_category', 'portfolio' );
+$stackwise_section_title    = get_theme_mod( 'stackwise_blog_title', __( 'Latest Articles', 'stackwise' ) );
+$stackwise_section_subtitle = get_theme_mod( 'stackwise_blog_subtitle', __( 'Thoughts, tutorials, and insights', 'stackwise' ) );
+$stackwise_posts_count      = get_theme_mod( 'stackwise_blog_posts_count', 3 );
+$stackwise_project_category = get_theme_mod( 'stackwise_project_category', 'portfolio' );
 
 // Query for recent posts (excluding portfolio category)
-$args = array(
+$stackwise_args = array(
     'post_type'      => 'post',
-    'posts_per_page' => absint( $posts_count ),
+    'posts_per_page' => absint( $stackwise_posts_count ),
     'category__not_in' => array(),
 );
 
 // Exclude portfolio category if it exists
-$portfolio_cat = get_category_by_slug( $project_category );
-if ( $portfolio_cat ) {
-    $args['category__not_in'] = array( $portfolio_cat->term_id );
+$stackwise_portfolio_cat = get_category_by_slug( $stackwise_project_category );
+if ( $stackwise_portfolio_cat ) {
+    $stackwise_args['category__not_in'] = array( $stackwise_portfolio_cat->term_id );
 }
 
-$blog_query = new WP_Query( $args );
+$stackwise_blog_query = new WP_Query( $stackwise_args );
 ?>
 
 <section id="blog" class="sw-blog-preview sw-section">
     <div class="sw-container">
         <header class="sw-section-header">
-            <h2 class="sw-section-title"><?php echo esc_html( $section_title ); ?></h2>
-            <?php if ( $section_subtitle ) : ?>
-                <p class="sw-section-subtitle"><?php echo esc_html( $section_subtitle ); ?></p>
+            <h2 class="sw-section-title"><?php echo esc_html( $stackwise_section_title ); ?></h2>
+            <?php if ( $stackwise_section_subtitle ) : ?>
+                <p class="sw-section-subtitle"><?php echo esc_html( $stackwise_section_subtitle ); ?></p>
             <?php endif; ?>
         </header>
 
-        <?php if ( $blog_query->have_posts() ) : ?>
+        <?php if ( $stackwise_blog_query->have_posts() ) : ?>
             <div class="sw-blog-grid">
                 <?php
-                while ( $blog_query->have_posts() ) :
-                    $blog_query->the_post();
+                while ( $stackwise_blog_query->have_posts() ) :
+                    $stackwise_blog_query->the_post();
                     ?>
                     <article class="sw-blog-card">
                         <div class="sw-blog-meta">
@@ -71,11 +71,11 @@ $blog_query = new WP_Query( $args );
 
             <?php
             // View all posts link
-            $blog_page_url = get_permalink( get_option( 'page_for_posts' ) );
-            if ( $blog_page_url ) :
+            $stackwise_blog_page_url = get_permalink( get_option( 'page_for_posts' ) );
+            if ( $stackwise_blog_page_url ) :
                 ?>
                 <div class="sw-section-footer text-center mt-2">
-                    <a href="<?php echo esc_url( $blog_page_url ); ?>" class="sw-btn sw-btn-secondary">
+                    <a href="<?php echo esc_url( $stackwise_blog_page_url ); ?>" class="sw-btn sw-btn-secondary">
                         <?php esc_html_e( 'View All Articles', 'stackwise' ); ?>
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="5" y1="12" x2="19" y2="12"></line>

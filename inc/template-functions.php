@@ -59,6 +59,7 @@ add_filter( 'nav_menu_link_attributes', 'stackwise_nav_menu_link_attributes', 10
 function stackwise_archive_description() {
 	if ( is_search() ) {
 		printf(
+			/* translators: %s: search query. */
 			'<p>' . esc_html__( 'Search results for: %s', 'stackwise' ) . '</p>',
 			'<strong>' . esc_html( get_search_query() ) . '</strong>'
 		);
