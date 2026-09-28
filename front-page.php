@@ -20,7 +20,7 @@ if ( 'page' !== get_option( 'show_on_front' ) ) {
 get_header();
 ?>
 
-<main id="primary" class="site-main" role="main">
+<main id="primary" class="site-main sw-front-page" role="main">
 
 	<?php
 	// Hero Section — presentation only, stays in the theme.

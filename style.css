@@ -352,14 +352,24 @@ th {
     min-height: calc(100vh - var(--sw-header-height) - 200px);
 }
 
+/* Space between the header and the page content. The front page hero sets its own. */
+.site-main {
+    padding-top: var(--sw-spacing-2xl);
+    padding-bottom: var(--sw-spacing-3xl);
+}
+
+.site-main.sw-front-page {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
 /*--------------------------------------------------------------
 # Components - Header
 --------------------------------------------------------------*/
+/* Sticky: the header stays in the page flow, so content always starts below it. */
 .site-header {
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
     z-index: 1000;
     height: var(--sw-header-height);
     background-color: var(--sw-color-bg-primary);
@@ -375,6 +385,13 @@ body.admin-bar .site-header {
 @media screen and (max-width: 782px) {
     body.admin-bar .site-header {
         top: 46px;
+    }
+}
+
+/* Below 601px the admin bar scrolls with the page instead of staying fixed. */
+@media screen and (max-width: 600px) {
+    body.admin-bar .site-header {
+        top: 0;
     }
 }
 
@@ -683,8 +700,9 @@ body.admin-bar .site-header {
 .sw-hero {
     display: flex;
     align-items: center;
-    min-height: calc(100vh - var(--sw-header-height));
-    padding-top: var(--sw-header-height);
+    min-height: clamp(480px, 75vh, 760px);
+    padding-top: var(--sw-spacing-3xl);
+    padding-bottom: var(--sw-spacing-3xl);
 }
 
 .sw-hero-content {
@@ -1178,6 +1196,104 @@ body.admin-bar .site-header {
     padding: var(--sw-spacing-2xl) 0;
     background-color: var(--sw-color-bg-secondary);
     border-top: 1px solid var(--sw-color-border);
+}
+
+/*--------------------------------------------------------------
+# Components - 404
+--------------------------------------------------------------*/
+.error-404 {
+    max-width: 720px;
+    padding-block: var(--sw-spacing-2xl);
+}
+
+.error-404 .sw-error-code {
+    margin-bottom: var(--sw-spacing-sm);
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-lg);
+    color: var(--sw-color-accent);
+}
+
+.error-404 .page-content > p {
+    margin-bottom: var(--sw-spacing-lg);
+    color: var(--sw-color-text-secondary);
+}
+
+.sw-404-actions {
+    margin-bottom: var(--sw-spacing-2xl);
+}
+
+.sw-404-search > p {
+    margin-bottom: var(--sw-spacing-sm);
+    color: var(--sw-color-text-secondary);
+}
+
+/*--------------------------------------------------------------
+# Components - Search form
+--------------------------------------------------------------*/
+.search-form {
+    width: 100%;
+    max-width: 560px;
+}
+
+.search-form-wrapper {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--sw-color-border);
+    border-radius: var(--sw-radius-md);
+    background-color: var(--sw-color-bg-secondary);
+    overflow: hidden;
+    transition: border-color var(--sw-transition-fast);
+}
+
+.search-form-wrapper:focus-within {
+    border-color: var(--sw-color-accent);
+}
+
+.search-form .search-field {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: var(--sw-spacing-sm) var(--sw-spacing-md);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--sw-color-text-primary);
+    font-size: var(--sw-font-size-base);
+}
+
+.search-form .search-field:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.search-form .search-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--sw-color-border);
+    border-radius: 0;
+    background-color: var(--sw-color-bg-tertiary);
+    color: var(--sw-color-text-primary);
+    cursor: pointer;
+}
+
+.search-form .search-submit:hover {
+    background-color: var(--sw-color-accent);
+    color: var(--sw-color-bg-primary);
+}
+
+.search-form .search-submit:focus-visible {
+    outline: 2px solid var(--sw-color-accent);
+    outline-offset: -2px;
+}
+
+.search-form .search-submit svg {
+    width: 18px;
+    height: 18px;
 }
 
 /* Footer widget area */
