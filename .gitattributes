@@ -1,0 +1,3 @@
+# Keep development-only files out of the release zip (git archive).
+/screenshots export-ignore
+/.gitattributes export-ignore

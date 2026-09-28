@@ -1,40 +1,38 @@
-# Translation template for Stackwise
-# Copyright (C) 2024 Rahul Tank
-# This file is distributed under the same license as the Stackwise package.
-#
+# Copyright (C) 2026 Rahul Tank
+# This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Stackwise 1.0.0\n"
+"Project-Id-Version: Stackwise 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/stackwise\n"
-"POT-Creation-Date: 2026-03-01T11:51+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: stackwise-make-pot 1.0\n"
+"POT-Creation-Date: 2026-09-28T08:58:48+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackwise\n"
 
-#. Theme Name of the theme/plugin
+#. Theme Name of the theme
+#: style.css
+#: inc/block-patterns.php:23
 msgid "Stackwise"
 msgstr ""
 
-#. Theme URI of the theme/plugin
-msgid "https://wordpress.org/themes/stackwise/"
+#. Description of the theme
+#: style.css
+msgid "A clean, modern portfolio and blog theme for developers and tech professionals. Stackwise ships with a dark/light mode toggle, a customizable hero section with an optional typing effect, a latest posts preview, social links, a footer widget area and seven block patterns. It is built for keyboard navigation and fast loading, and it works with the block editor."
 msgstr ""
 
-#. Author of the theme/plugin
+#. Author of the theme
+#: style.css
 msgid "Rahul Tank"
 msgstr ""
 
-#. Author URI of the theme/plugin
+#. Author URI of the theme
+#: style.css
 msgid "https://profiles.wordpress.org/rahultank/"
-msgstr ""
-
-#. Description of the theme/plugin
-msgid "A clean, modern developer portfolio theme designed for programmers and tech professionals. Features dark/light mode toggle, project showcase, tech stack display, experience timeline, and full customizer support. Built with accessibility and performance in mind."
 msgstr ""
 
 #: 404.php:21
@@ -53,46 +51,62 @@ msgstr ""
 msgid "Or try searching:"
 msgstr ""
 
-#: archive.php:40 index.php:45 search.php:42
+#: archive.php:40
+#: index.php:45
+#: search.php:42
 msgid "Previous"
 msgstr ""
 
-#: archive.php:41 index.php:46 search.php:43
+#: archive.php:41
+#: index.php:46
+#: search.php:43
 msgid "Next"
 msgstr ""
 
-#: archive.php:42 index.php:47 search.php:44
+#: archive.php:42
+#: index.php:47
+#: search.php:44
 msgid "Page"
 msgstr ""
 
+#. translators: 1: title.
 #: comments.php:36
+#, php-format
 msgid "One comment on &ldquo;%1$s&rdquo;"
 msgstr ""
 
-#: comments.php:70
-msgid "Comments are closed."
-msgstr ""
-
+#. translators: 1: comment count number, 2: title.
 #: comments.php:42
+#, php-format
 msgctxt "comments title"
 msgid "%1$s comment on &ldquo;%2$s&rdquo;"
 msgid_plural "%1$s comments on &ldquo;%2$s&rdquo;"
 msgstr[0] ""
 msgstr[1] ""
 
-#: footer.php:30
+#: comments.php:70
+msgid "Comments are closed."
+msgstr ""
+
+#. translators: %1$s: current year, %2$s: site name
+#: footer.php:36
+#, php-format
 msgid "© %1$s %2$s. All rights reserved."
 msgstr ""
 
-#: footer.php:41
+#. translators: %1$s: Theme name link, %2$s: WordPress link
+#: footer.php:47
+#, php-format
 msgid "Theme: %1$s | Powered by %2$s"
 msgstr ""
 
-#: footer.php:43
-msgid "developer developer"
+#: footer.php:49
+msgid "WordPress"
 msgstr ""
 
-#: functions.php:55 functions.php:345 header.php:52
+#: functions.php:55
+#: functions.php:349
+#: header.php:52
 msgid "Primary Menu"
 msgstr ""
 
@@ -100,68 +114,64 @@ msgstr ""
 msgid "Footer Menu"
 msgstr ""
 
-#: functions.php:162
-msgid "Sidebar"
-msgstr ""
-
-#: functions.php:164
-msgid "Add widgets here."
-msgstr ""
-
-#: functions.php:174
+#: functions.php:178
 msgid "Footer Widget Area"
 msgstr ""
 
-#: functions.php:176
+#: functions.php:180
 msgid "Add footer widgets here."
 msgstr ""
 
-#: functions.php:314 functions.php:351
+#: functions.php:318
+#: functions.php:355
 msgctxt "Theme starter content"
 msgid "Home"
 msgstr ""
 
-#: functions.php:319 functions.php:357
+#: functions.php:323
+#: functions.php:361
 msgctxt "Theme starter content"
 msgid "About"
 msgstr ""
 
-#: functions.php:320
+#: functions.php:324
 msgctxt "Theme starter content"
 msgid "This is the about page. Tell visitors about yourself and your background."
 msgstr ""
 
-#: functions.php:324 functions.php:369
+#: functions.php:328
+#: functions.php:373
 msgctxt "Theme starter content"
 msgid "Contact"
 msgstr ""
 
-#: functions.php:325
+#: functions.php:329
 msgctxt "Theme starter content"
 msgid "Get in touch! Add your contact form shortcode here."
 msgstr ""
 
-#: functions.php:329 functions.php:363
+#: functions.php:333
+#: functions.php:367
 msgctxt "Theme starter content"
 msgid "Blog"
 msgstr ""
 
-#: functions.php:334
+#: functions.php:338
 msgctxt "Theme starter content"
 msgid "E-Commerce Platform"
 msgstr ""
 
-#: functions.php:335
+#: functions.php:339
 msgctxt "Theme starter content"
 msgid "A full-featured e-commerce platform built with React and Node.js."
 msgstr ""
 
-#: functions.php:339
+#: functions.php:343
 msgctxt "Theme starter content"
 msgid "Task Management App"
 msgstr ""
 
-#: functions.php:340
+#: functions.php:344
 msgctxt "Theme starter content"
 msgid "A collaborative task management application with real-time updates."
 msgstr ""
@@ -178,15 +188,12 @@ msgstr ""
 msgid "Toggle dark/light mode"
 msgstr ""
 
-#: inc/block-patterns.php:23
-msgid "Stackwise"
-msgstr ""
-
 #: inc/block-patterns.php:24
 msgid "Patterns for the Stackwise developer portfolio theme."
 msgstr ""
 
-#: inc/block-patterns.php:39 inc/customizer.php:87
+#: inc/block-patterns.php:39
+#: inc/customizer.php:87
 msgid "Hero Section"
 msgstr ""
 
@@ -242,6 +249,22 @@ msgstr ""
 msgid "A blockquote-style testimonial with attribution."
 msgstr ""
 
+#: inc/block-patterns.php:205
+msgid "Outline"
+msgstr ""
+
+#: inc/block-patterns.php:214
+msgid "Terminal"
+msgstr ""
+
+#: inc/block-patterns.php:223
+msgid "Card"
+msgstr ""
+
+#: inc/block-patterns.php:232
+msgid "Accent Border"
+msgstr ""
+
 #: inc/customizer.php:42
 msgid "Theme Options"
 msgstr ""
@@ -262,7 +285,8 @@ msgstr ""
 msgid "Show Hero Section"
 msgstr ""
 
-#: inc/customizer.php:115 template-parts/homepage/hero.php:10
+#: inc/customizer.php:115
+#: template-parts/homepage/hero.php:10
 msgid "Hello, I'm"
 msgstr ""
 
@@ -274,7 +298,8 @@ msgstr ""
 msgid "Your Name"
 msgstr ""
 
-#: inc/customizer.php:151 template-parts/homepage/hero.php:12
+#: inc/customizer.php:151
+#: template-parts/homepage/hero.php:12
 msgid "Full Stack Developer"
 msgstr ""
 
@@ -294,16 +319,18 @@ msgstr ""
 msgid "Enter each text on a new line."
 msgstr ""
 
-#: inc/customizer.php:206 template-parts/homepage/hero.php:13
+#: inc/customizer.php:206
+#: template-parts/homepage/hero.php:13
 msgid "I build things for the web. Passionate about creating elegant solutions to complex problems."
 msgstr ""
 
-#: inc/customizer.php:214 inc/customizer.php:735
+#: inc/customizer.php:214
 msgid "Description"
 msgstr ""
 
-#: inc/customizer.php:224 template-parts/homepage/hero.php:14
-msgid "View Projects"
+#: inc/customizer.php:224
+#: template-parts/homepage/hero.php:14
+msgid "Read the Blog"
 msgstr ""
 
 #: inc/customizer.php:232
@@ -314,211 +341,154 @@ msgstr ""
 msgid "Primary Button URL"
 msgstr ""
 
-#: inc/customizer.php:260 template-parts/homepage/hero.php:16
+#: inc/customizer.php:251
+msgid "Leave blank to link to your posts page."
+msgstr ""
+
+#: inc/customizer.php:261
+#: template-parts/homepage/hero.php:16
 msgid "Download CV"
 msgstr ""
 
-#: inc/customizer.php:268
+#: inc/customizer.php:269
 msgid "Secondary Button Text"
 msgstr ""
 
-#: inc/customizer.php:286
+#: inc/customizer.php:287
 msgid "Secondary Button URL"
 msgstr ""
 
-#: inc/customizer.php:298
-msgid "Tech Stack Section"
+#: inc/customizer.php:288
+msgid "Leave blank to hide this button."
 msgstr ""
 
-#: inc/customizer.php:316
-msgid "Show Tech Stack Section"
-msgstr ""
-
-#: inc/customizer.php:326 template-parts/homepage/tech-stack.php:10
-msgid "Tech Stack"
-msgstr ""
-
-#: inc/customizer.php:334 inc/customizer.php:419 inc/customizer.php:526 inc/customizer.php:611 inc/customizer.php:699
-msgid "Section Title"
-msgstr ""
-
-#: inc/customizer.php:344 template-parts/homepage/tech-stack.php:11
-msgid "Technologies I work with"
-msgstr ""
-
-#: inc/customizer.php:352 inc/customizer.php:437 inc/customizer.php:544 inc/customizer.php:629 inc/customizer.php:717
-msgid "Section Subtitle"
-msgstr ""
-
-#: inc/customizer.php:370
-msgid "Technologies (one per line)"
-msgstr ""
-
-#: inc/customizer.php:373
-msgid "Enter technology names, one per line. Supported: javascript, typescript, react, vue, angular, nodejs, php, python, java, go, rust, html, css, sass, tailwind, bootstrap, mysql, postgresql, mongodb, redis, docker, kubernetes, aws, git, linux, wordpress, laravel, django, nextjs, graphql"
-msgstr ""
-
-#: inc/customizer.php:383
-msgid "Projects Section"
-msgstr ""
-
-#: inc/customizer.php:401
-msgid "Show Projects Section"
-msgstr ""
-
-#: inc/customizer.php:411 template-parts/homepage/projects.php:10
-msgid "Featured Projects"
-msgstr ""
-
-#: inc/customizer.php:429 template-parts/homepage/projects.php:11
-msgid "Some things I've built"
-msgstr ""
-
-#: inc/customizer.php:455
-msgid "Project Category Slug"
-msgstr ""
-
-#: inc/customizer.php:458
-msgid "Enter the category slug for projects (e.g., \"portfolio\"). Posts in this category will be displayed as projects."
-msgstr ""
-
-#: inc/customizer.php:474
-msgid "Number of Projects"
-msgstr ""
-
-#: inc/customizer.php:490
-msgid "Experience Section"
-msgstr ""
-
-#: inc/customizer.php:508
-msgid "Show Experience Section"
-msgstr ""
-
-#: inc/customizer.php:518 template-parts/homepage/experience.php:10
-msgid "Experience"
-msgstr ""
-
-#: inc/customizer.php:536 template-parts/homepage/experience.php:11
-msgid "My professional journey"
-msgstr ""
-
-#: inc/customizer.php:562
-msgid "Experience Items"
-msgstr ""
-
-#: inc/customizer.php:565
-msgid "Format: Date | Title | Company | Description. Separate each entry with a new line. Example: 2023 - Present | Senior Developer | Tech Corp | Leading development team."
-msgstr ""
-
-#: inc/customizer.php:575
+#: inc/customizer.php:300
 msgid "Blog Section"
 msgstr ""
 
-#: inc/customizer.php:593
+#: inc/customizer.php:318
 msgid "Show Blog Section"
 msgstr ""
 
-#: inc/customizer.php:603 template-parts/homepage/blog-preview.php:10
+#: inc/customizer.php:328
+#: template-parts/homepage/blog-preview.php:10
 msgid "Latest Articles"
 msgstr ""
 
-#: inc/customizer.php:621 template-parts/homepage/blog-preview.php:11
+#: inc/customizer.php:336
+msgid "Section Title"
+msgstr ""
+
+#: inc/customizer.php:346
+#: template-parts/homepage/blog-preview.php:11
 msgid "Thoughts, tutorials, and insights"
 msgstr ""
 
-#: inc/customizer.php:647
+#: inc/customizer.php:354
+msgid "Section Subtitle"
+msgstr ""
+
+#: inc/customizer.php:372
 msgid "Number of Posts"
 msgstr ""
 
-#: inc/customizer.php:663
-msgid "Contact Section"
-msgstr ""
-
-#: inc/customizer.php:681
-msgid "Show Contact Section"
-msgstr ""
-
-#: inc/customizer.php:691 template-parts/homepage/contact.php:10
-msgid "Get In Touch"
-msgstr ""
-
-#: inc/customizer.php:709 template-parts/homepage/contact.php:11
-msgid "Let's work together"
-msgstr ""
-
-#: inc/customizer.php:727 template-parts/homepage/contact.php:12
-msgid "I'm currently available for freelance work and full-time positions. If you have a project in mind or just want to say hello, feel free to reach out!"
-msgstr ""
-
-#: inc/customizer.php:753
-msgid "Email Address"
-msgstr ""
-
-#: inc/customizer.php:771
-msgid "Contact Form Shortcode"
-msgstr ""
-
-#: inc/customizer.php:774
-msgid "Enter shortcode from Contact Form 7, WPForms, etc."
-msgstr ""
-
-#: inc/customizer.php:784
+#: inc/customizer.php:388
 msgid "Social Links"
 msgstr ""
 
-#: inc/customizer.php:791
+#: inc/customizer.php:395
 msgid "GitHub URL"
 msgstr ""
 
-#: inc/customizer.php:792
+#: inc/customizer.php:396
 msgid "LinkedIn URL"
 msgstr ""
 
-#: inc/customizer.php:793
+#: inc/customizer.php:397
 msgid "Twitter/X URL"
 msgstr ""
 
-#: inc/customizer.php:794
+#: inc/customizer.php:398
 msgid "Instagram URL"
 msgstr ""
 
-#: inc/customizer.php:795
+#: inc/customizer.php:399
 msgid "YouTube URL"
 msgstr ""
 
-#: inc/customizer.php:796
+#: inc/customizer.php:400
 msgid "Dev.to URL"
 msgstr ""
 
-#: inc/customizer.php:797
+#: inc/customizer.php:401
 msgid "CodePen URL"
 msgstr ""
 
-#: inc/customizer.php:798
+#: inc/customizer.php:402
 msgid "Dribbble URL"
 msgstr ""
 
-#: inc/template-functions.php:214
+#. translators: %s: search query.
+#: inc/template-functions.php:63
+#, php-format
 msgid "Search results for: %s"
 msgstr ""
 
-#: inc/template-functions.php:239
+#: inc/template-functions.php:88
 msgid "Today"
 msgstr ""
 
-#: inc/template-functions.php:242
+#. translators: %d: number of days
+#: inc/template-functions.php:91
+#, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:55
+msgid ", "
+msgstr ""
+
+#. translators: 1: list of categories.
+#: inc/template-tags.php:58
+#, php-format
+msgid "Posted in %1$s"
+msgstr ""
+
+#. translators: used between list items, there is a space after the comma
+#: inc/template-tags.php:62
+msgctxt "list item separator"
+msgid ", "
+msgstr ""
+
+#. translators: 1: list of tags.
+#: inc/template-tags.php:65
+#, php-format
+msgid "Tagged %1$s"
+msgstr ""
+
+#. translators: %s: post title
 #: inc/template-tags.php:75
+#, php-format
 msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
 msgstr ""
 
-#: inc/template-tags.php:92 template-parts/content/content-page.php:44
+#. translators: %s: Name of current post. Only visible to screen readers
+#: inc/template-tags.php:92
+#: template-parts/content/content-page.php:44
+#, php-format
 msgid "Edit <span class=\"screen-reader-text\">%s</span>"
 msgstr ""
+
+#. translators: %d: number of minutes
+#: inc/template-tags.php:164
+#, php-format
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
 
 #: inc/template-tags.php:194
 msgid "GitHub"
@@ -552,34 +522,13 @@ msgstr ""
 msgid "Dribbble"
 msgstr ""
 
-#: inc/template-tags.php:55
-msgid ", "
-msgstr ""
-
-#: inc/template-tags.php:58
-msgid "Posted in %1$s"
-msgstr ""
-
-#: inc/template-tags.php:65
-msgid "Tagged %1$s"
-msgstr ""
-
 #: inc/template-tags.php:247
 msgid "Home"
 msgstr ""
 
-#: inc/template-tags.php:62
-msgctxt "list item separator"
-msgid ", "
-msgstr ""
-
-#: inc/template-tags.php:164
-msgid "%d min read"
-msgid_plural "%d min read"
-msgstr[0] ""
-msgstr[1] ""
-
+#. translators: %s: search query.
 #: search.php:22
+#, php-format
 msgid "Search Results for: %s"
 msgstr ""
 
@@ -588,14 +537,14 @@ msgctxt "label"
 msgid "Search for:"
 msgstr ""
 
-#: searchform.php:19
-msgctxt "submit button"
-msgid "Search"
-msgstr ""
-
 #: searchform.php:17
 msgctxt "placeholder"
 msgid "Search..."
+msgstr ""
+
+#: searchform.php:19
+msgctxt "submit button"
+msgid "Search"
 msgstr ""
 
 #: single.php:25
@@ -606,12 +555,14 @@ msgstr ""
 msgid "Next:"
 msgstr ""
 
-#: template-parts/content/content-none.php:25
-msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
-msgstr ""
-
 #: template-parts/content/content-none.php:15
 msgid "Nothing Found"
+msgstr ""
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content/content-none.php:25
+#, php-format
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
 msgstr ""
 
 #: template-parts/content/content-none.php:38
@@ -622,7 +573,8 @@ msgstr ""
 msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
 msgstr ""
 
-#: template-parts/content/content-page.php:30 template-parts/content/content-single.php:53
+#: template-parts/content/content-page.php:30
+#: template-parts/content/content-single.php:53
 msgid "Pages:"
 msgstr ""
 
@@ -630,11 +582,14 @@ msgstr ""
 msgid "View"
 msgstr ""
 
+#. translators: %s: Name of current post. Only visible to screen readers
 #: template-parts/content/content-single.php:40
+#, php-format
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
 msgstr ""
 
-#: template-parts/content/content.php:32 template-parts/homepage/blog-preview.php:65
+#: template-parts/content/content.php:32
+#: template-parts/homepage/blog-preview.php:65
 msgid "Read more"
 msgstr ""
 
@@ -644,24 +599,4 @@ msgstr ""
 
 #: template-parts/homepage/blog-preview.php:92
 msgid "No posts found. Start writing to display articles here."
-msgstr ""
-
-#: template-parts/homepage/projects.php:86
-msgid "Live Demo"
-msgstr ""
-
-#: template-parts/homepage/projects.php:95
-msgid "Source Code"
-msgstr ""
-
-#: template-parts/homepage/projects.php:105
-msgid "Details"
-msgstr ""
-
-#: template-parts/homepage/projects.php:120
-msgid "View All Projects"
-msgstr ""
-
-#: template-parts/homepage/projects.php:133
-msgid "No projects found. Create posts in the \"portfolio\" category to display them here."
 msgstr ""

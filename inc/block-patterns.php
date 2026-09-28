@@ -16,19 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 function stackwise_register_block_patterns() {
 
 	// Register a pattern category for this theme.
-	if ( function_exists( 'register_block_pattern_category' ) ) {
-		register_block_pattern_category(
-			'stackwise',
-			array(
-				'label'       => esc_html__( 'Stackwise', 'stackwise' ),
-				'description' => esc_html__( 'Patterns for the Stackwise developer portfolio theme.', 'stackwise' ),
-			)
-		);
-	}
-
-	if ( ! function_exists( 'register_block_pattern' ) ) {
-		return;
-	}
+	register_block_pattern_category(
+		'stackwise',
+		array(
+			'label'       => esc_html__( 'Stackwise', 'stackwise' ),
+			'description' => esc_html__( 'Patterns for the Stackwise developer portfolio theme.', 'stackwise' ),
+		)
+	);
 
 	// -------------------------------------------------------------------------
 	// Pattern: Hero Section
@@ -193,9 +187,6 @@ add_action( 'init', 'stackwise_register_block_patterns' );
  * in the block inspector sidebar.
  */
 function stackwise_register_block_styles() {
-    if ( ! function_exists( 'register_block_style' ) ) {
-        return;
-    }
 
     // Outlined button style
     register_block_style(
