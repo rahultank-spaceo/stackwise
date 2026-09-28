@@ -1,6 +1,9 @@
 <?php
 /**
- * Register block patterns for the Stackwise theme
+ * Block patterns and block styles for the Stackwise theme.
+ *
+ * All pattern text is translatable. Patterns never use an h1, because the
+ * page or post title already is the h1.
  *
  * @package Stackwise
  * @since 1.0.0
@@ -11,98 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Register the theme's block pattern category and individual patterns.
+ * Markup for the Skills Columns pattern. Also used by the starter content.
+ *
+ * @return string Block markup.
  */
-function stackwise_register_block_patterns() {
-
-	// Register a pattern category for this theme.
-	register_block_pattern_category(
-		'stackwise',
-		array(
-			'label'       => esc_html__( 'Stackwise', 'stackwise' ),
-			'description' => esc_html__( 'Patterns for the Stackwise developer portfolio theme.', 'stackwise' ),
-		)
-	);
-
-	// -------------------------------------------------------------------------
-	// Pattern: Hero Section
-	// -------------------------------------------------------------------------
-	register_block_pattern(
-		'stackwise/hero-section',
-		array(
-			'title'       => esc_html__( 'Hero Section', 'stackwise' ),
-			'description' => esc_html__( 'A full-width hero section with headline, subheadline, and call-to-action buttons.', 'stackwise' ),
-			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:group {"className":"sw-pattern-hero","style":{"spacing":{"padding":{"top":"6rem","bottom":"6rem"}}}} --><div class="wp-block-group sw-pattern-hero">
-<!-- wp:heading {"level":1,"fontSize":"large"} --><h1 class="wp-block-heading has-large-font-size">Hi, I\'m <strong>Your Name</strong></h1><!-- /wp:heading -->
-<!-- wp:paragraph {"fontSize":"medium"} --><p class="has-medium-font-size">Full Stack Developer &amp; Open Source Enthusiast</p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p>I build fast, accessible, and user-friendly web applications using modern technologies.</p><!-- /wp:paragraph -->
-<!-- wp:buttons --><div class="wp-block-buttons">
-<!-- wp:button {"className":"sw-btn-primary"} --><div class="wp-block-button sw-btn-primary"><a class="wp-block-button__link wp-element-button" href="#projects">View Projects</a></div><!-- /wp:button -->
-<!-- wp:button {"className":"sw-btn-secondary"} --><div class="wp-block-button sw-btn-secondary"><a class="wp-block-button__link wp-element-button" href="#contact">Get In Touch</a></div><!-- /wp:button -->
-</div><!-- /wp:buttons -->
-</div><!-- /wp:group -->',
-		)
-	);
-
-	// -------------------------------------------------------------------------
-	// Pattern: Project Card
-	// -------------------------------------------------------------------------
-	register_block_pattern(
-		'stackwise/project-card',
-		array(
-			'title'       => esc_html__( 'Project Card', 'stackwise' ),
-			'description' => esc_html__( 'A card displaying a project with title, description, tech tags, and links.', 'stackwise' ),
-			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:group {"className":"sw-project-card","style":{"border":{"radius":"8px"},"spacing":{"padding":{"top":"1.5rem","right":"1.5rem","bottom":"1.5rem","left":"1.5rem"}}}} --><div class="wp-block-group sw-project-card">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Project Name</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>A brief description of what this project does and the problem it solves.</p><!-- /wp:paragraph -->
-<!-- wp:group {"className":"sw-tech-tags","layout":{"type":"flex","flexWrap":"wrap"}} --><div class="wp-block-group sw-tech-tags">
-<!-- wp:paragraph {"className":"sw-tag"} --><p class="sw-tag">React</p><!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"sw-tag"} --><p class="sw-tag">Node.js</p><!-- /wp:paragraph -->
-<!-- wp:paragraph {"className":"sw-tag"} --><p class="sw-tag">MongoDB</p><!-- /wp:paragraph -->
-</div><!-- /wp:group -->
-<!-- wp:buttons --><div class="wp-block-buttons">
-<!-- wp:button {"className":"sw-btn-sm"} --><div class="wp-block-button sw-btn-sm"><a class="wp-block-button__link wp-element-button" href="#">Live Demo</a></div><!-- /wp:button -->
-<!-- wp:button {"className":"sw-btn-sm sw-btn-ghost"} --><div class="wp-block-button sw-btn-sm sw-btn-ghost"><a class="wp-block-button__link wp-element-button" href="#">GitHub</a></div><!-- /wp:button -->
-</div><!-- /wp:buttons -->
-</div><!-- /wp:group -->',
-		)
-	);
-
-	// -------------------------------------------------------------------------
-	// Pattern: Skills Grid
-	// -------------------------------------------------------------------------
-	register_block_pattern(
-		'stackwise/skills-grid',
-		array(
-			'title'       => esc_html__( 'Skills Grid', 'stackwise' ),
-			'description' => esc_html__( 'A 3-column grid listing technical skills grouped by category.', 'stackwise' ),
-			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:group {"className":"sw-skills-section"} --><div class="wp-block-group sw-skills-section">
-<!-- wp:heading {"level":2,"textAlign":"center"} --><h2 class="wp-block-heading has-text-align-center">Skills &amp; Technologies</h2><!-- /wp:heading -->
-<!-- wp:columns --><div class="wp-block-columns">
-<!-- wp:column --><div class="wp-block-column">
-<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Frontend</h4><!-- /wp:heading -->
-<!-- wp:list --><ul class="wp-block-list"><li>React / Next.js</li><li>TypeScript</li><li>CSS / Tailwind</li><li>HTML5</li></ul><!-- /wp:list -->
-</div><!-- /wp:column -->
-<!-- wp:column --><div class="wp-block-column">
-<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">Backend</h4><!-- /wp:heading -->
-<!-- wp:list --><ul class="wp-block-list"><li>Node.js</li><li>PHP / Laravel</li><li>Python</li><li>REST &amp; GraphQL</li></ul><!-- /wp:list -->
-</div><!-- /wp:column -->
-<!-- wp:column --><div class="wp-block-column">
-<!-- wp:heading {"level":4} --><h4 class="wp-block-heading">DevOps</h4><!-- /wp:heading -->
-<!-- wp:list --><ul class="wp-block-list"><li>Docker</li><li>AWS</li><li>Git / GitHub</li><li>Linux</li></ul><!-- /wp:list -->
-</div><!-- /wp:column -->
-</div><!-- /wp:columns -->
-</div><!-- /wp:group -->',
-		)
-	);
-
-	// -------------------------------------------------------------------------
-	// Pattern: Skills Columns (no section heading, for the Services section)
-	// -------------------------------------------------------------------------
-	$stackwise_skill_groups = array(
+function stackwise_pattern_skills_columns() {
+	$groups = array(
 		array(
 			'title' => __( 'Frontend', 'stackwise' ),
 			'items' => array( __( 'React and Next.js', 'stackwise' ), __( 'TypeScript', 'stackwise' ), __( 'CSS and Tailwind', 'stackwise' ), __( 'Accessible HTML', 'stackwise' ) ),
@@ -117,151 +34,193 @@ function stackwise_register_block_patterns() {
 		),
 	);
 
-	$stackwise_columns = '';
-	foreach ( $stackwise_skill_groups as $stackwise_group ) {
-		$stackwise_items = '';
-		foreach ( $stackwise_group['items'] as $stackwise_item ) {
-			$stackwise_items .= '<li>' . esc_html( $stackwise_item ) . '</li>';
+	$columns = '';
+	foreach ( $groups as $group ) {
+		$items = '';
+		foreach ( $group['items'] as $item ) {
+			$items .= '<li>' . esc_html( $item ) . '</li>';
 		}
-		$stackwise_columns .= '<!-- wp:column {"className":"sw-skill-card"} --><div class="wp-block-column sw-skill-card">'
-			. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html( $stackwise_group['title'] ) . '</h3><!-- /wp:heading -->'
-			. '<!-- wp:list --><ul class="wp-block-list">' . $stackwise_items . '</ul><!-- /wp:list -->'
+		$columns .= '<!-- wp:column {"className":"sw-skill-card"} --><div class="wp-block-column sw-skill-card">'
+			. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html( $group['title'] ) . '</h3><!-- /wp:heading -->'
+			. '<!-- wp:list --><ul class="wp-block-list">' . $items . '</ul><!-- /wp:list -->'
 			. '</div><!-- /wp:column -->';
 	}
 
+	return '<!-- wp:columns {"className":"sw-skill-cards"} --><div class="wp-block-columns sw-skill-cards">' . $columns . '</div><!-- /wp:columns -->';
+}
+
+/**
+ * Markup for the Call to Action pattern. Also used by the starter content.
+ *
+ * @return string Block markup.
+ */
+function stackwise_pattern_call_to_action() {
+	return '<!-- wp:group {"className":"sw-cta-block","layout":{"type":"constrained"}} --><div class="wp-block-group sw-cta-block">'
+		. '<!-- wp:heading {"textAlign":"center"} --><h2 class="wp-block-heading has-text-align-center">' . esc_html__( 'Let us work together', 'stackwise' ) . '</h2><!-- /wp:heading -->'
+		. '<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">' . esc_html__( 'I am available for freelance projects and full-time roles. Tell me about your idea.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+		. '<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons">'
+		. '<!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'Get in touch', 'stackwise' ) . '</a></div><!-- /wp:button -->'
+		. '</div><!-- /wp:buttons -->'
+		. '</div><!-- /wp:group -->';
+}
+
+/**
+ * Register the theme's block pattern category and patterns.
+ */
+function stackwise_register_block_patterns() {
+
+	register_block_pattern_category(
+		'stackwise',
+		array(
+			'label'       => esc_html__( 'Stackwise', 'stackwise' ),
+			'description' => esc_html__( 'Patterns for the Stackwise developer portfolio theme.', 'stackwise' ),
+		)
+	);
+
+	// Intro: a short introduction for the top of a page.
+	register_block_pattern(
+		'stackwise/intro',
+		array(
+			'title'       => esc_html__( 'Intro', 'stackwise' ),
+			'description' => esc_html__( 'A short introduction with a heading, a lead paragraph and two buttons.', 'stackwise' ),
+			'categories'  => array( 'stackwise' ),
+			'content'     => '<!-- wp:group {"className":"sw-pattern-intro","layout":{"type":"constrained"}} --><div class="wp-block-group sw-pattern-intro">'
+				. '<!-- wp:paragraph {"className":"is-style-sw-terminal"} --><p class="is-style-sw-terminal">' . esc_html__( '> Hello, world', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html__( 'I build fast, accessible websites', 'stackwise' ) . '</h2><!-- /wp:heading -->'
+				. '<!-- wp:paragraph {"className":"sw-lead"} --><p class="sw-lead">' . esc_html__( 'Full stack developer working with WordPress, PHP and JavaScript. I care about clean code and interfaces that work for everyone.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '<!-- wp:buttons --><div class="wp-block-buttons">'
+				. '<!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'See my work', 'stackwise' ) . '</a></div><!-- /wp:button -->'
+				. '<!-- wp:button {"className":"is-style-sw-outline"} --><div class="wp-block-button is-style-sw-outline"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'Contact me', 'stackwise' ) . '</a></div><!-- /wp:button -->'
+				. '</div><!-- /wp:buttons -->'
+				. '</div><!-- /wp:group -->',
+		)
+	);
+
+	// Skills Columns: three cards of skills.
 	register_block_pattern(
 		'stackwise/skills-columns',
 		array(
 			'title'       => esc_html__( 'Skills Columns', 'stackwise' ),
 			'description' => esc_html__( 'Three cards of skills grouped by area, without a section heading.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:columns {"className":"sw-skill-cards"} --><div class="wp-block-columns sw-skill-cards">' . $stackwise_columns . '</div><!-- /wp:columns -->',
+			'content'     => stackwise_pattern_skills_columns(),
 		)
 	);
 
-	// -------------------------------------------------------------------------
-	// Pattern: Experience Timeline Item
-	// -------------------------------------------------------------------------
+	// Project Card.
+	register_block_pattern(
+		'stackwise/project-card',
+		array(
+			'title'       => esc_html__( 'Project Card', 'stackwise' ),
+			'description' => esc_html__( 'A card with a project name, a short description, technology tags and a link.', 'stackwise' ),
+			'categories'  => array( 'stackwise' ),
+			'content'     => '<!-- wp:group {"className":"is-style-sw-card sw-project-card-pattern"} --><div class="wp-block-group is-style-sw-card sw-project-card-pattern">'
+				. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html__( 'Project name', 'stackwise' ) . '</h3><!-- /wp:heading -->'
+				. '<!-- wp:paragraph --><p>' . esc_html__( 'What the project does, the problem it solves and your role in it.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '<!-- wp:paragraph {"className":"sw-tech-tags"} --><p class="sw-tech-tags"><code>React</code> <code>Node.js</code> <code>PostgreSQL</code></p><!-- /wp:paragraph -->'
+				. '<!-- wp:buttons --><div class="wp-block-buttons">'
+				. '<!-- wp:button {"className":"is-style-sw-outline"} --><div class="wp-block-button is-style-sw-outline"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'View project', 'stackwise' ) . '</a></div><!-- /wp:button -->'
+				. '</div><!-- /wp:buttons -->'
+				. '</div><!-- /wp:group -->',
+		)
+	);
+
+	// Experience Timeline Item.
 	register_block_pattern(
 		'stackwise/timeline-item',
 		array(
 			'title'       => esc_html__( 'Experience Timeline Item', 'stackwise' ),
-			'description' => esc_html__( 'A single timeline entry with date, role, company, and description.', 'stackwise' ),
+			'description' => esc_html__( 'A timeline entry with dates, role, company and a description.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:group {"className":"sw-timeline-item","style":{"spacing":{"padding":{"left":"2rem"},"margin":{"bottom":"2rem"}}}} --><div class="wp-block-group sw-timeline-item">
-<!-- wp:paragraph {"className":"sw-timeline-date","fontSize":"small"} --><p class="sw-timeline-date has-small-font-size">2023 – Present</p><!-- /wp:paragraph -->
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Senior Developer</h3><!-- /wp:heading -->
-<!-- wp:paragraph {"className":"sw-timeline-company"} --><p class="sw-timeline-company"><strong>Tech Company Inc.</strong></p><!-- /wp:paragraph -->
-<!-- wp:paragraph --><p>Led development of key product features, reduced load time by 40%, and mentored a team of 4 junior engineers.</p><!-- /wp:paragraph -->
-</div><!-- /wp:group -->',
+			'content'     => '<!-- wp:group {"className":"sw-timeline-entry"} --><div class="wp-block-group sw-timeline-entry">'
+				. '<!-- wp:paragraph {"className":"sw-timeline-date"} --><p class="sw-timeline-date">' . esc_html__( '2023 to present', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html__( 'Senior Developer', 'stackwise' ) . '</h3><!-- /wp:heading -->'
+				. '<!-- wp:paragraph {"className":"sw-timeline-company"} --><p class="sw-timeline-company">' . esc_html__( 'Company name', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '<!-- wp:paragraph --><p>' . esc_html__( 'What you worked on, what you improved and what you learned.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '</div><!-- /wp:group -->',
 		)
 	);
 
-	// -------------------------------------------------------------------------
-	// Pattern: Call to Action
-	// -------------------------------------------------------------------------
+	// Call to Action.
 	register_block_pattern(
 		'stackwise/call-to-action',
 		array(
 			'title'       => esc_html__( 'Call to Action', 'stackwise' ),
-			'description' => esc_html__( 'A centered call-to-action block with headline and a button.', 'stackwise' ),
+			'description' => esc_html__( 'A centered call to action with a heading, a sentence and a button.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:group {"className":"sw-cta-block","textAlign":"center","style":{"spacing":{"padding":{"top":"4rem","bottom":"4rem"}}}} --><div class="wp-block-group sw-cta-block">
-<!-- wp:heading {"textAlign":"center","level":2} --><h2 class="wp-block-heading has-text-align-center">Let\'s Work Together</h2><!-- /wp:heading -->
-<!-- wp:paragraph {"align":"center"} --><p class="has-text-align-center">I\'m currently available for freelance projects and full-time opportunities.</p><!-- /wp:paragraph -->
-<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"}} --><div class="wp-block-buttons">
-<!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="mailto:hello@example.com">Get In Touch</a></div><!-- /wp:button -->
-</div><!-- /wp:buttons -->
-</div><!-- /wp:group -->',
+			'content'     => stackwise_pattern_call_to_action(),
 		)
 	);
 
-	// -------------------------------------------------------------------------
-	// Pattern: Code Showcase
-	// -------------------------------------------------------------------------
+	// Code Showcase.
 	register_block_pattern(
 		'stackwise/code-showcase',
 		array(
 			'title'       => esc_html__( 'Code Showcase', 'stackwise' ),
-			'description' => esc_html__( 'A two-column layout with explanatory text alongside a code block.', 'stackwise' ),
+			'description' => esc_html__( 'Two columns: a short explanation next to a code block.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:columns {"verticalAlignment":"center"} --><div class="wp-block-columns are-vertically-aligned-center">
-<!-- wp:column --><div class="wp-block-column">
-<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">Clean, Readable Code</h3><!-- /wp:heading -->
-<!-- wp:paragraph --><p>I write maintainable, well-documented code following SOLID principles and modern best practices.</p><!-- /wp:paragraph -->
-</div><!-- /wp:column -->
-<!-- wp:column --><div class="wp-block-column">
-<!-- wp:code --><pre class="wp-block-code"><code>function greet( name ) {
-  return `Hello, ${name}!`;
-}
-
-console.log( greet( \'World\' ) );</code></pre><!-- /wp:code -->
-</div><!-- /wp:column -->
-</div><!-- /wp:columns -->',
+			'content'     => '<!-- wp:columns {"verticalAlignment":"center"} --><div class="wp-block-columns are-vertically-aligned-center">'
+				. '<!-- wp:column {"verticalAlignment":"center"} --><div class="wp-block-column is-vertically-aligned-center">'
+				. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html__( 'Clean, readable code', 'stackwise' ) . '</h3><!-- /wp:heading -->'
+				. '<!-- wp:paragraph --><p>' . esc_html__( 'Explain what the code does and why it matters.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '</div><!-- /wp:column -->'
+				. '<!-- wp:column {"verticalAlignment":"center"} --><div class="wp-block-column is-vertically-aligned-center">'
+				. '<!-- wp:code --><pre class="wp-block-code"><code>function greet( name ) {' . "\n" . '  return `Hello, ${name}!`;' . "\n" . '}</code></pre><!-- /wp:code -->'
+				. '</div><!-- /wp:column -->'
+				. '</div><!-- /wp:columns -->',
 		)
 	);
 
-	// -------------------------------------------------------------------------
-	// Pattern: Testimonial
-	// -------------------------------------------------------------------------
+	// Testimonial.
 	register_block_pattern(
 		'stackwise/testimonial',
 		array(
 			'title'       => esc_html__( 'Testimonial', 'stackwise' ),
-			'description' => esc_html__( 'A blockquote-style testimonial with attribution.', 'stackwise' ),
+			'description' => esc_html__( 'A quote from a client or colleague with their name.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:group {"className":"sw-testimonial","style":{"spacing":{"padding":{"top":"2rem","right":"2rem","bottom":"2rem","left":"2rem"}},"border":{"radius":"8px"}}} --><div class="wp-block-group sw-testimonial">
-<!-- wp:quote --><blockquote class="wp-block-quote">
-<!-- wp:paragraph --><p>Working with this developer was an outstanding experience. The code quality, communication, and delivery were all top-notch.</p><!-- /wp:paragraph -->
-<cite>Jane Smith — CEO, Example Company</cite></blockquote><!-- /wp:quote -->
-</div><!-- /wp:group -->',
+			'content'     => '<!-- wp:quote {"className":"is-style-sw-accent"} --><blockquote class="wp-block-quote is-style-sw-accent">'
+				. '<!-- wp:paragraph --><p>' . esc_html__( 'Add a short quote from someone you have worked with.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '<cite>' . esc_html__( 'Name, role and company', 'stackwise' ) . '</cite></blockquote><!-- /wp:quote -->',
 		)
 	);
 }
 add_action( 'init', 'stackwise_register_block_patterns' );
 
 /**
- * Register custom block styles for core blocks.
- *
- * Adds Stackwise-specific style variations that authors can select
- * in the block inspector sidebar.
+ * Register block style variations. Their CSS is in style.css and
+ * assets/css/editor-style.css.
  */
 function stackwise_register_block_styles() {
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'sw-outline',
+			'label' => esc_html__( 'Outline', 'stackwise' ),
+		)
+	);
 
-    // Outlined button style
-    register_block_style(
-        'core/button',
-        array(
-            'name'  => 'sw-outline',
-            'label' => esc_html__( 'Outline', 'stackwise' ),
-        )
-    );
+	register_block_style(
+		'core/paragraph',
+		array(
+			'name'  => 'sw-terminal',
+			'label' => esc_html__( 'Terminal', 'stackwise' ),
+		)
+	);
 
-    // Terminal / monospace paragraph style
-    register_block_style(
-        'core/paragraph',
-        array(
-            'name'  => 'sw-terminal',
-            'label' => esc_html__( 'Terminal', 'stackwise' ),
-        )
-    );
+	register_block_style(
+		'core/group',
+		array(
+			'name'  => 'sw-card',
+			'label' => esc_html__( 'Card', 'stackwise' ),
+		)
+	);
 
-    // Card-style group
-    register_block_style(
-        'core/group',
-        array(
-            'name'  => 'sw-card',
-            'label' => esc_html__( 'Card', 'stackwise' ),
-        )
-    );
-
-    // Accent-border quote
-    register_block_style(
-        'core/quote',
-        array(
-            'name'  => 'sw-accent',
-            'label' => esc_html__( 'Accent Border', 'stackwise' ),
-        )
-    );
+	register_block_style(
+		'core/quote',
+		array(
+			'name'  => 'sw-accent',
+			'label' => esc_html__( 'Accent Border', 'stackwise' ),
+		)
+	);
 }
 add_action( 'init', 'stackwise_register_block_styles' );

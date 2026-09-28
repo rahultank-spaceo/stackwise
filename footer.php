@@ -23,8 +23,19 @@
             <?php endif; ?>
 
             <div class="sw-footer-content">
-                <?php if ( has_nav_menu( 'footer' ) || stackwise_has_social_links() ) : ?>
                 <div class="sw-footer-top">
+                    <div class="sw-footer-brand">
+                        <p class="sw-footer-site-title">
+                            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+                        </p>
+                        <?php
+                        $stackwise_footer_tagline = get_bloginfo( 'description', 'display' );
+                        if ( $stackwise_footer_tagline ) :
+                            ?>
+                            <p class="sw-footer-tagline"><?php echo esc_html( $stackwise_footer_tagline ); ?></p>
+                        <?php endif; ?>
+                    </div>
+
                     <?php if ( has_nav_menu( 'footer' ) ) : ?>
                         <nav class="sw-footer-nav" aria-label="<?php esc_attr_e( 'Footer Menu', 'stackwise' ); ?>">
                             <?php
@@ -46,7 +57,6 @@
                         </div>
                     <?php endif; ?>
                 </div><!-- .sw-footer-top -->
-                <?php endif; ?>
 
                 <div class="sw-footer-bottom">
                     <div class="sw-footer-copyright">

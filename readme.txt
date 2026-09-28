@@ -52,6 +52,14 @@ When "Your latest posts" is selected, the homepage shows your blog posts.
 Go to Appearance > Customize > Theme Options > Theme Colors and choose a
 color for the accent. The change previews live.
 
+= What happens when I activate the theme on a new site? =
+
+On a new site, open Appearance > Customize. Stackwise previews starter
+content: Home, About Me, What I Do, Blog and Contact pages, the front page
+sections, a primary and a footer menu, and footer widgets. Nothing is created
+until you click Publish. The Projects section needs a category, so choose one
+in Theme Options > Front Page Sections after publishing.
+
 = How do I set up the front page sections? =
 
 1. Set a static front page in Settings > Reading.
@@ -93,6 +101,9 @@ Yes. Create a standard WordPress child theme using Stackwise as the Template.
 * Fixed: the static front page now shows the page's own content.
 * Added: front page sections for About, Services, Projects and Contact, filled from a page or category you choose.
 * Added: a Contact page template and a Skills Columns block pattern.
+* Added: starter content with pages, front page sections, menus and footer widgets.
+* Changed: all block pattern text is translatable, patterns no longer use an h1, and the four block styles (Outline, Terminal, Card, Accent Border) now have styles on the front end and in the editor.
+* Changed: the footer always shows the site title and tagline.
 * Added: redesigned blog listings, single posts, pages, comments, footer, search and 404 page, for mobile, tablet, laptop and desktop screens.
 * Added: related posts, author box, and previous and next post cards.
 * Changed: the Tech Stack, Projects, Experience and Contact sections and their Customizer options were removed from the theme.

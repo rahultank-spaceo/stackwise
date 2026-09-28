@@ -306,79 +306,96 @@ function stackwise_get_customizer_css() {
 }
 
 /**
- * Get starter content
+ * Starter content for new sites.
  *
- * @return array Starter content array
+ * Shown in the Customizer preview on a fresh site and created only when the
+ * user publishes the Customizer. It sets up the pages, front page sections,
+ * menus and footer widgets so the theme looks complete from the start.
+ *
+ * @return array Starter content definition.
  */
 function stackwise_get_starter_content() {
+    $paragraph = static function ( $text ) {
+        return '<!-- wp:paragraph --><p>' . esc_html( $text ) . '</p><!-- /wp:paragraph -->';
+    };
+
     return array(
-        'posts'     => array(
-            'home'    => array(
+        'posts'       => array(
+            'home'     => array(
                 'post_type'    => 'page',
-                'post_title'   => esc_html_x( 'Home', 'Theme starter content', 'stackwise' ),
+                'post_title'   => _x( 'Home', 'Theme starter content', 'stackwise' ),
                 'post_content' => '',
             ),
-            'about'   => array(
+            'about'    => array(
                 'post_type'    => 'page',
-                'post_title'   => esc_html_x( 'About', 'Theme starter content', 'stackwise' ),
-                'post_content' => esc_html_x( 'This is the about page. Tell visitors about yourself and your background.', 'Theme starter content', 'stackwise' ),
+                'post_title'   => _x( 'About Me', 'Theme starter content', 'stackwise' ),
+                'post_content' => $paragraph( _x( 'I am a developer who builds fast, accessible websites. Use this page to tell visitors who you are, what you work on and what you care about.', 'Theme starter content', 'stackwise' ) )
+                    . $paragraph( _x( 'Add a featured image to this page to show a photo next to this text on the front page.', 'Theme starter content', 'stackwise' ) ),
             ),
-            'contact' => array(
+            'services' => array(
                 'post_type'    => 'page',
-                'post_title'   => esc_html_x( 'Contact', 'Theme starter content', 'stackwise' ),
-                'post_content' => esc_html_x( 'Get in touch! Add your contact form shortcode here.', 'Theme starter content', 'stackwise' ),
+                'post_title'   => _x( 'What I Do', 'Theme starter content', 'stackwise' ),
+                'post_content' => stackwise_pattern_skills_columns(),
             ),
-            'blog'    => array(
+            'blog'     => array(
+                'post_type'  => 'page',
+                'post_title' => _x( 'Blog', 'Theme starter content', 'stackwise' ),
+            ),
+            'contact'  => array(
                 'post_type'    => 'page',
-                'post_title'   => esc_html_x( 'Blog', 'Theme starter content', 'stackwise' ),
-                'post_content' => '',
-            ),
-            'project-one' => array(
-                'post_type'    => 'post',
-                'post_title'   => esc_html_x( 'E-Commerce Platform', 'Theme starter content', 'stackwise' ),
-                'post_content' => esc_html_x( 'A full-featured e-commerce platform built with React and Node.js.', 'Theme starter content', 'stackwise' ),
-            ),
-            'project-two' => array(
-                'post_type'    => 'post',
-                'post_title'   => esc_html_x( 'Task Management App', 'Theme starter content', 'stackwise' ),
-                'post_content' => esc_html_x( 'A collaborative task management application with real-time updates.', 'Theme starter content', 'stackwise' ),
+                'post_title'   => _x( 'Contact', 'Theme starter content', 'stackwise' ),
+                'template'     => 'template-contact.php',
+                'post_content' => $paragraph( _x( 'Have a project in mind or just want to say hello? Add a contact form block from your form plugin here, and set your email address and location in Appearance > Customize > Theme Options.', 'Theme starter content', 'stackwise' ) ),
             ),
         ),
-        'nav_menus' => array(
+        'options'     => array(
+            'show_on_front'  => 'page',
+            'page_on_front'  => '{{home}}',
+            'page_for_posts' => '{{blog}}',
+        ),
+        'theme_mods'  => array(
+            'stackwise_fp_about_page'    => '{{about}}',
+            'stackwise_fp_services_page' => '{{services}}',
+            'stackwise_fp_contact_page'  => '{{contact}}',
+        ),
+        'widgets'     => array(
+            'footer-1' => array(
+                'text_about',
+                'recent-posts',
+                'categories',
+            ),
+        ),
+        'nav_menus'   => array(
             'primary' => array(
-                'name'  => esc_html__( 'Primary Menu', 'stackwise' ),
+                'name'  => __( 'Primary Menu', 'stackwise' ),
                 'items' => array(
-                    'page_home'    => array(
-                        'type'  => 'post_type',
+                    'link_home',
+                    'page_about'    => array(
+                        'type'      => 'post_type',
                         'object'    => 'page',
-                        'object_id' => '{{home}}',
-                        'title'     => esc_html_x( 'Home', 'Theme starter content', 'stackwise' ),
+                        'object_id' => '{{about}}',
                     ),
+                    'page_services' => array(
+                        'type'      => 'post_type',
+                        'object'    => 'page',
+                        'object_id' => '{{services}}',
+                    ),
+                    'page_blog',
+                    'page_contact',
+                ),
+            ),
+            'footer'  => array(
+                'name'  => __( 'Footer Menu', 'stackwise' ),
+                'items' => array(
                     'page_about'   => array(
                         'type'      => 'post_type',
                         'object'    => 'page',
                         'object_id' => '{{about}}',
-                        'title'     => esc_html_x( 'About', 'Theme starter content', 'stackwise' ),
                     ),
-                    'page_blog'    => array(
-                        'type'      => 'post_type',
-                        'object'    => 'page',
-                        'object_id' => '{{blog}}',
-                        'title'     => esc_html_x( 'Blog', 'Theme starter content', 'stackwise' ),
-                    ),
-                    'page_contact' => array(
-                        'type'      => 'post_type',
-                        'object'    => 'page',
-                        'object_id' => '{{contact}}',
-                        'title'     => esc_html_x( 'Contact', 'Theme starter content', 'stackwise' ),
-                    ),
+                    'page_blog',
+                    'page_contact',
                 ),
             ),
-        ),
-        'options'   => array(
-            'show_on_front'  => 'page',
-            'page_on_front'  => '{{home}}',
-            'page_for_posts' => '{{blog}}',
         ),
     );
 }

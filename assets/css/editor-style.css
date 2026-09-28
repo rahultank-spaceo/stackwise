@@ -48,7 +48,7 @@
 	--sw-color-border:        #30363d;
 	--sw-color-text-primary:  #e6edf3;
 	--sw-color-text-secondary:#8b949e;
-	--sw-color-text-muted:    #6e7681;
+	--sw-color-text-muted:    #848d97;
 	--sw-color-accent:        #58a6ff;
 	--sw-color-accent-hover:  #79b8ff;
 	--sw-color-success:       #3fb950;
@@ -69,6 +69,10 @@
 	--sw-spacing-md: 1rem;
 	--sw-spacing-lg: 1.5rem;
 	--sw-spacing-xl: 2rem;
+	--sw-spacing-2xl: 3rem;
+
+	--sw-font-size-sm: 0.875rem;
+	--sw-font-size-lg: 1.125rem;
 }
 
 /*--------------------------------------------------------------
@@ -456,3 +460,123 @@
 	outline: 2px solid var(--sw-color-accent);
 	outline-offset: 2px;
 }
+
+/*--------------------------------------------------------------
+# Block styles and patterns
+--------------------------------------------------------------*/
+.wp-block-button__link {
+    background-color: var(--sw-color-accent);
+    color: var(--sw-color-bg-primary);
+    padding: 0.6em 1.4em;
+    text-decoration: none;
+}
+
+/* Buttons are not text links, so they are not underlined inside content. */
+.entry-content .wp-block-button__link,
+.wp-block-button .wp-block-button__link {
+    text-decoration: none;
+}
+
+.wp-block-button__link:hover,
+.wp-block-button__link:focus {
+    background-color: var(--sw-color-accent-hover);
+    color: var(--sw-color-bg-primary);
+}
+
+/* Button: Outline */
+.wp-block-button.is-style-sw-outline .wp-block-button__link {
+    border: 1px solid currentColor;
+    background-color: transparent;
+    color: var(--sw-color-accent);
+}
+
+.wp-block-button.is-style-sw-outline .wp-block-button__link:hover,
+.wp-block-button.is-style-sw-outline .wp-block-button__link:focus {
+    background-color: var(--sw-color-bg-secondary);
+    color: var(--sw-color-accent);
+}
+
+/* Paragraph: Terminal */
+p.is-style-sw-terminal {
+    padding: 0.5em 1em;
+    border-left: 3px solid var(--sw-color-accent);
+    border-radius: var(--sw-radius-sm);
+    background-color: var(--sw-color-bg-secondary);
+    color: var(--sw-color-accent);
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-sm);
+}
+
+/* Group: Card */
+.wp-block-group.is-style-sw-card {
+    padding: var(--sw-spacing-lg);
+    border: 1px solid var(--sw-color-border);
+    border-radius: var(--sw-radius-lg);
+    background-color: var(--sw-color-bg-secondary);
+}
+
+/* Quote: Accent Border */
+.wp-block-quote.is-style-sw-accent {
+    padding: var(--sw-spacing-md) var(--sw-spacing-lg);
+    border-left: 4px solid var(--sw-color-accent);
+    border-radius: 0 var(--sw-radius-md) var(--sw-radius-md) 0;
+    background-color: var(--sw-color-bg-secondary);
+    font-size: var(--sw-font-size-lg);
+}
+
+.wp-block-quote.is-style-sw-accent cite {
+    font-size: var(--sw-font-size-sm);
+    color: var(--sw-color-text-muted);
+}
+
+/* Pattern helpers */
+.sw-lead {
+    font-size: var(--sw-font-size-lg);
+    color: var(--sw-color-text-secondary);
+}
+
+.sw-tech-tags code {
+    margin-right: var(--sw-spacing-xs);
+}
+
+.sw-timeline-entry {
+    position: relative;
+    padding-left: var(--sw-spacing-lg);
+    border-left: 2px solid var(--sw-color-border);
+}
+
+.sw-timeline-entry::before {
+    content: '';
+    position: absolute;
+    top: 0.45em;
+    left: -7px;
+    width: 12px;
+    height: 12px;
+    border: 2px solid var(--sw-color-accent);
+    border-radius: 50%;
+    background-color: var(--sw-color-bg-primary);
+}
+
+.sw-timeline-entry .sw-timeline-date {
+    margin: 0;
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-sm);
+    color: var(--sw-color-accent);
+}
+
+.sw-timeline-entry h3 {
+    margin: var(--sw-spacing-xs) 0;
+}
+
+.sw-timeline-entry .sw-timeline-company {
+    margin: 0 0 var(--sw-spacing-sm);
+    color: var(--sw-color-text-muted);
+}
+
+.sw-cta-block {
+    padding: var(--sw-spacing-2xl) var(--sw-spacing-lg);
+    border: 1px solid var(--sw-color-border);
+    border-radius: var(--sw-radius-lg);
+    background-color: var(--sw-color-bg-secondary);
+}
+
