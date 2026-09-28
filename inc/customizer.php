@@ -344,10 +344,29 @@ function stackwise_customize_register( $wp_customize ) {
     $wp_customize->add_control(
         'stackwise_fp_contact_email',
         array(
-            'label'       => __( 'Contact Section: Email Address', 'stackwise' ),
-            'description' => __( 'Optional. Shown as a button in the Contact section. Your social links are shown there too.', 'stackwise' ),
+            'label'       => __( 'Contact Email Address', 'stackwise' ),
+            'description' => __( 'Optional. Shown in the front page Contact section and on pages that use the Contact template, together with your social links.', 'stackwise' ),
             'section'     => 'stackwise_frontpage_sections',
             'type'        => 'email',
+        )
+    );
+
+    // Location shown on pages that use the Contact template.
+    $wp_customize->add_setting(
+        'stackwise_contact_location',
+        array(
+            'default'           => '',
+            'sanitize_callback' => 'sanitize_text_field',
+        )
+    );
+
+    $wp_customize->add_control(
+        'stackwise_contact_location',
+        array(
+            'label'       => __( 'Contact Location', 'stackwise' ),
+            'description' => __( 'Optional. For example: London, UK. Shown on pages that use the Contact template.', 'stackwise' ),
+            'section'     => 'stackwise_frontpage_sections',
+            'type'        => 'text',
         )
     );
 

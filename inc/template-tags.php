@@ -242,16 +242,22 @@ if ( ! function_exists( 'stackwise_social_links' ) ) :
             ),
         );
 
+        $links = '';
         foreach ( $social_links as $key => $data ) {
             $url = get_theme_mod( 'stackwise_social_' . $key );
             if ( $url ) {
-                printf(
+                $links .= sprintf(
                     '<a href="%1$s" class="sw-social-link" target="_blank" rel="noopener noreferrer" aria-label="%2$s">%3$s</a>',
                     esc_url( $url ),
-                    esc_attr( $data['label'] ),
-                    $data['icon'] // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    /* translators: %s: social network name. */
+                    esc_attr( sprintf( __( '%s (opens in a new tab)', 'stackwise' ), $data['label'] ) ),
+                    str_replace( '<svg ', '<svg aria-hidden="true" focusable="false" ', $data['icon'] )
                 );
             }
+        }
+
+        if ( $links ) {
+            echo '<div class="sw-social-links">' . $links . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped values and static SVG markup above.
         }
     }
 endif;

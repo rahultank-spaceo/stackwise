@@ -63,6 +63,14 @@ color for the accent. The change previews live.
 A section is hidden until you choose a page or category for it. The Hero
 and Latest Articles sections have Show/Hide toggles.
 
+= How do I make a contact page? =
+
+Create a page and choose the "Contact" template in the page settings. Add a
+contact form block from any form plugin to the page content. The theme styles
+the form but does not include one. The email address, location and social
+links set in Appearance > Customize > Theme Options are shown in a card next
+to the content.
+
 = How do I add social media links? =
 
 In Appearance > Customize > Theme Options > Social Links, paste the full URL
@@ -84,6 +92,7 @@ Yes. Create a standard WordPress child theme using Stackwise as the Template.
 * Fixed: the front page now respects Settings > Reading, including "Your latest posts".
 * Fixed: the static front page now shows the page's own content.
 * Added: front page sections for About, Services, Projects and Contact, filled from a page or category you choose.
+* Added: a Contact page template and a Skills Columns block pattern.
 * Added: redesigned blog listings, single posts, pages, comments, footer, search and 404 page, for mobile, tablet, laptop and desktop screens.
 * Added: related posts, author box, and previous and next post cards.
 * Changed: the Tech Stack, Projects, Experience and Contact sections and their Customizer options were removed from the theme.

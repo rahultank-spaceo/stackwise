@@ -2351,6 +2351,153 @@ object {
 }
 
 /*--------------------------------------------------------------
+# Contact page template
+--------------------------------------------------------------*/
+.sw-contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sw-spacing-2xl);
+    max-width: var(--sw-content-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.sw-contact-layout.has-card {
+    max-width: none;
+}
+
+@media screen and (min-width: 1024px) {
+    .sw-contact-layout.has-card {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: var(--sw-spacing-3xl);
+        align-items: start;
+    }
+}
+
+.sw-contact-main .entry-header {
+    margin-bottom: var(--sw-spacing-xl);
+}
+
+.sw-contact-main .entry-title {
+    margin: 0;
+    font-size: clamp(var(--sw-font-size-3xl), 5vw, var(--sw-font-size-5xl));
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.sw-contact-card {
+    padding: var(--sw-spacing-lg);
+    border: 1px solid var(--sw-color-border);
+    border-radius: var(--sw-radius-lg);
+    background-color: var(--sw-color-bg-secondary);
+}
+
+@media screen and (min-width: 1024px) {
+    .sw-contact-card {
+        position: sticky;
+        top: calc(var(--sw-header-height) + var(--sw-spacing-lg));
+    }
+
+    .admin-bar .sw-contact-card {
+        top: calc(var(--sw-header-height) + var(--sw-spacing-lg) + 32px);
+    }
+}
+
+.sw-contact-card-title {
+    margin: 0 0 var(--sw-spacing-md);
+    font-size: var(--sw-font-size-lg);
+}
+
+.sw-contact-list {
+    margin: 0;
+}
+
+.sw-contact-item {
+    padding: var(--sw-spacing-sm) 0;
+    border-bottom: 1px dashed var(--sw-color-border);
+}
+
+.sw-contact-item:last-child {
+    border-bottom: 0;
+}
+
+.sw-contact-item dt {
+    margin-bottom: 2px;
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sw-color-text-muted);
+}
+
+.sw-contact-item dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.sw-contact-social {
+    margin-top: var(--sw-spacing-lg);
+}
+
+.sw-contact-social .sw-social-links {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+.sw-contact-social-label {
+    margin: 0 0 var(--sw-spacing-sm);
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-xs);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sw-color-text-muted);
+}
+
+/* Forms added to content by form plugins (the theme provides styling only). */
+.entry-content form label {
+    display: block;
+    margin-bottom: var(--sw-spacing-xs);
+    font-family: var(--sw-font-mono);
+    font-size: var(--sw-font-size-sm);
+    color: var(--sw-color-text-secondary);
+}
+
+.entry-content form p {
+    margin-bottom: var(--sw-spacing-md);
+}
+
+.entry-content input[type="submit"],
+.entry-content button[type="submit"],
+.entry-content .wpcf7-submit,
+.entry-content .wpforms-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: var(--sw-spacing-sm) var(--sw-spacing-xl);
+    border: 0;
+    border-radius: var(--sw-radius-md);
+    background-color: var(--sw-color-accent);
+    color: var(--sw-color-bg-primary);
+    font-family: var(--sw-font-mono);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.entry-content input[type="submit"]:hover,
+.entry-content button[type="submit"]:hover,
+.entry-content .wpcf7-submit:hover,
+.entry-content .wpforms-submit:hover {
+    background-color: var(--sw-color-accent-hover);
+}
+
+.entry-content input[type="submit"]:focus-visible,
+.entry-content button[type="submit"]:focus-visible {
+    outline: 2px solid var(--sw-color-accent);
+    outline-offset: 2px;
+}
+
+/*--------------------------------------------------------------
 # Single posts and pages
 --------------------------------------------------------------*/
 :root {
