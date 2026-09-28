@@ -435,6 +435,7 @@ body.admin-bar .site-header {
 }
 
 .nav-menu li {
+    position: relative;
     margin: 0;
 }
 
@@ -445,6 +446,7 @@ body.admin-bar .site-header {
     font-family: var(--sw-font-mono);
     font-size: var(--sw-font-size-sm);
     text-decoration: none;
+    white-space: nowrap;
     border-radius: var(--sw-radius-md);
     transition: all var(--sw-transition-fast);
 }
@@ -454,6 +456,159 @@ body.admin-bar .site-header {
 .nav-menu .current_page_item a {
     color: var(--sw-color-text-primary);
     background-color: var(--sw-color-bg-secondary);
+}
+
+/* Sub-menus: dropdowns that open on hover and on keyboard focus */
+.nav-menu .sub-menu,
+.nav-menu .children {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1001;
+    min-width: 200px;
+    margin: 0;
+    padding: var(--sw-spacing-xs);
+    list-style: none;
+    background-color: var(--sw-color-bg-primary);
+    border: 1px solid var(--sw-color-border);
+    border-radius: var(--sw-radius-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(4px);
+    transition: opacity var(--sw-transition-fast), visibility var(--sw-transition-fast), transform var(--sw-transition-fast);
+}
+
+.nav-menu .sub-menu .sub-menu,
+.nav-menu .children .children {
+    top: 0;
+    left: 100%;
+}
+
+.nav-menu > li:last-child > .sub-menu,
+.nav-menu > li:last-child > .children {
+    left: auto;
+    right: 0;
+}
+
+.nav-menu li:hover > .sub-menu,
+.nav-menu li:focus-within > .sub-menu,
+.nav-menu li:hover > .children,
+.nav-menu li:focus-within > .children {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.nav-menu .sub-menu a,
+.nav-menu .children a {
+    white-space: normal;
+}
+
+.nav-menu .menu-item-has-children > a::after,
+.nav-menu .page_item_has_children > a::after {
+    content: "";
+    display: inline-block;
+    margin-left: 0.4em;
+    border: 4px solid transparent;
+    border-top-color: currentColor;
+    vertical-align: middle;
+    transform: translateY(2px);
+}
+
+/*
+ * Toggle menu: used on small screens, and on wide screens when the menu
+ * items do not fit on one line (navigation.js adds .sw-nav-collapsed).
+ */
+.sw-nav-collapsed .menu-toggle {
+    display: block;
+}
+
+.sw-nav-collapsed .nav-menu {
+    display: none;
+    position: absolute;
+    top: var(--sw-header-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: var(--sw-spacing-md);
+    background-color: var(--sw-color-bg-primary);
+    border-bottom: 1px solid var(--sw-color-border);
+}
+
+.sw-nav-collapsed .nav-menu.nav-menu--open {
+    display: flex;
+}
+
+@media screen and (max-width: 768px) {
+    .nav-menu {
+        align-items: stretch;
+        max-height: calc(100vh - var(--sw-header-height));
+        overflow-y: auto;
+    }
+}
+
+.sw-nav-collapsed .nav-menu {
+    align-items: stretch;
+    max-height: calc(100vh - var(--sw-header-height));
+    overflow-y: auto;
+}
+
+@media screen and (max-width: 768px) {
+    .nav-menu .sub-menu,
+    .nav-menu .children {
+        position: static;
+        min-width: 0;
+        padding: 0 0 0 var(--sw-spacing-md);
+        background: none;
+        border: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .nav-menu .menu-item-has-children > a::after,
+    .nav-menu .page_item_has_children > a::after {
+        display: none;
+    }
+}
+
+.sw-nav-collapsed .nav-menu .sub-menu,
+.sw-nav-collapsed .nav-menu .children {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 var(--sw-spacing-md);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.sw-nav-collapsed .nav-menu .menu-item-has-children > a::after,
+.sw-nav-collapsed .nav-menu .page_item_has_children > a::after {
+    display: none;
+}
+
+/* Keep the open toggle menu inside the screen when the admin bar is shown. */
+.admin-bar.sw-nav-collapsed .nav-menu {
+    max-height: calc(100vh - var(--sw-header-height) - 32px);
+}
+
+@media screen and (max-width: 782px) {
+    .admin-bar .nav-menu,
+    .admin-bar.sw-nav-collapsed .nav-menu {
+        max-height: calc(100vh - var(--sw-header-height) - 46px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-menu .sub-menu,
+    .nav-menu .children {
+        transition: none;
+    }
 }
 
 .menu-toggle {

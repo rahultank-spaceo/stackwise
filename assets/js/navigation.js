@@ -1,24 +1,26 @@
 /**
- * Navigation — mobile menu toggle and keyboard accessibility
+ * Navigation — menu toggle and keyboard accessibility
  *
  * Handles:
  *  - Hamburger button toggling the primary nav menu open/closed
  *  - Updating aria-expanded on the toggle button
  *  - Closing the menu when the Escape key is pressed
  *  - Closing the menu when a click occurs outside the nav
- *  - Sub-menu keyboard navigation (Enter / Space to open, Escape to close)
+ *  - Collapsing the desktop menu into the toggle when its items do not fit
+ *
+ * Sub-menus need no script: on wide screens they open on hover and on
+ * keyboard focus (:focus-within), and in the toggle menu they are always
+ * shown, so parent links keep working as normal links.
  *
  * @package Stackwise
  * @since 1.0.0
  */
-
 ( function () {
 	'use strict';
 
-	var menuToggle = document.getElementById( 'site-navigation' ) &&
-		document.querySelector( '.menu-toggle' );
-	var primaryMenu = document.getElementById( 'primary-menu' );
 	var siteNav = document.getElementById( 'site-navigation' );
+	var menuToggle = siteNav && siteNav.querySelector( '.menu-toggle' );
+	var primaryMenu = document.getElementById( 'primary-menu' );
 
 	if ( ! menuToggle || ! primaryMenu ) {
 		return;
@@ -29,7 +31,7 @@
 	// -------------------------------------------------------------------------
 
 	/**
-	 * Open the mobile menu.
+	 * Open the toggle menu.
 	 */
 	function openMenu() {
 		menuToggle.setAttribute( 'aria-expanded', 'true' );
@@ -39,19 +41,21 @@
 	}
 
 	/**
-	 * Close the mobile menu.
+	 * Close the toggle menu.
 	 */
 	function closeMenu() {
 		menuToggle.setAttribute( 'aria-expanded', 'false' );
 		primaryMenu.classList.remove( 'nav-menu--open' );
 		menuToggle.classList.remove( 'menu-toggle--open' );
 		document.body.classList.remove( 'nav-open' );
-		closeAllSubMenus();
+	}
+
+	function isOpen() {
+		return menuToggle.getAttribute( 'aria-expanded' ) === 'true';
 	}
 
 	menuToggle.addEventListener( 'click', function () {
-		var isOpen = menuToggle.getAttribute( 'aria-expanded' ) === 'true';
-		if ( isOpen ) {
+		if ( isOpen() ) {
 			closeMenu();
 		} else {
 			openMenu();
@@ -59,14 +63,12 @@
 	} );
 
 	// -------------------------------------------------------------------------
-	// Close on Escape
+	// Close on Escape and return focus to the toggle
 	// -------------------------------------------------------------------------
 	document.addEventListener( 'keydown', function ( event ) {
-		if ( 'Escape' === event.key || 'Esc' === event.key ) {
-			if ( menuToggle.getAttribute( 'aria-expanded' ) === 'true' ) {
-				closeMenu();
-				menuToggle.focus();
-			}
+		if ( ( 'Escape' === event.key || 'Esc' === event.key ) && isOpen() ) {
+			closeMenu();
+			menuToggle.focus();
 		}
 	} );
 
@@ -74,75 +76,39 @@
 	// Close when clicking outside the nav
 	// -------------------------------------------------------------------------
 	document.addEventListener( 'click', function ( event ) {
-		if ( siteNav && ! siteNav.contains( event.target ) ) {
-			if ( menuToggle.getAttribute( 'aria-expanded' ) === 'true' ) {
-				closeMenu();
-			}
+		if ( ! siteNav.contains( event.target ) && isOpen() ) {
+			closeMenu();
 		}
 	} );
 
 	// -------------------------------------------------------------------------
-	// Sub-menu keyboard support
+	// Collapse the desktop menu into the toggle when the items do not fit
 	// -------------------------------------------------------------------------
-	var subMenuToggles = primaryMenu.querySelectorAll( '.menu-item-has-children > a' );
+	var headerInner = siteNav.parentElement;
+	var wideScreen = window.matchMedia( '(min-width: 769px)' );
 
-	// Set initial ARIA attributes on sub-menu parent links
-	subMenuToggles.forEach( function ( toggle ) {
-		toggle.setAttribute( 'aria-haspopup', 'true' );
-		toggle.setAttribute( 'aria-expanded', 'false' );
-		var subMenu = toggle.nextElementSibling;
-		if ( subMenu ) {
-			subMenu.setAttribute( 'aria-hidden', 'true' );
+	function updateCollapsed() {
+		var wasCollapsed = document.body.classList.contains( 'sw-nav-collapsed' );
+
+		document.body.classList.remove( 'sw-nav-collapsed' );
+
+		var overflows = wideScreen.matches && headerInner.scrollWidth > headerInner.clientWidth;
+
+		if ( overflows ) {
+			document.body.classList.add( 'sw-nav-collapsed' );
+		} else if ( wasCollapsed && isOpen() ) {
+			closeMenu();
 		}
-	} );
-
-	/**
-	 * Close all open sub-menus.
-	 */
-	function closeAllSubMenus() {
-		subMenuToggles.forEach( function ( toggle ) {
-			toggle.setAttribute( 'aria-expanded', 'false' );
-			var subMenu = toggle.nextElementSibling;
-			if ( subMenu ) {
-				subMenu.classList.remove( 'sub-menu--open' );
-				subMenu.setAttribute( 'aria-hidden', 'true' );
-			}
-		} );
 	}
 
-	subMenuToggles.forEach( function ( toggle ) {
-		toggle.addEventListener( 'keydown', function ( event ) {
-			if ( 'Enter' === event.key || ' ' === event.key ) {
-				event.preventDefault();
-				var isExpanded = toggle.getAttribute( 'aria-expanded' ) === 'true';
-				var subMenu = toggle.nextElementSibling;
-
-				if ( isExpanded ) {
-					toggle.setAttribute( 'aria-expanded', 'false' );
-					if ( subMenu ) {
-						subMenu.classList.remove( 'sub-menu--open' );
-						subMenu.setAttribute( 'aria-hidden', 'true' );
-					}
-				} else {
-					closeAllSubMenus();
-					toggle.setAttribute( 'aria-expanded', 'true' );
-					if ( subMenu ) {
-						subMenu.classList.add( 'sub-menu--open' );
-						subMenu.setAttribute( 'aria-hidden', 'false' );
-					}
-				}
-			}
-		} );
+	var resizeTimer;
+	window.addEventListener( 'resize', function () {
+		window.clearTimeout( resizeTimer );
+		resizeTimer = window.setTimeout( updateCollapsed, 100 );
 	} );
 
-	// -------------------------------------------------------------------------
-	// Close sub-menus when focus leaves the nav entirely
-	// -------------------------------------------------------------------------
-	if ( siteNav ) {
-		siteNav.addEventListener( 'focusout', function ( event ) {
-			if ( ! siteNav.contains( event.relatedTarget ) ) {
-				closeAllSubMenus();
-			}
-		} );
+	if ( document.fonts && document.fonts.ready ) {
+		document.fonts.ready.then( updateCollapsed );
 	}
+	updateCollapsed();
 }() );
