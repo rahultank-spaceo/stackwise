@@ -14,7 +14,7 @@
     <header class="entry-header">
         <?php stackwise_entry_categories(); ?>
 
-        <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+        <h1 class="entry-title"><?php echo wp_kses_post( stackwise_get_title() ); ?></h1>
 
         <div class="entry-meta">
             <?php echo get_avatar( get_the_author_meta( 'ID' ), 32, '', '', array( 'class' => 'entry-meta-avatar' ) ); ?>

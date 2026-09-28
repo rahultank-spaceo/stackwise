@@ -70,7 +70,7 @@
             );
             ?>
 
-            <button class="theme-toggle" id="theme-toggle" aria-label="<?php esc_attr_e( 'Toggle dark/light mode', 'stackwise' ); ?>">
+            <button class="theme-toggle" id="theme-toggle" aria-label="<?php esc_attr_e( 'Toggle dark/light mode', 'stackwise' ); ?>" data-label-dark="<?php esc_attr_e( 'Switch to dark mode', 'stackwise' ); ?>" data-label-light="<?php esc_attr_e( 'Switch to light mode', 'stackwise' ); ?>">
                 <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="5"></circle>
                     <line x1="12" y1="1" x2="12" y2="3"></line>

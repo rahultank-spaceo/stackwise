@@ -28,7 +28,7 @@ $stackwise_has_card         = $stackwise_contact_email || $stackwise_contact_loc
                 <article id="post-<?php the_ID(); ?>" <?php post_class( 'sw-contact-main' ); ?>>
                     <header class="entry-header">
                         <p class="sw-fp-label"><?php esc_html_e( 'Contact', 'stackwise' ); ?></p>
-                        <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
+                        <h1 class="entry-title"><?php echo wp_kses_post( stackwise_get_title() ); ?></h1>
                     </header>
 
                     <div class="entry-content">

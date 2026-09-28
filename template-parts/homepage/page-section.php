@@ -39,7 +39,7 @@ setup_postdata( $post );
 					<?php if ( $stackwise_section_label ) : ?>
 						<p class="sw-fp-label"><?php echo esc_html( $stackwise_section_label ); ?></p>
 					<?php endif; ?>
-					<h2 class="sw-fp-title"><?php the_title(); ?></h2>
+					<h2 class="sw-fp-title"><?php echo wp_kses_post( stackwise_get_title() ); ?></h2>
 				</header>
 
 				<div class="entry-content sw-fp-content">

@@ -294,3 +294,19 @@ if ( ! function_exists( 'stackwise_posts_pagination' ) ) :
         );
     }
 endif;
+
+if ( ! function_exists( 'stackwise_get_title' ) ) :
+    /**
+     * The post title, or "(no title)" when it is empty, so headings and links are never blank.
+     *
+     * @param int|WP_Post|null $post Optional post. Defaults to the current post.
+     * @return string Title (may contain allowed HTML).
+     */
+    function stackwise_get_title( $post = null ) {
+        $title = get_the_title( $post );
+        if ( '' === trim( wp_strip_all_tags( $title ) ) ) {
+            $title = __( '(no title)', 'stackwise' );
+        }
+        return $title;
+    }
+endif;

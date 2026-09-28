@@ -10,11 +10,7 @@
  */
 
 $stackwise_heading = ( isset( $args['heading'] ) && in_array( $args['heading'], array( 'h2', 'h3' ), true ) ) ? $args['heading'] : 'h2';
-$stackwise_title   = get_the_title();
-
-if ( '' === trim( wp_strip_all_tags( $stackwise_title ) ) ) {
-	$stackwise_title = __( '(no title)', 'stackwise' );
-}
+$stackwise_title   = stackwise_get_title();
 
 $stackwise_categories = 'post' === get_post_type() ? get_the_category() : array();
 ?>
