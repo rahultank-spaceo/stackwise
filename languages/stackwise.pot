@@ -1,0 +1,667 @@
+# Translation template for Stackwise
+# Copyright (C) 2024 Rahul Tank
+# This file is distributed under the same license as the Stackwise package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Stackwise 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/stackwise\n"
+"POT-Creation-Date: 2026-03-01T11:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: stackwise-make-pot 1.0\n"
+"X-Domain: stackwise\n"
+
+#. Theme Name of the theme/plugin
+msgid "Stackwise"
+msgstr ""
+
+#. Theme URI of the theme/plugin
+msgid "https://wordpress.org/themes/stackwise/"
+msgstr ""
+
+#. Author of the theme/plugin
+msgid "Rahul Tank"
+msgstr ""
+
+#. Author URI of the theme/plugin
+msgid "https://profiles.wordpress.org/rahultank/"
+msgstr ""
+
+#. Description of the theme/plugin
+msgid "A clean, modern developer portfolio theme designed for programmers and tech professionals. Features dark/light mode toggle, project showcase, tech stack display, experience timeline, and full customizer support. Built with accessibility and performance in mind."
+msgstr ""
+
+#: 404.php:21
+msgid "Page Not Found"
+msgstr ""
+
+#: 404.php:25
+msgid "Oops! The page you are looking for might have been removed, had its name changed, or is temporarily unavailable."
+msgstr ""
+
+#: 404.php:33
+msgid "Back to Home"
+msgstr ""
+
+#: 404.php:38
+msgid "Or try searching:"
+msgstr ""
+
+#: archive.php:40 index.php:45 search.php:42
+msgid "Previous"
+msgstr ""
+
+#: archive.php:41 index.php:46 search.php:43
+msgid "Next"
+msgstr ""
+
+#: archive.php:42 index.php:47 search.php:44
+msgid "Page"
+msgstr ""
+
+#: comments.php:36
+msgid "One comment on &ldquo;%1$s&rdquo;"
+msgstr ""
+
+#: comments.php:70
+msgid "Comments are closed."
+msgstr ""
+
+#: comments.php:42
+msgctxt "comments title"
+msgid "%1$s comment on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s comments on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: footer.php:30
+msgid "© %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: footer.php:41
+msgid "Theme: %1$s | Powered by %2$s"
+msgstr ""
+
+#: footer.php:43
+msgid "developer developer"
+msgstr ""
+
+#: functions.php:55 functions.php:345 header.php:52
+msgid "Primary Menu"
+msgstr ""
+
+#: functions.php:56
+msgid "Footer Menu"
+msgstr ""
+
+#: functions.php:162
+msgid "Sidebar"
+msgstr ""
+
+#: functions.php:164
+msgid "Add widgets here."
+msgstr ""
+
+#: functions.php:174
+msgid "Footer Widget Area"
+msgstr ""
+
+#: functions.php:176
+msgid "Add footer widgets here."
+msgstr ""
+
+#: functions.php:314 functions.php:351
+msgctxt "Theme starter content"
+msgid "Home"
+msgstr ""
+
+#: functions.php:319 functions.php:357
+msgctxt "Theme starter content"
+msgid "About"
+msgstr ""
+
+#: functions.php:320
+msgctxt "Theme starter content"
+msgid "This is the about page. Tell visitors about yourself and your background."
+msgstr ""
+
+#: functions.php:324 functions.php:369
+msgctxt "Theme starter content"
+msgid "Contact"
+msgstr ""
+
+#: functions.php:325
+msgctxt "Theme starter content"
+msgid "Get in touch! Add your contact form shortcode here."
+msgstr ""
+
+#: functions.php:329 functions.php:363
+msgctxt "Theme starter content"
+msgid "Blog"
+msgstr ""
+
+#: functions.php:334
+msgctxt "Theme starter content"
+msgid "E-Commerce Platform"
+msgstr ""
+
+#: functions.php:335
+msgctxt "Theme starter content"
+msgid "A full-featured e-commerce platform built with React and Node.js."
+msgstr ""
+
+#: functions.php:339
+msgctxt "Theme starter content"
+msgid "Task Management App"
+msgstr ""
+
+#: functions.php:340
+msgctxt "Theme starter content"
+msgid "A collaborative task management application with real-time updates."
+msgstr ""
+
+#: header.php:28
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:54
+msgid "Menu"
+msgstr ""
+
+#: header.php:72
+msgid "Toggle dark/light mode"
+msgstr ""
+
+#: inc/block-patterns.php:23
+msgid "Stackwise"
+msgstr ""
+
+#: inc/block-patterns.php:24
+msgid "Patterns for the Stackwise developer portfolio theme."
+msgstr ""
+
+#: inc/block-patterns.php:39 inc/customizer.php:87
+msgid "Hero Section"
+msgstr ""
+
+#: inc/block-patterns.php:40
+msgid "A full-width hero section with headline, subheadline, and call-to-action buttons."
+msgstr ""
+
+#: inc/block-patterns.php:60
+msgid "Project Card"
+msgstr ""
+
+#: inc/block-patterns.php:61
+msgid "A card displaying a project with title, description, tech tags, and links."
+msgstr ""
+
+#: inc/block-patterns.php:85
+msgid "Skills Grid"
+msgstr ""
+
+#: inc/block-patterns.php:86
+msgid "A 3-column grid listing technical skills grouped by category."
+msgstr ""
+
+#: inc/block-patterns.php:114
+msgid "Experience Timeline Item"
+msgstr ""
+
+#: inc/block-patterns.php:115
+msgid "A single timeline entry with date, role, company, and description."
+msgstr ""
+
+#: inc/block-patterns.php:132
+msgid "Call to Action"
+msgstr ""
+
+#: inc/block-patterns.php:133
+msgid "A centered call-to-action block with headline and a button."
+msgstr ""
+
+#: inc/block-patterns.php:151
+msgid "Code Showcase"
+msgstr ""
+
+#: inc/block-patterns.php:152
+msgid "A two-column layout with explanatory text alongside a code block."
+msgstr ""
+
+#: inc/block-patterns.php:176
+msgid "Testimonial"
+msgstr ""
+
+#: inc/block-patterns.php:177
+msgid "A blockquote-style testimonial with attribution."
+msgstr ""
+
+#: inc/customizer.php:42
+msgid "Theme Options"
+msgstr ""
+
+#: inc/customizer.php:43
+msgid "Customize the Stackwise theme settings."
+msgstr ""
+
+#: inc/customizer.php:54
+msgid "Theme Colors"
+msgstr ""
+
+#: inc/customizer.php:75
+msgid "Accent Color"
+msgstr ""
+
+#: inc/customizer.php:105
+msgid "Show Hero Section"
+msgstr ""
+
+#: inc/customizer.php:115 template-parts/homepage/hero.php:10
+msgid "Hello, I'm"
+msgstr ""
+
+#: inc/customizer.php:123
+msgid "Greeting Text"
+msgstr ""
+
+#: inc/customizer.php:141
+msgid "Your Name"
+msgstr ""
+
+#: inc/customizer.php:151 template-parts/homepage/hero.php:12
+msgid "Full Stack Developer"
+msgstr ""
+
+#: inc/customizer.php:159
+msgid "Subtitle / Job Title"
+msgstr ""
+
+#: inc/customizer.php:177
+msgid "Enable Typing Effect"
+msgstr ""
+
+#: inc/customizer.php:195
+msgid "Typing Text (one per line)"
+msgstr ""
+
+#: inc/customizer.php:198
+msgid "Enter each text on a new line."
+msgstr ""
+
+#: inc/customizer.php:206 template-parts/homepage/hero.php:13
+msgid "I build things for the web. Passionate about creating elegant solutions to complex problems."
+msgstr ""
+
+#: inc/customizer.php:214 inc/customizer.php:735
+msgid "Description"
+msgstr ""
+
+#: inc/customizer.php:224 template-parts/homepage/hero.php:14
+msgid "View Projects"
+msgstr ""
+
+#: inc/customizer.php:232
+msgid "Primary Button Text"
+msgstr ""
+
+#: inc/customizer.php:250
+msgid "Primary Button URL"
+msgstr ""
+
+#: inc/customizer.php:260 template-parts/homepage/hero.php:16
+msgid "Download CV"
+msgstr ""
+
+#: inc/customizer.php:268
+msgid "Secondary Button Text"
+msgstr ""
+
+#: inc/customizer.php:286
+msgid "Secondary Button URL"
+msgstr ""
+
+#: inc/customizer.php:298
+msgid "Tech Stack Section"
+msgstr ""
+
+#: inc/customizer.php:316
+msgid "Show Tech Stack Section"
+msgstr ""
+
+#: inc/customizer.php:326 template-parts/homepage/tech-stack.php:10
+msgid "Tech Stack"
+msgstr ""
+
+#: inc/customizer.php:334 inc/customizer.php:419 inc/customizer.php:526 inc/customizer.php:611 inc/customizer.php:699
+msgid "Section Title"
+msgstr ""
+
+#: inc/customizer.php:344 template-parts/homepage/tech-stack.php:11
+msgid "Technologies I work with"
+msgstr ""
+
+#: inc/customizer.php:352 inc/customizer.php:437 inc/customizer.php:544 inc/customizer.php:629 inc/customizer.php:717
+msgid "Section Subtitle"
+msgstr ""
+
+#: inc/customizer.php:370
+msgid "Technologies (one per line)"
+msgstr ""
+
+#: inc/customizer.php:373
+msgid "Enter technology names, one per line. Supported: javascript, typescript, react, vue, angular, nodejs, php, python, java, go, rust, html, css, sass, tailwind, bootstrap, mysql, postgresql, mongodb, redis, docker, kubernetes, aws, git, linux, wordpress, laravel, django, nextjs, graphql"
+msgstr ""
+
+#: inc/customizer.php:383
+msgid "Projects Section"
+msgstr ""
+
+#: inc/customizer.php:401
+msgid "Show Projects Section"
+msgstr ""
+
+#: inc/customizer.php:411 template-parts/homepage/projects.php:10
+msgid "Featured Projects"
+msgstr ""
+
+#: inc/customizer.php:429 template-parts/homepage/projects.php:11
+msgid "Some things I've built"
+msgstr ""
+
+#: inc/customizer.php:455
+msgid "Project Category Slug"
+msgstr ""
+
+#: inc/customizer.php:458
+msgid "Enter the category slug for projects (e.g., \"portfolio\"). Posts in this category will be displayed as projects."
+msgstr ""
+
+#: inc/customizer.php:474
+msgid "Number of Projects"
+msgstr ""
+
+#: inc/customizer.php:490
+msgid "Experience Section"
+msgstr ""
+
+#: inc/customizer.php:508
+msgid "Show Experience Section"
+msgstr ""
+
+#: inc/customizer.php:518 template-parts/homepage/experience.php:10
+msgid "Experience"
+msgstr ""
+
+#: inc/customizer.php:536 template-parts/homepage/experience.php:11
+msgid "My professional journey"
+msgstr ""
+
+#: inc/customizer.php:562
+msgid "Experience Items"
+msgstr ""
+
+#: inc/customizer.php:565
+msgid "Format: Date | Title | Company | Description. Separate each entry with a new line. Example: 2023 - Present | Senior Developer | Tech Corp | Leading development team."
+msgstr ""
+
+#: inc/customizer.php:575
+msgid "Blog Section"
+msgstr ""
+
+#: inc/customizer.php:593
+msgid "Show Blog Section"
+msgstr ""
+
+#: inc/customizer.php:603 template-parts/homepage/blog-preview.php:10
+msgid "Latest Articles"
+msgstr ""
+
+#: inc/customizer.php:621 template-parts/homepage/blog-preview.php:11
+msgid "Thoughts, tutorials, and insights"
+msgstr ""
+
+#: inc/customizer.php:647
+msgid "Number of Posts"
+msgstr ""
+
+#: inc/customizer.php:663
+msgid "Contact Section"
+msgstr ""
+
+#: inc/customizer.php:681
+msgid "Show Contact Section"
+msgstr ""
+
+#: inc/customizer.php:691 template-parts/homepage/contact.php:10
+msgid "Get In Touch"
+msgstr ""
+
+#: inc/customizer.php:709 template-parts/homepage/contact.php:11
+msgid "Let's work together"
+msgstr ""
+
+#: inc/customizer.php:727 template-parts/homepage/contact.php:12
+msgid "I'm currently available for freelance work and full-time positions. If you have a project in mind or just want to say hello, feel free to reach out!"
+msgstr ""
+
+#: inc/customizer.php:753
+msgid "Email Address"
+msgstr ""
+
+#: inc/customizer.php:771
+msgid "Contact Form Shortcode"
+msgstr ""
+
+#: inc/customizer.php:774
+msgid "Enter shortcode from Contact Form 7, WPForms, etc."
+msgstr ""
+
+#: inc/customizer.php:784
+msgid "Social Links"
+msgstr ""
+
+#: inc/customizer.php:791
+msgid "GitHub URL"
+msgstr ""
+
+#: inc/customizer.php:792
+msgid "LinkedIn URL"
+msgstr ""
+
+#: inc/customizer.php:793
+msgid "Twitter/X URL"
+msgstr ""
+
+#: inc/customizer.php:794
+msgid "Instagram URL"
+msgstr ""
+
+#: inc/customizer.php:795
+msgid "YouTube URL"
+msgstr ""
+
+#: inc/customizer.php:796
+msgid "Dev.to URL"
+msgstr ""
+
+#: inc/customizer.php:797
+msgid "CodePen URL"
+msgstr ""
+
+#: inc/customizer.php:798
+msgid "Dribbble URL"
+msgstr ""
+
+#: inc/template-functions.php:214
+msgid "Search results for: %s"
+msgstr ""
+
+#: inc/template-functions.php:239
+msgid "Today"
+msgstr ""
+
+#: inc/template-functions.php:242
+msgid "%d day ago"
+msgid_plural "%d days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/template-tags.php:75
+msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
+msgstr ""
+
+#: inc/template-tags.php:92 template-parts/content/content-page.php:44
+msgid "Edit <span class=\"screen-reader-text\">%s</span>"
+msgstr ""
+
+#: inc/template-tags.php:194
+msgid "GitHub"
+msgstr ""
+
+#: inc/template-tags.php:198
+msgid "LinkedIn"
+msgstr ""
+
+#: inc/template-tags.php:202
+msgid "Twitter"
+msgstr ""
+
+#: inc/template-tags.php:206
+msgid "Instagram"
+msgstr ""
+
+#: inc/template-tags.php:210
+msgid "YouTube"
+msgstr ""
+
+#: inc/template-tags.php:214
+msgid "Dev.to"
+msgstr ""
+
+#: inc/template-tags.php:218
+msgid "CodePen"
+msgstr ""
+
+#: inc/template-tags.php:222
+msgid "Dribbble"
+msgstr ""
+
+#: inc/template-tags.php:55
+msgid ", "
+msgstr ""
+
+#: inc/template-tags.php:58
+msgid "Posted in %1$s"
+msgstr ""
+
+#: inc/template-tags.php:65
+msgid "Tagged %1$s"
+msgstr ""
+
+#: inc/template-tags.php:247
+msgid "Home"
+msgstr ""
+
+#: inc/template-tags.php:62
+msgctxt "list item separator"
+msgid ", "
+msgstr ""
+
+#: inc/template-tags.php:164
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:22
+msgid "Search Results for: %s"
+msgstr ""
+
+#: searchform.php:14
+msgctxt "label"
+msgid "Search for:"
+msgstr ""
+
+#: searchform.php:19
+msgctxt "submit button"
+msgid "Search"
+msgstr ""
+
+#: searchform.php:17
+msgctxt "placeholder"
+msgid "Search..."
+msgstr ""
+
+#: single.php:25
+msgid "Previous:"
+msgstr ""
+
+#: single.php:26
+msgid "Next:"
+msgstr ""
+
+#: template-parts/content/content-none.php:25
+msgid "Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+
+#: template-parts/content/content-none.php:15
+msgid "Nothing Found"
+msgstr ""
+
+#: template-parts/content/content-none.php:38
+msgid "Sorry, but nothing matched your search terms. Please try again with some different keywords."
+msgstr ""
+
+#: template-parts/content/content-none.php:45
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr ""
+
+#: template-parts/content/content-page.php:30 template-parts/content/content-single.php:53
+msgid "Pages:"
+msgstr ""
+
+#: template-parts/content/content-search.php:30
+msgid "View"
+msgstr ""
+
+#: template-parts/content/content-single.php:40
+msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr ""
+
+#: template-parts/content/content.php:32 template-parts/homepage/blog-preview.php:65
+msgid "Read more"
+msgstr ""
+
+#: template-parts/homepage/blog-preview.php:79
+msgid "View All Articles"
+msgstr ""
+
+#: template-parts/homepage/blog-preview.php:92
+msgid "No posts found. Start writing to display articles here."
+msgstr ""
+
+#: template-parts/homepage/projects.php:86
+msgid "Live Demo"
+msgstr ""
+
+#: template-parts/homepage/projects.php:95
+msgid "Source Code"
+msgstr ""
+
+#: template-parts/homepage/projects.php:105
+msgid "Details"
+msgstr ""
+
+#: template-parts/homepage/projects.php:120
+msgid "View All Projects"
+msgstr ""
+
+#: template-parts/homepage/projects.php:133
+msgid "No projects found. Create posts in the \"portfolio\" category to display them here."
+msgstr ""

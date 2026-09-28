@@ -1,0 +1,458 @@
+/**
+ * Block Editor Styles — Stackwise Theme
+ *
+ * These styles make the WordPress block editor (Gutenberg) look as close as
+ * possible to the theme's frontend appearance so authors see an accurate
+ * WYSIWYG preview while writing.
+ *
+ * Loaded via add_editor_style() in functions.php.
+ *
+ * @package Stackwise
+ * @since 1.0.0
+ */
+
+/*--------------------------------------------------------------
+>>> TABLE OF CONTENTS:
+----------------------------------------------------------------
+# CSS Variables (editor-scoped)
+# Body / Canvas
+# Typography
+# Links
+# Headings
+# Lists
+# Tables
+# Code & Pre
+# Blockquote
+# Images & Media
+# Separators
+# Buttons
+# Block-specific overrides
+  - Cover
+  - Quote
+  - Pullquote
+  - Code
+  - Group
+  - Columns
+# Editor UI helpers
+--------------------------------------------------------------*/
+
+/*--------------------------------------------------------------
+# CSS Variables (editor-scoped)
+--------------------------------------------------------------*/
+:root {
+	/* Dark mode is the theme default — we mirror it here so the editor
+	   canvas reflects the frontend without requiring JS. */
+	--sw-color-bg-primary:    #0d1117;
+	--sw-color-bg-secondary:  #161b22;
+	--sw-color-bg-tertiary:   #21262d;
+	--sw-color-border:        #30363d;
+	--sw-color-text-primary:  #e6edf3;
+	--sw-color-text-secondary:#8b949e;
+	--sw-color-text-muted:    #6e7681;
+	--sw-color-accent:        #58a6ff;
+	--sw-color-accent-hover:  #79b8ff;
+	--sw-color-success:       #3fb950;
+	--sw-color-warning:       #d29922;
+	--sw-color-error:         #f85149;
+
+	--sw-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+	                   Roboto, Oxygen, Ubuntu, sans-serif;
+	--sw-font-mono:    'JetBrains Mono', 'Fira Code', 'Consolas', 'Monaco',
+	                   monospace;
+
+	--sw-radius-sm:  4px;
+	--sw-radius-md:  8px;
+	--sw-radius-lg:  12px;
+
+	--sw-spacing-xs: 0.25rem;
+	--sw-spacing-sm: 0.5rem;
+	--sw-spacing-md: 1rem;
+	--sw-spacing-lg: 1.5rem;
+	--sw-spacing-xl: 2rem;
+}
+
+/*--------------------------------------------------------------
+# Body / Canvas
+--------------------------------------------------------------*/
+.editor-styles-wrapper {
+	background-color: var(--sw-color-bg-primary);
+	color:            var(--sw-color-text-primary);
+	font-family:      var(--sw-font-primary);
+	font-size:        1rem;
+	line-height:      1.7;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Give the writing area a comfortable max-width */
+.editor-styles-wrapper .wp-block {
+	max-width: 760px;
+}
+
+/* Wide blocks */
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+	max-width: 1100px;
+}
+
+/* Full-width blocks */
+.editor-styles-wrapper .wp-block[data-align="full"] {
+	max-width: none;
+}
+
+/*--------------------------------------------------------------
+# Typography
+--------------------------------------------------------------*/
+.editor-styles-wrapper p,
+.editor-styles-wrapper li,
+.editor-styles-wrapper dd {
+	color:       var(--sw-color-text-primary);
+	font-family: var(--sw-font-primary);
+	font-size:   1rem;
+	line-height: 1.7;
+}
+
+/*--------------------------------------------------------------
+# Links
+--------------------------------------------------------------*/
+.editor-styles-wrapper a {
+	color:           var(--sw-color-accent);
+	text-decoration: underline;
+}
+
+.editor-styles-wrapper a:hover,
+.editor-styles-wrapper a:focus {
+	color: var(--sw-color-accent-hover);
+}
+
+/*--------------------------------------------------------------
+# Headings
+--------------------------------------------------------------*/
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+	font-family: var(--sw-font-mono);
+	font-weight: 600;
+	line-height: 1.3;
+	color:       var(--sw-color-text-primary);
+	margin-top:  0;
+	margin-bottom: var(--sw-spacing-md);
+}
+
+.editor-styles-wrapper h1 { font-size: 2.25rem; }
+.editor-styles-wrapper h2 { font-size: 1.875rem; }
+.editor-styles-wrapper h3 { font-size: 1.5rem; }
+.editor-styles-wrapper h4 { font-size: 1.25rem; }
+.editor-styles-wrapper h5 { font-size: 1.125rem; }
+.editor-styles-wrapper h6 { font-size: 1rem; }
+
+/* Heading placeholder text colour */
+.editor-styles-wrapper .wp-block-heading::before {
+	color: var(--sw-color-text-muted);
+}
+
+/*--------------------------------------------------------------
+# Lists
+--------------------------------------------------------------*/
+.editor-styles-wrapper ul,
+.editor-styles-wrapper ol {
+	padding-left: var(--sw-spacing-xl);
+	margin-bottom: var(--sw-spacing-md);
+}
+
+.editor-styles-wrapper li {
+	margin-bottom: var(--sw-spacing-xs);
+}
+
+/*--------------------------------------------------------------
+# Tables
+--------------------------------------------------------------*/
+.editor-styles-wrapper table {
+	width:           100%;
+	border-collapse: collapse;
+	margin-bottom:   var(--sw-spacing-md);
+}
+
+.editor-styles-wrapper th,
+.editor-styles-wrapper td {
+	padding:      var(--sw-spacing-sm) var(--sw-spacing-md);
+	border:       1px solid var(--sw-color-border);
+	text-align:   left;
+	color:        var(--sw-color-text-primary);
+}
+
+.editor-styles-wrapper th {
+	background-color: var(--sw-color-bg-tertiary);
+	font-family:      var(--sw-font-mono);
+	font-weight:      600;
+}
+
+.editor-styles-wrapper tr:nth-child(even) td {
+	background-color: var(--sw-color-bg-secondary);
+}
+
+/*--------------------------------------------------------------
+# Code & Pre
+--------------------------------------------------------------*/
+.editor-styles-wrapper code,
+.editor-styles-wrapper kbd,
+.editor-styles-wrapper samp {
+	font-family:      var(--sw-font-mono);
+	font-size:        0.875rem;
+	background-color: var(--sw-color-bg-tertiary);
+	border:           1px solid var(--sw-color-border);
+	border-radius:    var(--sw-radius-sm);
+	padding:          0.15em 0.4em;
+	color:            var(--sw-color-success);
+}
+
+.editor-styles-wrapper pre,
+.editor-styles-wrapper .wp-block-code {
+	font-family:      var(--sw-font-mono);
+	font-size:        0.875rem;
+	background-color: var(--sw-color-bg-secondary);
+	border:           1px solid var(--sw-color-border);
+	border-radius:    var(--sw-radius-md);
+	padding:          var(--sw-spacing-md);
+	overflow-x:       auto;
+	color:            var(--sw-color-text-primary);
+}
+
+.editor-styles-wrapper pre code,
+.editor-styles-wrapper .wp-block-code code {
+	background: none;
+	border:     none;
+	padding:    0;
+	color:      inherit;
+}
+
+/* Code block textarea */
+.editor-styles-wrapper .wp-block-code .block-editor-plain-text {
+	font-family: var(--sw-font-mono);
+	font-size:   0.875rem;
+	color:       var(--sw-color-text-primary);
+	background:  transparent;
+}
+
+/*--------------------------------------------------------------
+# Blockquote
+--------------------------------------------------------------*/
+.editor-styles-wrapper blockquote,
+.editor-styles-wrapper .wp-block-quote {
+	margin:      0 0 var(--sw-spacing-md);
+	padding-left: var(--sw-spacing-md);
+	border-left: 4px solid var(--sw-color-accent);
+	color:       var(--sw-color-text-secondary);
+	font-style:  italic;
+}
+
+.editor-styles-wrapper .wp-block-quote p {
+	color:       var(--sw-color-text-secondary);
+	font-style:  italic;
+}
+
+.editor-styles-wrapper .wp-block-quote cite,
+.editor-styles-wrapper .wp-block-quote footer {
+	font-style:  normal;
+	font-size:   0.875rem;
+	color:       var(--sw-color-text-muted);
+}
+
+/*--------------------------------------------------------------
+# Pullquote
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-pullquote {
+	border-top:    4px solid var(--sw-color-accent);
+	border-bottom: 4px solid var(--sw-color-accent);
+	padding:       var(--sw-spacing-xl) 0;
+	text-align:    center;
+}
+
+.editor-styles-wrapper .wp-block-pullquote blockquote {
+	border: none;
+	padding: 0;
+}
+
+.editor-styles-wrapper .wp-block-pullquote p {
+	font-family: var(--sw-font-mono);
+	font-size:   1.5rem;
+	font-weight: 600;
+	color:       var(--sw-color-text-primary);
+	font-style:  normal;
+}
+
+/*--------------------------------------------------------------
+# Images & Media
+--------------------------------------------------------------*/
+.editor-styles-wrapper img {
+	max-width:   100%;
+	height:      auto;
+	border-radius: var(--sw-radius-sm);
+}
+
+.editor-styles-wrapper figcaption,
+.editor-styles-wrapper .wp-block-image figcaption {
+	font-size: 0.875rem;
+	color:     var(--sw-color-text-muted);
+	text-align: center;
+	margin-top: var(--sw-spacing-sm);
+}
+
+/*--------------------------------------------------------------
+# Separators
+--------------------------------------------------------------*/
+.editor-styles-wrapper hr,
+.editor-styles-wrapper .wp-block-separator {
+	border:     none;
+	height:     1px;
+	background: var(--sw-color-border);
+	margin:     var(--sw-spacing-xl) 0;
+}
+
+.editor-styles-wrapper .wp-block-separator.is-style-dots::before {
+	color: var(--sw-color-text-muted);
+}
+
+/*--------------------------------------------------------------
+# Buttons
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-button__link {
+	background-color: var(--sw-color-accent);
+	color:            #0d1117;
+	border-radius:    var(--sw-radius-md);
+	font-family:      var(--sw-font-primary);
+	font-weight:      600;
+	font-size:        0.9375rem;
+	padding:          0.75rem 1.5rem;
+	border:           none;
+	cursor:           pointer;
+	text-decoration:  none;
+}
+
+.editor-styles-wrapper .wp-block-button.is-style-outline .wp-block-button__link {
+	background-color: transparent;
+	border:           2px solid var(--sw-color-accent);
+	color:            var(--sw-color-accent);
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Cover
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-cover {
+	background-color: var(--sw-color-bg-secondary);
+	border-radius:    var(--sw-radius-md);
+}
+
+.editor-styles-wrapper .wp-block-cover .wp-block-cover__inner-container {
+	color: var(--sw-color-text-primary);
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Group
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-group {
+	color: var(--sw-color-text-primary);
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Columns
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-column {
+	color: var(--sw-color-text-primary);
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Navigation
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-navigation {
+	font-family: var(--sw-font-primary);
+	color:       var(--sw-color-text-secondary);
+}
+
+.editor-styles-wrapper .wp-block-navigation a {
+	color:       var(--sw-color-text-secondary);
+	font-weight: 500;
+}
+
+.editor-styles-wrapper .wp-block-navigation a:hover {
+	color: var(--sw-color-accent);
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Site Title
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-site-title a {
+	font-family: var(--sw-font-mono);
+	font-weight: 700;
+	color:       var(--sw-color-text-primary);
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Post Title
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-post-title {
+	font-family: var(--sw-font-mono);
+	font-weight: 700;
+	color:       var(--sw-color-text-primary);
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Search
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-search__input {
+	background-color: var(--sw-color-bg-secondary);
+	border:           1px solid var(--sw-color-border);
+	border-radius:    var(--sw-radius-sm);
+	color:            var(--sw-color-text-primary);
+	font-family:      var(--sw-font-primary);
+	padding:          0.5rem 0.75rem;
+}
+
+.editor-styles-wrapper .wp-block-search__button {
+	background-color: var(--sw-color-accent);
+	color:            #0d1117;
+	border:           none;
+	border-radius:    var(--sw-radius-sm);
+	font-weight:      600;
+	padding:          0.5rem 1rem;
+	cursor:           pointer;
+}
+
+/*--------------------------------------------------------------
+# Block-specific: Tag Cloud
+--------------------------------------------------------------*/
+.editor-styles-wrapper .wp-block-tag-cloud a {
+	background-color: var(--sw-color-bg-tertiary);
+	border:           1px solid var(--sw-color-border);
+	border-radius:    var(--sw-radius-full, 9999px);
+	color:            var(--sw-color-accent);
+	display:          inline-block;
+	padding:          0.2em 0.7em;
+	font-size:        0.8125rem;
+	margin:           0.2em;
+	text-decoration:  none;
+}
+
+/*--------------------------------------------------------------
+# Editor UI helpers
+--------------------------------------------------------------*/
+
+/* Placeholder text in empty blocks */
+.editor-styles-wrapper .block-editor-rich-text__editable:empty::before,
+.editor-styles-wrapper [data-rich-text-placeholder]::after {
+	color: var(--sw-color-text-muted) !important;
+}
+
+/* Selection highlight */
+.editor-styles-wrapper ::selection {
+	background-color: rgba(88, 166, 255, 0.3);
+	color:            var(--sw-color-text-primary);
+}
+
+/* Focus ring — keep visible for accessibility */
+.editor-styles-wrapper :focus-visible {
+	outline: 2px solid var(--sw-color-accent);
+	outline-offset: 2px;
+}
