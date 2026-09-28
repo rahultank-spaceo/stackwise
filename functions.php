@@ -175,18 +175,6 @@ add_action( 'after_setup_theme', 'stackwise_content_width', 0 );
 function stackwise_widgets_init() {
     register_sidebar(
         array(
-            'name'          => esc_html__( 'Sidebar', 'stackwise' ),
-            'id'            => 'sidebar-1',
-            'description'   => esc_html__( 'Add widgets here.', 'stackwise' ),
-            'before_widget' => '<section id="%1$s" class="widget %2$s">',
-            'after_widget'  => '</section>',
-            'before_title'  => '<h3 class="widget-title">',
-            'after_title'   => '</h3>',
-        )
-    );
-
-    register_sidebar(
-        array(
             'name'          => esc_html__( 'Footer Widget Area', 'stackwise' ),
             'id'            => 'footer-1',
             'description'   => esc_html__( 'Add footer widgets here.', 'stackwise' ),
@@ -431,11 +419,6 @@ function stackwise_body_classes( $classes ) {
     // Add class for singular views
     if ( is_singular() ) {
         $classes[] = 'is-singular';
-    }
-
-    // Add class based on sidebar
-    if ( ! is_active_sidebar( 'sidebar-1' ) ) {
-        $classes[] = 'no-sidebar';
     }
 
     return $classes;

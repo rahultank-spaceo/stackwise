@@ -1025,6 +1025,21 @@ body.admin-bar .site-header {
     border-top: 1px solid var(--sw-color-border);
 }
 
+/* Footer widget area */
+.sw-footer-widgets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--sw-color-border);
+}
+
+.sw-footer-widgets .widget-title {
+    margin: 0 0 0.75rem;
+    font-size: var(--sw-font-size-base);
+}
+
 .sw-footer-content {
     display: flex;
     flex-direction: column;

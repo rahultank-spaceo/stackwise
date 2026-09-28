@@ -16,6 +16,12 @@
 
     <footer id="colophon" class="site-footer" role="contentinfo">
         <div class="sw-container">
+            <?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
+                <div class="sw-footer-widgets">
+                    <?php dynamic_sidebar( 'footer-1' ); ?>
+                </div><!-- .sw-footer-widgets -->
+            <?php endif; ?>
+
             <div class="sw-footer-content">
                 <?php if ( stackwise_has_social_links() ) : ?>
                 <div class="sw-footer-social">
@@ -39,7 +45,7 @@
                     printf(
                         /* translators: %1$s: Theme name link, %2$s: WordPress link */
                         esc_html__( 'Theme: %1$s | Powered by %2$s', 'stackwise' ),
-                        '<a href="' . esc_url( 'https://wordpress.org/themes/stackwise/' ) . '">Stackwise</a>',
+                        '<a href="' . esc_url( 'https://profiles.wordpress.org/rahultank/' ) . '">Stackwise</a>',
                         '<a href="' . esc_url( 'https://wordpress.org/' ) . '">' . esc_html__( 'WordPress', 'stackwise' ) . '</a>'
                     );
                     ?>
