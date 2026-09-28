@@ -243,7 +243,7 @@ if ( ! function_exists( 'stackwise_fallback_menu' ) ) :
      * Fallback menu when no primary menu is set.
      */
     function stackwise_fallback_menu() {
-        echo '<ul class="nav-menu">';
+        echo '<ul id="primary-menu" class="nav-menu">';
         echo '<li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'stackwise' ) . '</a></li>';
         wp_list_pages(
             array(
