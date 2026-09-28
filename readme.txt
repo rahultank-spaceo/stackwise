@@ -16,18 +16,26 @@ and tech professionals who want a fast personal site with a blog.
 Key features:
 
 * Dark mode by default with a light mode toggle
-* Hero section with an optional typing effect and two call-to-action buttons
+* Hero section with an optional typing effect, two call-to-action buttons and
+  your header image (or a decorative code window when no image is set)
 * Front page sections: About, Services, Projects, Latest Articles and Contact.
   Each section shows a page or a category you choose, so your content stays
   yours when you change themes
 * Social links in the footer (GitHub, LinkedIn, Twitter, Instagram, YouTube,
   Dev.to, CodePen, Dribbble)
-* Footer widget area
-* Customizer options for colors, the hero, the blog preview and social links
+* Contact page template with a contact details card
+* Footer widget area, footer menu, site title and tagline
+* Customizer options for colors, the hero, the front page sections, the blog
+  preview, contact details and social links
+* Starter content for new sites
 * Keyboard accessible navigation with a skip-to-content link
 * Works with the block editor
-* Seven block patterns: Hero, Project Card, Skills Grid, Experience Timeline
-  Item, Call to Action, Code Showcase, and Testimonial
+* Seven block patterns: Intro, Skills Columns, Project Card, Experience
+  Timeline Item, Call to Action, Code Showcase and Testimonial
+* Four block styles: Outline button, Terminal paragraph, Card group and
+  Accent Border quote
+* Responsive layouts for phones, tablets, laptops and desktops, in dark and
+  light mode
 * Translation ready
 
 == Installation ==
