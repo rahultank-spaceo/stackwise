@@ -16,22 +16,30 @@ get_header();
         <?php
         while ( have_posts() ) :
             the_post();
+            ?>
+            <div class="sw-singular">
+                <?php
+                get_template_part( 'template-parts/content/content', 'single' );
 
-            get_template_part( 'template-parts/content/content', 'single' );
+                stackwise_author_box();
 
-            // Post navigation
-            the_post_navigation(
-                array(
-                    'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous:', 'stackwise' ) . '</span> <span class="nav-title">%title</span>',
-                    'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next:', 'stackwise' ) . '</span> <span class="nav-title">%title</span>',
-                )
-            );
+                the_post_navigation(
+                    array(
+                        'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous post', 'stackwise' ) . '</span> <span class="nav-title">%title</span>',
+                        'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next post', 'stackwise' ) . '</span> <span class="nav-title">%title</span>',
+                    )
+                );
+                ?>
+            </div><!-- .sw-singular -->
 
-            // If comments are open or we have at least one comment, load up the comment template.
-            if ( comments_open() || get_comments_number() ) :
-                comments_template();
-            endif;
+            <?php get_template_part( 'template-parts/related-posts' ); ?>
 
+            <?php if ( comments_open() || get_comments_number() ) : ?>
+                <div class="sw-singular">
+                    <?php comments_template(); ?>
+                </div>
+            <?php endif; ?>
+            <?php
         endwhile;
         ?>
     </div><!-- .sw-container -->

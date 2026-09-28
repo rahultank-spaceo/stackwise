@@ -49,20 +49,19 @@ if ( ! function_exists( 'stackwise_entry_footer' ) ) :
      * Prints HTML with meta information for the categories, tags and comments.
      */
     function stackwise_entry_footer() {
-        // Hide category and tag text for pages.
+        // Tags for posts. Categories are shown in the single post header.
         if ( 'post' === get_post_type() ) {
-            /* translators: used between list items, there is a space after the comma */
-            $categories_list = get_the_category_list( esc_html__( ', ', 'stackwise' ) );
-            if ( $categories_list ) {
-                /* translators: 1: list of categories. */
-                printf( '<span class="cat-links">' . esc_html__( 'Posted in %1$s', 'stackwise' ) . '</span>', $categories_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            }
-
-            /* translators: used between list items, there is a space after the comma */
-            $tags_list = get_the_tag_list( '', esc_html_x( ', ', 'list item separator', 'stackwise' ) );
-            if ( $tags_list ) {
-                /* translators: 1: list of tags. */
-                printf( '<span class="tags-links">' . esc_html__( 'Tagged %1$s', 'stackwise' ) . '</span>', $tags_list ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            $tags = get_the_tags();
+            if ( $tags ) {
+                echo '<div class="tags-links"><span class="screen-reader-text">' . esc_html__( 'Tags:', 'stackwise' ) . '</span>';
+                foreach ( $tags as $tag ) {
+                    printf(
+                        '<a class="sw-tag" href="%1$s" rel="tag">#%2$s</a>',
+                        esc_url( get_tag_link( $tag ) ),
+                        esc_html( $tag->name )
+                    );
+                }
+                echo '</div>';
             }
         }
 
@@ -104,44 +103,63 @@ if ( ! function_exists( 'stackwise_entry_footer' ) ) :
     }
 endif;
 
-if ( ! function_exists( 'stackwise_post_thumbnail' ) ) :
+if ( ! function_exists( 'stackwise_entry_categories' ) ) :
     /**
-     * Displays an optional post thumbnail.
-     *
-     * Wraps the post thumbnail in an anchor element on index views, or a div
-     * element when on single views.
+     * Prints the post's categories as links, for the single post header.
      */
-    function stackwise_post_thumbnail() {
-        if ( post_password_required() || is_attachment() || ! has_post_thumbnail() ) {
+    function stackwise_entry_categories() {
+        if ( 'post' !== get_post_type() ) {
             return;
         }
 
-        if ( is_singular() ) :
-            ?>
+        $categories = get_the_category();
+        if ( empty( $categories ) ) {
+            return;
+        }
 
-            <div class="post-thumbnail">
-                <?php the_post_thumbnail(); ?>
-            </div><!-- .post-thumbnail -->
+        echo '<div class="entry-categories">';
+        foreach ( $categories as $category ) {
+            printf(
+                '<a class="sw-blog-category" href="%1$s">%2$s</a>',
+                esc_url( get_category_link( $category ) ),
+                esc_html( $category->name )
+            );
+        }
+        echo '</div>';
+    }
+endif;
 
-        <?php else : ?>
+if ( ! function_exists( 'stackwise_author_box' ) ) :
+    /**
+     * Prints an author box below single posts when the author has a biography.
+     */
+    function stackwise_author_box() {
+        if ( 'post' !== get_post_type() ) {
+            return;
+        }
 
-            <a class="post-thumbnail" href="<?php the_permalink(); ?>" aria-hidden="true" tabindex="-1">
-                <?php
-                the_post_thumbnail(
-                    'post-thumbnail',
-                    array(
-                        'alt' => the_title_attribute(
-                            array(
-                                'echo' => false,
-                            )
-                        ),
-                    )
-                );
-                ?>
-            </a>
+        $author_id   = (int) get_the_author_meta( 'ID' );
+        $description = get_the_author_meta( 'description', $author_id );
 
-            <?php
-        endif; // End is_singular().
+        if ( ! $description ) {
+            return;
+        }
+        ?>
+        <section class="sw-author-box" aria-label="<?php esc_attr_e( 'About the author', 'stackwise' ); ?>">
+            <?php echo get_avatar( $author_id, 72, '', '', array( 'class' => 'sw-author-avatar' ) ); ?>
+            <div class="sw-author-body">
+                <p class="sw-author-label"><?php esc_html_e( 'Written by', 'stackwise' ); ?></p>
+                <h2 class="sw-author-name"><?php echo esc_html( get_the_author_meta( 'display_name', $author_id ) ); ?></h2>
+                <div class="sw-author-bio"><?php echo wp_kses_post( wpautop( $description ) ); ?></div>
+                <a class="sw-author-link" href="<?php echo esc_url( get_author_posts_url( $author_id ) ); ?>">
+                    <?php
+                    /* translators: %s: author name. */
+                    echo esc_html( sprintf( __( 'View all posts by %s', 'stackwise' ), get_the_author_meta( 'display_name', $author_id ) ) );
+                    ?>
+                </a>
+            </div>
+        </section>
+        <?php
     }
 endif;
 

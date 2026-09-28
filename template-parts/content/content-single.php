@@ -1,6 +1,6 @@
 <?php
 /**
- * Template part for displaying single post content
+ * Template part for displaying a single post.
  *
  * @link https://developer.wordpress.org/themes/basics/template-hierarchy/
  *
@@ -12,12 +12,15 @@
 
 <article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
     <header class="entry-header">
+        <?php stackwise_entry_categories(); ?>
+
         <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
 
         <div class="entry-meta">
+            <?php echo get_avatar( get_the_author_meta( 'ID' ), 32, '', '', array( 'class' => 'entry-meta-avatar' ) ); ?>
             <?php
-            stackwise_posted_on();
             stackwise_posted_by();
+            stackwise_posted_on();
             ?>
             <span class="reading-time">
                 <?php echo esc_html( stackwise_get_reading_time() ); ?>
@@ -25,10 +28,16 @@
         </div><!-- .entry-meta -->
     </header><!-- .entry-header -->
 
-    <?php if ( has_post_thumbnail() ) : ?>
-        <div class="entry-thumbnail">
+    <?php if ( has_post_thumbnail() && ! post_password_required() ) : ?>
+        <figure class="entry-thumbnail">
             <?php the_post_thumbnail( 'large' ); ?>
-        </div>
+            <?php
+            $stackwise_thumbnail_caption = wp_get_attachment_caption( get_post_thumbnail_id() );
+            if ( $stackwise_thumbnail_caption ) :
+                ?>
+                <figcaption><?php echo wp_kses_post( $stackwise_thumbnail_caption ); ?></figcaption>
+            <?php endif; ?>
+        </figure>
     <?php endif; ?>
 
     <div class="entry-content">
@@ -50,8 +59,10 @@
 
         wp_link_pages(
             array(
-                'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'stackwise' ),
-                'after'  => '</div>',
+                'before'      => '<nav class="page-links" aria-label="' . esc_attr__( 'Post pages', 'stackwise' ) . '"><span class="page-links-title">' . esc_html__( 'Pages:', 'stackwise' ) . '</span>',
+                'after'       => '</nav>',
+                'link_before' => '<span class="page-link">',
+                'link_after'  => '</span>',
             )
         );
         ?>

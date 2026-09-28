@@ -15,10 +15,10 @@
         <?php the_title( '<h1 class="entry-title">', '</h1>' ); ?>
     </header><!-- .entry-header -->
 
-    <?php if ( has_post_thumbnail() ) : ?>
-        <div class="entry-thumbnail">
+    <?php if ( has_post_thumbnail() && ! post_password_required() ) : ?>
+        <figure class="entry-thumbnail">
             <?php the_post_thumbnail( 'large' ); ?>
-        </div>
+        </figure>
     <?php endif; ?>
 
     <div class="entry-content">
@@ -27,8 +27,10 @@
 
         wp_link_pages(
             array(
-                'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'stackwise' ),
-                'after'  => '</div>',
+                'before'      => '<nav class="page-links" aria-label="' . esc_attr__( 'Page sections', 'stackwise' ) . '"><span class="page-links-title">' . esc_html__( 'Pages:', 'stackwise' ) . '</span>',
+                'after'       => '</nav>',
+                'link_before' => '<span class="page-link">',
+                'link_after'  => '</span>',
             )
         );
         ?>

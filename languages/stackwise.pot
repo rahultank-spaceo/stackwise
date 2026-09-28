@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-28T10:12:26+00:00\n"
+"POT-Creation-Date: 2026-09-28T10:24:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackwise\n"
@@ -429,95 +429,90 @@ msgid_plural "%d days ago"
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: used between list items, there is a space after the comma
-#: inc/template-tags.php:55
-msgid ", "
-msgstr ""
-
-#. translators: 1: list of categories.
-#: inc/template-tags.php:58
-#, php-format
-msgid "Posted in %1$s"
-msgstr ""
-
-#. translators: used between list items, there is a space after the comma
-#: inc/template-tags.php:62
-msgctxt "list item separator"
-msgid ", "
-msgstr ""
-
-#. translators: 1: list of tags.
-#: inc/template-tags.php:65
-#, php-format
-msgid "Tagged %1$s"
+#: inc/template-tags.php:56
+msgid "Tags:"
 msgstr ""
 
 #. translators: %s: post title
-#: inc/template-tags.php:75
+#: inc/template-tags.php:74
 #, php-format
 msgid "Leave a Comment<span class=\"screen-reader-text\"> on %s</span>"
 msgstr ""
 
 #. translators: %s: Name of current post. Only visible to screen readers
-#: inc/template-tags.php:92
-#: template-parts/content/content-page.php:44
+#: inc/template-tags.php:91
+#: template-parts/content/content-page.php:46
 #, php-format
 msgid "Edit <span class=\"screen-reader-text\">%s</span>"
 msgstr ""
 
+#: inc/template-tags.php:148
+msgid "About the author"
+msgstr ""
+
+#: inc/template-tags.php:151
+msgid "Written by"
+msgstr ""
+
+#. translators: %s: author name.
+#: inc/template-tags.php:157
+#, php-format
+msgid "View all posts by %s"
+msgstr ""
+
 #. translators: %d: number of minutes
-#: inc/template-tags.php:164
+#: inc/template-tags.php:182
 #, php-format
 msgid "%d min read"
 msgid_plural "%d min read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/template-tags.php:194
+#: inc/template-tags.php:212
 msgid "GitHub"
 msgstr ""
 
-#: inc/template-tags.php:198
+#: inc/template-tags.php:216
 msgid "LinkedIn"
 msgstr ""
 
-#: inc/template-tags.php:202
+#: inc/template-tags.php:220
 msgid "Twitter"
 msgstr ""
 
-#: inc/template-tags.php:206
+#: inc/template-tags.php:224
 msgid "Instagram"
 msgstr ""
 
-#: inc/template-tags.php:210
+#: inc/template-tags.php:228
 msgid "YouTube"
 msgstr ""
 
-#: inc/template-tags.php:214
+#: inc/template-tags.php:232
 msgid "Dev.to"
 msgstr ""
 
-#: inc/template-tags.php:218
+#: inc/template-tags.php:236
 msgid "CodePen"
 msgstr ""
 
-#: inc/template-tags.php:222
+#: inc/template-tags.php:240
 msgid "Dribbble"
 msgstr ""
 
-#: inc/template-tags.php:247
+#: inc/template-tags.php:265
 msgid "Home"
 msgstr ""
 
-#: inc/template-tags.php:266
+#: inc/template-tags.php:284
 msgid "Previous"
 msgstr ""
 
-#: inc/template-tags.php:267
+#: inc/template-tags.php:285
 msgid "Next"
 msgstr ""
 
-#: inc/template-tags.php:268
+#: inc/template-tags.php:286
 msgid "Page"
 msgstr ""
 
@@ -536,12 +531,12 @@ msgctxt "submit button"
 msgid "Search"
 msgstr ""
 
-#: single.php:25
-msgid "Previous:"
+#: single.php:28
+msgid "Previous post"
 msgstr ""
 
-#: single.php:26
-msgid "Next:"
+#: single.php:29
+msgid "Next post"
 msgstr ""
 
 #: template-parts/archive-header.php:16
@@ -605,14 +600,22 @@ msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searc
 msgstr ""
 
 #: template-parts/content/content-page.php:30
-#: template-parts/content/content-single.php:53
+msgid "Page sections"
+msgstr ""
+
+#: template-parts/content/content-page.php:30
+#: template-parts/content/content-single.php:62
 msgid "Pages:"
 msgstr ""
 
 #. translators: %s: Name of current post. Only visible to screen readers
-#: template-parts/content/content-single.php:40
+#: template-parts/content/content-single.php:49
 #, php-format
 msgid "Continue reading<span class=\"screen-reader-text\"> \"%s\"</span>"
+msgstr ""
+
+#: template-parts/content/content-single.php:62
+msgid "Post pages"
 msgstr ""
 
 #: template-parts/content/content.php:16
@@ -639,4 +642,8 @@ msgstr ""
 
 #: template-parts/homepage/blog-preview.php:78
 msgid "No posts found. Start writing to display articles here."
+msgstr ""
+
+#: template-parts/related-posts.php:32
+msgid "Related Posts"
 msgstr ""
