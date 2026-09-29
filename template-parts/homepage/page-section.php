@@ -9,7 +9,7 @@
  * - page_id (int)    The page to display.
  * - id      (string) HTML id for the section, used by menu anchor links.
  * - label   (string) Small label shown above the title.
- * - extra   (string) Optional: 'contact' adds the email and social links.
+ * - extra   (string) Optional: 'contact' adds the contact email button.
  *
  * @package Stackwise
  * @since 1.2.0
@@ -49,15 +49,13 @@ setup_postdata( $post );
 				<?php if ( $stackwise_is_contact ) : ?>
 					<?php
 					$stackwise_contact_email = sanitize_email( get_theme_mod( 'stackwise_fp_contact_email', '' ) );
-					if ( $stackwise_contact_email || stackwise_has_social_links() ) :
+					if ( $stackwise_contact_email ) :
 						?>
 						<div class="sw-fp-contact-links">
-							<?php if ( $stackwise_contact_email ) : ?>
-								<a class="sw-btn sw-btn-primary" href="<?php echo esc_url( 'mailto:' . antispambot( $stackwise_contact_email ) ); ?>">
-									<?php echo esc_html( antispambot( $stackwise_contact_email ) ); ?>
-								</a>
-							<?php endif; ?>
-							<?php stackwise_social_links(); ?>
+							<a class="sw-btn sw-btn-secondary" href="<?php echo esc_url( 'mailto:' . antispambot( $stackwise_contact_email ) ); ?>">
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="3 7 12 13 21 7"></polyline></svg>
+								<?php echo esc_html( antispambot( $stackwise_contact_email ) ); ?>
+							</a>
 						</div>
 					<?php endif; ?>
 				<?php endif; ?>

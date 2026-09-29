@@ -786,6 +786,7 @@ body.admin-bar .site-header {
 }
 
 .sw-hero-code-body {
+    tab-size: 2;
     margin: 0;
     padding: var(--sw-spacing-lg);
     border: 0;
@@ -1582,14 +1583,16 @@ a.sw-blog-category:focus {
     padding-left: var(--sw-spacing-md);
 }
 
-/* Long lists (for example many categories) scroll instead of stretching the footer. */
+/* Long lists (for example many categories) flow into columns instead of one tall column. */
 .sw-footer-widgets .widget > ul,
 .sw-footer-widgets .widget .wp-block-group__inner-container > ul,
 .sw-footer-widgets .widget > div > ul {
-    max-height: 16rem;
-    overflow-y: auto;
-    padding-right: var(--sw-spacing-sm);
-    scrollbar-width: thin;
+    columns: 10rem auto;
+    column-gap: var(--sw-spacing-lg);
+}
+
+.sw-footer-widgets .widget li {
+    break-inside: avoid;
 }
 
 /* Navigation-style list links: no underline until hover or focus. Links in text keep the underline. */

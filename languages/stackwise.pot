@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-28T13:00:49+00:00\n"
+"POT-Creation-Date: 2026-09-29T04:33:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: stackwise\n"
@@ -518,7 +518,7 @@ msgid "Contact Email Address"
 msgstr ""
 
 #: inc/customizer.php:348
-msgid "Optional. Shown in the front page Contact section and on pages that use the Contact template, together with your social links."
+msgid "Optional. Shown in the front page Contact section and on pages that use the Contact template."
 msgstr ""
 
 #: inc/customizer.php:366
@@ -621,17 +621,17 @@ msgid "Dribbble URL"
 msgstr ""
 
 #. translators: %s: search query.
-#: inc/template-functions.php:63
+#: inc/template-functions.php:45
 #, php-format
 msgid "Search results for: %s"
 msgstr ""
 
-#: inc/template-functions.php:88
+#: inc/template-functions.php:70
 msgid "Today"
 msgstr ""
 
 #. translators: %d: number of days
-#: inc/template-functions.php:91
+#: inc/template-functions.php:73
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -771,7 +771,7 @@ msgstr ""
 
 #. translators: %s: page title, only visible to screen readers.
 #: template-contact.php:55
-#: template-parts/homepage/page-section.php:69
+#: template-parts/homepage/page-section.php:67
 #, php-format
 msgid "Edit %s"
 msgstr ""
