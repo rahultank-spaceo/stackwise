@@ -63,6 +63,15 @@
 	} );
 
 	// -------------------------------------------------------------------------
+	// Close after choosing a link (for example an anchor to a front page section)
+	// -------------------------------------------------------------------------
+	primaryMenu.addEventListener( 'click', function ( event ) {
+		if ( event.target.closest( 'a' ) && isOpen() ) {
+			closeMenu();
+		}
+	} );
+
+	// -------------------------------------------------------------------------
 	// Close on Escape and return focus to the toggle
 	// -------------------------------------------------------------------------
 	document.addEventListener( 'keydown', function ( event ) {

@@ -475,7 +475,7 @@ body.admin-bar .site-header {
     text-decoration: none;
     white-space: nowrap;
     border-radius: var(--sw-radius-md);
-    transition: all var(--sw-transition-fast);
+    transition: color var(--sw-transition-fast), background-color var(--sw-transition-fast), border-color var(--sw-transition-fast);
 }
 
 .nav-menu a:hover,
@@ -658,7 +658,7 @@ body.admin-bar .site-header {
     height: 2px;
     margin: 4px 0;
     background-color: currentColor;
-    transition: all var(--sw-transition-fast);
+    transition: color var(--sw-transition-fast), background-color var(--sw-transition-fast), border-color var(--sw-transition-fast);
 }
 
 /* Theme Toggle */
@@ -674,7 +674,7 @@ body.admin-bar .site-header {
     border-radius: var(--sw-radius-md);
     color: var(--sw-color-text-secondary);
     cursor: pointer;
-    transition: all var(--sw-transition-fast);
+    transition: color var(--sw-transition-fast), background-color var(--sw-transition-fast), border-color var(--sw-transition-fast);
 }
 
 .theme-toggle:hover {
@@ -885,7 +885,7 @@ body.admin-bar .site-header {
     border-radius: var(--sw-radius-md);
     border: 1px solid transparent;
     cursor: pointer;
-    transition: all var(--sw-transition-fast);
+    transition: color var(--sw-transition-fast), background-color var(--sw-transition-fast), border-color var(--sw-transition-fast);
 }
 
 .sw-btn-primary {
@@ -941,7 +941,7 @@ body.admin-bar .site-header {
     background-color: var(--sw-color-bg-primary);
     border: 1px solid var(--sw-color-border);
     border-radius: var(--sw-radius-md);
-    transition: all var(--sw-transition-fast);
+    transition: color var(--sw-transition-fast), background-color var(--sw-transition-fast), border-color var(--sw-transition-fast);
 }
 
 .sw-tech-item:hover {
@@ -977,7 +977,7 @@ body.admin-bar .site-header {
     border: 1px solid var(--sw-color-border);
     border-radius: var(--sw-radius-lg);
     overflow: hidden;
-    transition: all var(--sw-transition-base);
+    transition: border-color var(--sw-transition-base), transform var(--sw-transition-base);
 }
 
 .sw-project-card:hover {
@@ -1369,7 +1369,7 @@ a.sw-blog-category:focus {
     background-color: var(--sw-color-bg-primary);
     border: 1px solid var(--sw-color-border);
     border-radius: var(--sw-radius-md);
-    transition: all var(--sw-transition-fast);
+    transition: color var(--sw-transition-fast), background-color var(--sw-transition-fast), border-color var(--sw-transition-fast);
 }
 
 .sw-social-link:hover {
@@ -1711,6 +1711,11 @@ a.sw-blog-category:focus {
     .sw-footer-bottom {
         flex-direction: column;
         text-align: center;
+    }
+
+    /* In a column the flex basis would become a 240px height. */
+    .sw-footer-brand {
+        flex: none;
     }
 }
 
@@ -2222,6 +2227,34 @@ object {
 .wp-block-table th {
     border: 1px solid var(--sw-color-border);
     padding: var(--sw-spacing-sm) var(--sw-spacing-md);
+}
+
+/* Menu links to front page sections (for example /#contact) stop below the sticky header. */
+html {
+    scroll-padding-top: calc(var(--sw-header-height) + var(--sw-spacing-md));
+}
+
+/* The fixed admin bar needs extra room (it scrolls away below 601px). */
+.admin-bar .sw-section[id] {
+    scroll-margin-top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+    .admin-bar .sw-section[id] {
+        scroll-margin-top: 46px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .admin-bar .sw-section[id] {
+        scroll-margin-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 /*--------------------------------------------------------------

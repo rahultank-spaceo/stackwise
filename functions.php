@@ -362,7 +362,6 @@ function stackwise_get_starter_content() {
 			'footer-1' => array(
 				'text_about',
 				'recent-posts',
-				'categories',
 			),
 		),
 		'nav_menus'  => array(
@@ -370,18 +369,17 @@ function stackwise_get_starter_content() {
 				'name'  => __( 'Primary Menu', 'stackwise' ),
 				'items' => array(
 					'link_home',
-					'page_about'    => array(
-						'type'      => 'post_type',
-						'object'    => 'page',
-						'object_id' => '{{about}}',
-					),
-					'page_services' => array(
-						'type'      => 'post_type',
-						'object'    => 'page',
-						'object_id' => '{{services}}',
+					'link_about'   => array(
+						'type'  => 'custom',
+						'title' => _x( 'About', 'Theme starter content', 'stackwise' ),
+						'url'   => home_url( '/#about' ),
 					),
 					'page_blog',
-					'page_contact',
+					'link_contact' => array(
+						'type'  => 'custom',
+						'title' => _x( 'Contact', 'Theme starter content', 'stackwise' ),
+						'url'   => home_url( '/#contact' ),
+					),
 				),
 			),
 			'footer'  => array(
