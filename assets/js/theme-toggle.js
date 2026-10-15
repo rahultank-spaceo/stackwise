@@ -52,6 +52,16 @@
 	}
 
 	/**
+	 * Return a translated fallback label passed from PHP (stackwiseToggle).
+	 *
+	 * @param {string} key  'labelDark' or 'labelLight'.
+	 * @return {string}
+	 */
+	function getLabel( key ) {
+		return ( window.stackwiseToggle && window.stackwiseToggle[ key ] ) || '';
+	}
+
+	/**
 	 * Apply a theme by setting / removing data-theme on <html>.
 	 *
 	 * @param {string} theme  'light' or 'dark'.
@@ -69,13 +79,13 @@
 				toggleButton.setAttribute(
 					'aria-label',
 					toggleButton.getAttribute( 'data-label-dark' ) ||
-					'Switch to dark mode'
+					getLabel( 'labelDark' )
 				);
 			} else {
 				toggleButton.setAttribute(
 					'aria-label',
 					toggleButton.getAttribute( 'data-label-light' ) ||
-					'Switch to light mode'
+					getLabel( 'labelLight' )
 				);
 			}
 		}
@@ -92,7 +102,8 @@
 			: DARK_VALUE;
 	}
 
-	// Apply saved preference immediately (before the first paint).
+	// Apply the saved preference. An inline script in wp_head already set
+	// data-theme before the first paint; this also updates the button label.
 	var savedTheme = getSavedTheme();
 	if ( savedTheme ) {
 		applyTheme( savedTheme );

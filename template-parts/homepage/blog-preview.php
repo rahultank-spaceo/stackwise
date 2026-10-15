@@ -14,7 +14,7 @@ $stackwise_posts_count      = get_theme_mod( 'stackwise_blog_posts_count', 3 );
 // Query for recent posts (excluding portfolio category).
 $stackwise_args = array(
 	'post_type'           => 'post',
-	'posts_per_page'      => absint( $stackwise_posts_count ),
+	'posts_per_page'      => stackwise_sanitize_blog_posts_count( $stackwise_posts_count ),
 	'ignore_sticky_posts' => true,
 	'no_found_rows'       => true,
 	'category__not_in'    => array(),

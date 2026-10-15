@@ -183,7 +183,7 @@ function stackwise_customize_register( $wp_customize ) {
 	$wp_customize->add_setting(
 		'stackwise_hero_typing_text',
 		array(
-			'default'           => "Full Stack Developer\nFrontend Engineer\nBackend Developer\nUI/UX Enthusiast",
+			'default'           => stackwise_get_default_typing_text(),
 			'sanitize_callback' => 'sanitize_textarea_field',
 		)
 	);
@@ -505,7 +505,7 @@ function stackwise_customize_register( $wp_customize ) {
 		'stackwise_blog_posts_count',
 		array(
 			'default'           => 3,
-			'sanitize_callback' => 'absint',
+			'sanitize_callback' => 'stackwise_sanitize_blog_posts_count',
 		)
 	);
 
@@ -517,7 +517,7 @@ function stackwise_customize_register( $wp_customize ) {
 			'type'        => 'number',
 			'input_attrs' => array(
 				'min' => 1,
-				'max' => 6,
+				'max' => 20,
 			),
 		)
 	);
@@ -599,13 +599,13 @@ function stackwise_customize_preview_js() {
 add_action( 'customize_preview_init', 'stackwise_customize_preview_js' );
 
 /**
- * Sanitize checkbox values.
+ * Sanitize checkbox values. Accepts true, 1, '1' and 'true' as checked.
  *
- * @param bool $checked Whether the checkbox is checked.
+ * @param mixed $checked Whether the checkbox is checked.
  * @return bool
  */
 function stackwise_sanitize_checkbox( $checked ) {
-	return ( ( isset( $checked ) && true === $checked ) ? true : false );
+	return rest_sanitize_boolean( $checked );
 }
 
 /**
@@ -628,4 +628,14 @@ function stackwise_sanitize_category( $value ) {
 function stackwise_sanitize_projects_count( $value ) {
 	$value = absint( $value );
 	return in_array( $value, array( 3, 6, 9 ), true ) ? $value : 3;
+}
+
+/**
+ * Sanitize the number of posts in the Latest Articles section: 1 to 20.
+ *
+ * @param mixed $value Number of posts.
+ * @return int
+ */
+function stackwise_sanitize_blog_posts_count( $value ) {
+	return min( 20, max( 1, absint( $value ) ) );
 }

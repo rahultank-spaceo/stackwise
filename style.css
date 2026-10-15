@@ -3,7 +3,7 @@ Theme Name: Stackwise
 Author: Rahul Tank
 Author URI: https://profiles.wordpress.org/rahultank/
 Description: A clean, modern portfolio and blog theme for developers and tech professionals. Stackwise ships with a dark/light mode toggle, a customizable hero section with an optional typing effect, a latest posts preview, social links, a footer widget area and seven block patterns. It is built for keyboard navigation and fast loading, and it works with the block editor.
-Version: 1.2.0
+Version: 1.2.1
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -409,16 +409,29 @@ body.admin-bar .site-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: var(--sw-spacing-md);
     height: 100%;
 }
 
+/*
+ * A long site title uses at most two lines and is then shortened with an
+ * ellipsis, so the header keeps its height. While navigation.js measures
+ * whether the menu fits, the title keeps its full width (.sw-nav-measuring),
+ * so a menu that does not fit next to the full title collapses into the toggle.
+ */
 .site-branding {
     display: flex;
     align-items: center;
     gap: var(--sw-spacing-sm);
+    min-width: 0;
+}
+
+.sw-nav-measuring .site-branding {
+    flex-shrink: 0;
 }
 
 .site-title {
+    min-width: 0;
     margin: 0;
     font-family: var(--sw-font-mono);
     font-size: var(--sw-font-size-xl);
@@ -426,8 +439,16 @@ body.admin-bar .site-header {
 }
 
 .site-title a {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    padding-block: 1px;
     color: var(--sw-color-text-primary);
+    line-height: 1.3;
     text-decoration: none;
+    overflow-wrap: anywhere;
 }
 
 .site-title a:hover {
@@ -448,6 +469,7 @@ body.admin-bar .site-header {
 --------------------------------------------------------------*/
 .main-navigation {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: var(--sw-spacing-lg);
 }
@@ -506,10 +528,27 @@ body.admin-bar .site-header {
     transition: opacity var(--sw-transition-fast), visibility var(--sw-transition-fast), transform var(--sw-transition-fast);
 }
 
+/*
+ * Third and deeper levels are listed inside their parent dropdown, indented,
+ * instead of flying out to the side. Deep menus then never run off the
+ * right edge of the screen.
+ */
 .nav-menu .sub-menu .sub-menu,
 .nav-menu .children .children {
-    top: 0;
-    left: 100%;
+    position: static;
+    min-width: 0;
+    padding: 0 0 0 var(--sw-spacing-md);
+    background: none;
+    border: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: inherit;
+    transform: none;
+}
+
+.nav-menu .sub-menu .menu-item-has-children > a::after,
+.nav-menu .children .page_item_has_children > a::after {
+    display: none;
 }
 
 .nav-menu > li:last-child > .sub-menu,
@@ -565,6 +604,12 @@ body.admin-bar .site-header {
 
 .sw-nav-collapsed .nav-menu.nav-menu--open {
     display: flex;
+}
+
+/* In the toggle menu, long item names wrap instead of running off the screen. */
+.sw-nav-collapsed .nav-menu a {
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 @media screen and (max-width: 768px) {
@@ -633,7 +678,8 @@ body.admin-bar .site-header {
 
 @media (prefers-reduced-motion: reduce) {
     .nav-menu .sub-menu,
-    .nav-menu .children {
+    .nav-menu .children,
+    .menu-toggle .bar {
         transition: none;
     }
 }
@@ -658,7 +704,20 @@ body.admin-bar .site-header {
     height: 2px;
     margin: 4px 0;
     background-color: currentColor;
-    transition: color var(--sw-transition-fast), background-color var(--sw-transition-fast), border-color var(--sw-transition-fast);
+    transition: background-color var(--sw-transition-fast), opacity var(--sw-transition-fast), transform var(--sw-transition-fast);
+}
+
+/* The open menu toggle shows a close (X) icon. */
+.menu-toggle--open .bar:nth-last-child(3) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle--open .bar:nth-last-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle--open .bar:last-child {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
 /* Theme Toggle */
@@ -1405,7 +1464,8 @@ a.sw-blog-category:focus {
 
 .sw-contact-form input:focus,
 .sw-contact-form textarea:focus {
-    outline: none;
+    outline: 2px solid var(--sw-color-accent);
+    outline-offset: 2px;
     border-color: var(--sw-color-accent);
 }
 
@@ -1482,8 +1542,11 @@ a.sw-blog-category:focus {
     transition: border-color var(--sw-transition-fast);
 }
 
+/* The ring sits on the wrapper because overflow: hidden would clip an outline on the field. */
 .search-form-wrapper:focus-within {
     border-color: var(--sw-color-accent);
+    outline: 2px solid var(--sw-color-accent);
+    outline-offset: 2px;
 }
 
 .search-form .search-field {
@@ -1500,7 +1563,6 @@ a.sw-blog-category:focus {
 
 .search-form .search-field:focus {
     outline: none;
-    box-shadow: none;
 }
 
 .search-form .search-submit {
@@ -1776,7 +1838,8 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-    outline: none;
+    outline: 2px solid var(--sw-color-accent);
+    outline-offset: 2px;
     border-color: var(--sw-color-accent);
 }
 
@@ -1843,6 +1906,11 @@ textarea:focus {
 
 .skip-link:focus {
     top: 0;
+}
+
+/* The skip link target receives focus programmatically; it is not a control. */
+#primary[tabindex="-1"]:focus {
+    outline: 0;
 }
 
 /*--------------------------------------------------------------
@@ -2975,8 +3043,16 @@ body {
     }
 }
 
+/* Contain floated images (alignleft, alignright) inside the post content. */
+.entry-content::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
 /* Previous / next post */
 .post-navigation {
+    clear: both;
     margin-top: var(--sw-spacing-2xl);
     padding: 0;
     background: none;
@@ -3045,10 +3121,26 @@ body {
     overflow-wrap: anywhere;
 }
 
+/*
+ * Names and dates wrap between words. "anywhere" would let the flex items
+ * shrink to one character wide, so it is only used for the comment text;
+ * here a word is broken only when it is longer than the whole line.
+ */
+.comment-meta {
+    flex-wrap: wrap;
+    row-gap: var(--sw-spacing-xs);
+    overflow-wrap: break-word;
+}
+
 .comment-author {
     display: flex;
     align-items: center;
     gap: var(--sw-spacing-sm);
+    min-width: 0;
+}
+
+.comment-author .fn {
+    min-width: 0;
 }
 
 .comment-author .says {
@@ -3163,8 +3255,7 @@ body {
     justify-content: center;
 }
 
-.sw-blog-title a,
-.site-title a {
+.sw-blog-title a {
     display: inline-block;
     padding-block: 1px;
 }
@@ -3232,21 +3323,21 @@ body {
     color: var(--sw-color-bg-primary);
 }
 
-/* Button: Outline */
-.wp-block-button.is-style-sw-outline .wp-block-button__link {
+/* Button: Outline Accent (stackwise-outline) */
+.wp-block-button.is-style-stackwise-outline .wp-block-button__link {
     border: 1px solid currentColor;
     background-color: transparent;
     color: var(--sw-color-accent);
 }
 
-.wp-block-button.is-style-sw-outline .wp-block-button__link:hover,
-.wp-block-button.is-style-sw-outline .wp-block-button__link:focus {
+.wp-block-button.is-style-stackwise-outline .wp-block-button__link:hover,
+.wp-block-button.is-style-stackwise-outline .wp-block-button__link:focus {
     background-color: var(--sw-color-bg-secondary);
     color: var(--sw-color-accent);
 }
 
 /* Paragraph: Terminal */
-p.is-style-sw-terminal {
+p.is-style-stackwise-terminal {
     padding: 0.5em 1em;
     border-left: 3px solid var(--sw-color-accent);
     border-radius: var(--sw-radius-sm);
@@ -3257,7 +3348,7 @@ p.is-style-sw-terminal {
 }
 
 /* Group: Card */
-.wp-block-group.is-style-sw-card {
+.wp-block-group.is-style-stackwise-card {
     padding: var(--sw-spacing-lg);
     border: 1px solid var(--sw-color-border);
     border-radius: var(--sw-radius-lg);
@@ -3265,7 +3356,7 @@ p.is-style-sw-terminal {
 }
 
 /* Quote: Accent Border */
-.wp-block-quote.is-style-sw-accent {
+.wp-block-quote.is-style-stackwise-accent {
     padding: var(--sw-spacing-md) var(--sw-spacing-lg);
     border-left: 4px solid var(--sw-color-accent);
     border-radius: 0 var(--sw-radius-md) var(--sw-radius-md) 0;
@@ -3273,7 +3364,7 @@ p.is-style-sw-terminal {
     font-size: var(--sw-font-size-lg);
 }
 
-.wp-block-quote.is-style-sw-accent cite {
+.wp-block-quote.is-style-stackwise-accent cite {
     font-size: var(--sw-font-size-sm);
     color: var(--sw-color-text-muted);
 }
@@ -3395,6 +3486,8 @@ p.is-style-sw-terminal {
 
     .nav-menu a {
         padding: var(--sw-spacing-md);
+        white-space: normal;
+        overflow-wrap: break-word;
     }
 
     .sw-hero-cta {

@@ -18,7 +18,7 @@ $stackwise_contact_location = get_theme_mod( 'stackwise_contact_location', '' );
 $stackwise_has_card         = $stackwise_contact_email || $stackwise_contact_location || stackwise_has_social_links();
 ?>
 
-<main id="primary" class="site-main" role="main">
+<main id="primary" class="site-main" role="main" tabindex="-1">
 	<div class="sw-container">
 		<?php
 		while ( have_posts() ) :

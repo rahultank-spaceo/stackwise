@@ -56,7 +56,7 @@ $stackwise_enable_typing = get_theme_mod( 'stackwise_hero_enable_typing', true )
 			<div class="sw-hero-cta">
 				<?php if ( $stackwise_btn_primary_text && $stackwise_btn_primary_url ) : ?>
 					<a href="<?php echo esc_url( $stackwise_btn_primary_url ); ?>" class="sw-btn sw-btn-primary">
-						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 							<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
 						</svg>
 						<?php echo esc_html( $stackwise_btn_primary_text ); ?>
@@ -65,7 +65,7 @@ $stackwise_enable_typing = get_theme_mod( 'stackwise_hero_enable_typing', true )
 
 				<?php if ( $stackwise_btn_secondary_text && $stackwise_btn_secondary_url ) : ?>
 					<a href="<?php echo esc_url( $stackwise_btn_secondary_url ); ?>" class="sw-btn sw-btn-secondary">
-						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+						<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 							<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
 							<polyline points="7 10 12 15 17 10"></polyline>
 							<line x1="12" y1="15" x2="12" y2="3"></line>

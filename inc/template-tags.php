@@ -218,7 +218,7 @@ if ( ! function_exists( 'stackwise_social_links' ) ) :
 			),
 			'twitter'   => array(
 				'label' => __( 'Twitter', 'stackwise' ),
-				'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>',
+				'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16l-4.267 0"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>',
 			),
 			'instagram' => array(
 				'label' => __( 'Instagram', 'stackwise' ),
@@ -230,7 +230,7 @@ if ( ! function_exists( 'stackwise_social_links' ) ) :
 			),
 			'devto'     => array(
 				'label' => __( 'Dev.to', 'stackwise' ),
-				'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6v4.36h.58c.37 0 .65-.08.84-.23.21-.17.31-.45.31-.87v-2.15c0-.43-.1-.71-.31-.88zM20.57 3H3.43C2.64 3 2 3.64 2 4.43v15.14c0 .79.64 1.43 1.43 1.43h17.14c.79 0 1.43-.64 1.43-1.43V4.43c0-.79-.64-1.43-1.43-1.43zM8.93 14.27c0 .9-.56 2.27-2.34 2.27H4.68V7.46h1.98c1.67 0 2.27 1.3 2.27 2.23v4.58zm4.09-4.2H10.9v1.81h1.29v1.4H10.9v1.81h2.12v1.4H10.2a.66.66 0 01-.66-.66V8.12c0-.36.3-.66.66-.66h2.82v1.4h-.01zm5.69 5.54c-.55 1.2-1.27 1.38-2.06 1.38-.79 0-1.49-.44-1.86-1.38l-1.62-6.14h1.62l1.11 4.81 1.11-4.81h1.6l-1.62 6.14h.72z"/></svg>',
+				'icon'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M7.42 10.05c-.18-.16-.46-.23-.84-.23H6l.02 2.44.04 2.45.56-.02c.41 0 .63-.07.83-.26.24-.24.26-.36.26-2.2 0-1.91-.02-1.96-.29-2.18zM0 4.94v14.12h24V4.94H0zM8.56 15.3c-.44.58-1.06.77-2.53.77H4.71V8.53h1.4c1.67 0 2.16.18 2.6.9.27.43.29.6.32 2.57.05 2.23-.02 2.73-.47 3.3zm5.09-5.47h-2.47v1.77h1.52v1.28l-.72.04-.75.03v1.77l1.22.03 1.2.04v1.28h-1.6c-1.53 0-1.6-.01-1.87-.3l-.3-.28v-3.16c0-3.02.01-3.18.25-3.48.23-.31.25-.31 1.88-.31h1.64v1.3zm4.68 5.45c-.17.43-.64.79-1 .79-.18 0-.45-.15-.67-.39-.32-.32-.45-.63-.82-2.08l-.9-3.39-.45-1.67h.76c.4 0 .75.02.75.05 0 .06 1.16 4.54 1.26 4.83.04.15.32-.7.73-2.3l.66-2.52.74-.04c.4-.02.73 0 .73.04 0 .14-1.67 6.38-1.8 6.68z"></path></svg>',
 			),
 			'codepen'   => array(
 				'label' => __( 'CodePen', 'stackwise' ),

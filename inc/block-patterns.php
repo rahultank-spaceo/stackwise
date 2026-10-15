@@ -38,7 +38,7 @@ function stackwise_pattern_skills_columns() {
 	foreach ( $groups as $group ) {
 		$items = '';
 		foreach ( $group['items'] as $item ) {
-			$items .= '<li>' . esc_html( $item ) . '</li>';
+			$items .= '<!-- wp:list-item --><li>' . esc_html( $item ) . '</li><!-- /wp:list-item -->';
 		}
 		$columns .= '<!-- wp:column {"className":"sw-skill-card"} --><div class="wp-block-column sw-skill-card">'
 			. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html( $group['title'] ) . '</h3><!-- /wp:heading -->'
@@ -85,12 +85,12 @@ function stackwise_register_block_patterns() {
 			'description' => esc_html__( 'A short introduction with a heading, a lead paragraph and two buttons.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
 			'content'     => '<!-- wp:group {"className":"sw-pattern-intro","layout":{"type":"constrained"}} --><div class="wp-block-group sw-pattern-intro">'
-				. '<!-- wp:paragraph {"className":"is-style-sw-terminal"} --><p class="is-style-sw-terminal">' . esc_html__( '> Hello, world', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
+				. '<!-- wp:paragraph {"className":"is-style-stackwise-terminal"} --><p class="is-style-stackwise-terminal">' . esc_html__( '> Hello, world', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
 				. '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html__( 'I build fast, accessible websites', 'stackwise' ) . '</h2><!-- /wp:heading -->'
 				. '<!-- wp:paragraph {"className":"sw-lead"} --><p class="sw-lead">' . esc_html__( 'Full stack developer working with WordPress, PHP and JavaScript. I care about clean code and interfaces that work for everyone.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
 				. '<!-- wp:buttons --><div class="wp-block-buttons">'
 				. '<!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'See my work', 'stackwise' ) . '</a></div><!-- /wp:button -->'
-				. '<!-- wp:button {"className":"is-style-sw-outline"} --><div class="wp-block-button is-style-sw-outline"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'Contact me', 'stackwise' ) . '</a></div><!-- /wp:button -->'
+				. '<!-- wp:button {"className":"is-style-stackwise-outline"} --><div class="wp-block-button is-style-stackwise-outline"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'Contact me', 'stackwise' ) . '</a></div><!-- /wp:button -->'
 				. '</div><!-- /wp:buttons -->'
 				. '</div><!-- /wp:group -->',
 		)
@@ -114,12 +114,12 @@ function stackwise_register_block_patterns() {
 			'title'       => esc_html__( 'Project Card', 'stackwise' ),
 			'description' => esc_html__( 'A card with a project name, a short description, technology tags and a link.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:group {"className":"is-style-sw-card sw-project-card-pattern"} --><div class="wp-block-group is-style-sw-card sw-project-card-pattern">'
+			'content'     => '<!-- wp:group {"className":"is-style-stackwise-card sw-project-card-pattern"} --><div class="wp-block-group is-style-stackwise-card sw-project-card-pattern">'
 				. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html__( 'Project name', 'stackwise' ) . '</h3><!-- /wp:heading -->'
 				. '<!-- wp:paragraph --><p>' . esc_html__( 'What the project does, the problem it solves and your role in it.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
 				. '<!-- wp:paragraph {"className":"sw-tech-tags"} --><p class="sw-tech-tags"><code>React</code> <code>Node.js</code> <code>PostgreSQL</code></p><!-- /wp:paragraph -->'
 				. '<!-- wp:buttons --><div class="wp-block-buttons">'
-				. '<!-- wp:button {"className":"is-style-sw-outline"} --><div class="wp-block-button is-style-sw-outline"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'View project', 'stackwise' ) . '</a></div><!-- /wp:button -->'
+				. '<!-- wp:button {"className":"is-style-stackwise-outline"} --><div class="wp-block-button is-style-stackwise-outline"><a class="wp-block-button__link wp-element-button">' . esc_html__( 'View project', 'stackwise' ) . '</a></div><!-- /wp:button -->'
 				. '</div><!-- /wp:buttons -->'
 				. '</div><!-- /wp:group -->',
 		)
@@ -178,7 +178,7 @@ function stackwise_register_block_patterns() {
 			'title'       => esc_html__( 'Testimonial', 'stackwise' ),
 			'description' => esc_html__( 'A quote from a client or colleague with their name.', 'stackwise' ),
 			'categories'  => array( 'stackwise' ),
-			'content'     => '<!-- wp:quote {"className":"is-style-sw-accent"} --><blockquote class="wp-block-quote is-style-sw-accent">'
+			'content'     => '<!-- wp:quote {"className":"is-style-stackwise-accent"} --><blockquote class="wp-block-quote is-style-stackwise-accent">'
 				. '<!-- wp:paragraph --><p>' . esc_html__( 'Add a short quote from someone you have worked with.', 'stackwise' ) . '</p><!-- /wp:paragraph -->'
 				. '<cite>' . esc_html__( 'Name, role and company', 'stackwise' ) . '</cite></blockquote><!-- /wp:quote -->',
 		)
@@ -194,15 +194,15 @@ function stackwise_register_block_styles() {
 	register_block_style(
 		'core/button',
 		array(
-			'name'  => 'sw-outline',
-			'label' => esc_html__( 'Outline', 'stackwise' ),
+			'name'  => 'stackwise-outline',
+			'label' => esc_html__( 'Outline Accent', 'stackwise' ),
 		)
 	);
 
 	register_block_style(
 		'core/paragraph',
 		array(
-			'name'  => 'sw-terminal',
+			'name'  => 'stackwise-terminal',
 			'label' => esc_html__( 'Terminal', 'stackwise' ),
 		)
 	);
@@ -210,7 +210,7 @@ function stackwise_register_block_styles() {
 	register_block_style(
 		'core/group',
 		array(
-			'name'  => 'sw-card',
+			'name'  => 'stackwise-card',
 			'label' => esc_html__( 'Card', 'stackwise' ),
 		)
 	);
@@ -218,7 +218,7 @@ function stackwise_register_block_styles() {
 	register_block_style(
 		'core/quote',
 		array(
-			'name'  => 'sw-accent',
+			'name'  => 'stackwise-accent',
 			'label' => esc_html__( 'Accent Border', 'stackwise' ),
 		)
 	);

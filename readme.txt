@@ -32,7 +32,7 @@ Key features:
 * Works with the block editor
 * Seven block patterns: Intro, Skills Columns, Project Card, Experience
   Timeline Item, Call to Action, Code Showcase and Testimonial
-* Four block styles: Outline button, Terminal paragraph, Card group and
+* Four block styles: Outline Accent button, Terminal paragraph, Card group and
   Accent Border quote
 * Responsive layouts for phones, tablets, laptops and desktops, in dark and
   light mode
@@ -103,6 +103,33 @@ Yes. Create a standard WordPress child theme using Stackwise as the Template.
 
 == Changelog ==
 
+= 1.2.1 =
+* Fixed: keyboard focus stays inside the open mobile menu.
+* Fixed: form fields show a visible focus outline.
+* Fixed: the skip link moves focus to the main content.
+* Fixed: floated images in posts no longer push the post navigation aside.
+* Fixed: the default hero typing text is translatable.
+* Changed: block style names use the stackwise- prefix.
+* Removed: unused template functions.
+* Fixed: the About, Services and Contact sections stay hidden when no page is chosen, instead of repeating the front page content.
+* Fixed: the search field shows a visible focus outline.
+* Fixed: the block editor no longer loads the editor stylesheet twice (console warning).
+* Fixed: the desktop menu no longer collapses into the menu button because of hidden third-level sub-menus.
+* Changed: third-level and deeper menu items are listed inside their parent dropdown, indented, so deep menus stay on the screen.
+* Fixed: the dark mode toggle is part of the keyboard focus cycle of the open mobile menu.
+* Fixed: front page sections from the starter content show in the Customizer preview.
+* Fixed: light mode is applied before the page is painted, so there is no dark flash.
+* Fixed: long comment author names wrap between words.
+* Fixed: the Number of Posts option is limited to 1-20 and checkbox options accept any checked value.
+* Changed: the X, Dev.to and mail icons now come from Tabler Icons and Simple Icons, and decorative icons are hidden from screen readers.
+* Changed: the Outline button style is named "Outline Accent" so it differs from the core Outline style.
+* Changed: the Skills Columns pattern uses the current list block markup.
+* Changed: the dark mode toggle's fallback labels are translatable.
+* Added: a Privacy section and a Resources section with the license of every bundled resource in the readme.
+* Fixed: a long site title no longer breaks out of the header; it uses at most two lines, and the menu collapses into the menu button when it does not fit next to the title.
+* Fixed: long menu item names wrap in the mobile menu instead of being cut off.
+* Changed: the menu button shows a close (X) icon while the menu is open.
+
 = 1.2.0 =
 * Fixed: the mobile menu toggle now works when no menu is assigned.
 * Fixed: the front page now respects Settings > Reading, including "Your latest posts".
@@ -128,6 +155,13 @@ Yes. Create a standard WordPress child theme using Stackwise as the Template.
 = 1.0.0 =
 * Initial release
 
+== Privacy ==
+
+Stackwise does not collect, store or send any personal data.
+
+* The dark mode toggle saves the visitor's choice ("light" or "dark") in the browser's localStorage under the key `stackwise-theme`. It stays in the visitor's browser and is never sent to the site or to anyone else.
+* The theme loads the Inter and JetBrains Mono fonts from Google Fonts (https://fonts.google.com). When a page loads, the visitor's browser requests the fonts from Google's servers, which receive the visitor's IP address. See the Google Privacy Policy: https://policies.google.com/privacy
+
 == Copyright ==
 
 Stackwise WordPress Theme, Copyright 2026 Rahul Tank
@@ -144,22 +178,46 @@ but WITHOUT ANY WARRANTY; without even the implied warranty of
 MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 GNU General Public License for more details.
 
+== Resources ==
+
 This theme uses the following third-party resources:
 
-Inter Typeface, Copyright 2020 The Inter Project Authors
+Inter
+Copyright 2016 The Inter Project Authors
 License: SIL Open Font License, version 1.1
-Source: https://rsms.me/inter/
+Source: https://github.com/rsms/inter
+Loaded from Google Fonts: https://fonts.google.com/specimen/Inter
 
-JetBrains Mono, Copyright 2020 JetBrains s.r.o.
+JetBrains Mono
+Copyright 2020 The JetBrains Mono Project Authors
 License: SIL Open Font License, version 1.1
-Source: https://www.jetbrains.com/legalnotice/
+Source: https://github.com/JetBrains/JetBrainsMono
+Loaded from Google Fonts: https://fonts.google.com/specimen/JetBrains+Mono
 
-Both fonts are loaded from Google Fonts (https://fonts.google.com) over HTTPS.
-No font files are bundled locally in the theme package.
+Both fonts are loaded from Google Fonts over HTTPS. No font files are
+bundled in the theme package.
 
-SVG icons used in the social links section are from Feather Icons.
-License: MIT License
-Source: https://feathericons.com/
+Feather Icons
+Copyright (c) 2013-2023 Cole Bemis
+License: MIT License, https://opensource.org/licenses/MIT
+Source: https://feathericons.com/ (https://github.com/feathericons/feather)
+Icons used: sun, moon, search, home, folder, download, arrow-right, github,
+linkedin, instagram, youtube, codepen, dribbble.
 
-All images bundled with this theme (screenshot.png) are original works
-created for this theme and are released under GPL v2 or later.
+Tabler Icons
+Copyright (c) 2020-2026 Paweł Kuna
+License: MIT License, https://opensource.org/licenses/MIT
+Source: https://tabler.io/icons (https://github.com/tabler/tabler-icons)
+Icons used: brand-x (X social link), mail (Contact section email button).
+
+Simple Icons
+Copyright: Simple Icons contributors, dedicated to the public domain
+License: CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://simpleicons.org/ (https://github.com/simple-icons/simple-icons)
+Icons used: devdotto (Dev.to social link).
+
+Screenshot (screenshot.png)
+Copyright 2026 Rahul Tank
+License: GPLv2 or later, https://www.gnu.org/licenses/gpl-2.0.html
+Source: an original screenshot of the theme, created for this theme. It
+contains no third-party photos; the fonts and icons shown are listed above.

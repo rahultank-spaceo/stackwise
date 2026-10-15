@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Define theme constants
  */
-define( 'STACKWISE_VERSION', '1.2.0' );
+define( 'STACKWISE_VERSION', '1.2.1' );
 define( 'STACKWISE_DIR', get_template_directory() );
 define( 'STACKWISE_URI', get_template_directory_uri() );
 
@@ -45,7 +45,7 @@ function stackwise_setup() {
 	// Set default thumbnail size.
 	set_post_thumbnail_size( 1200, 750, true );
 
-	// Add custom image sizes.
+	// Add custom image sizes. stackwise-project is used by the Projects section of the Stackwise Companion plugin.
 	add_image_size( 'stackwise-project', 800, 500, true );
 	add_image_size( 'stackwise-blog', 600, 400, true );
 
@@ -228,6 +228,16 @@ function stackwise_scripts() {
 		true
 	);
 
+	// Fallback labels for the toggle button, used if its data attributes are missing.
+	wp_localize_script(
+		'stackwise-theme-toggle',
+		'stackwiseToggle',
+		array(
+			'labelDark'  => __( 'Switch to dark mode', 'stackwise' ),
+			'labelLight' => __( 'Switch to light mode', 'stackwise' ),
+		)
+	);
+
 	// Typing effect (only on front page).
 	if ( is_front_page() ) {
 		wp_enqueue_script(
@@ -256,6 +266,20 @@ function stackwise_scripts() {
 add_action( 'wp_enqueue_scripts', 'stackwise_scripts' );
 
 /**
+ * Apply the saved or system light mode before the first paint.
+ *
+ * The theme-toggle.js script loads in the footer, so without this script visitors
+ * who chose light mode would briefly see the dark default. The script is a
+ * fixed string and contains no user data.
+ */
+function stackwise_print_theme_mode_script() {
+	wp_print_inline_script_tag(
+		"(function(){try{var t=localStorage.getItem('stackwise-theme');if('light'===t||(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.setAttribute('data-theme','light');}}catch(e){}}());"
+	);
+}
+add_action( 'wp_head', 'stackwise_print_theme_mode_script', 1 );
+
+/**
  * Get Google Fonts URL
  *
  * @return string Google Fonts URL
@@ -279,12 +303,29 @@ function stackwise_google_fonts_url() {
 }
 
 /**
+ * Default lines for the hero typing effect, one per line.
+ *
+ * @return string Translated default lines separated by new lines.
+ */
+function stackwise_get_default_typing_text() {
+	return implode(
+		"\n",
+		array(
+			__( 'Full Stack Developer', 'stackwise' ),
+			__( 'Frontend Engineer', 'stackwise' ),
+			__( 'Backend Developer', 'stackwise' ),
+			__( 'UI/UX Enthusiast', 'stackwise' ),
+		)
+	);
+}
+
+/**
  * Get typing effect strings from customizer
  *
  * @return array Array of strings for typing effect
  */
 function stackwise_get_typing_strings() {
-	$strings = get_theme_mod( 'stackwise_hero_typing_text', "Full Stack Developer\nFrontend Engineer\nBackend Developer\nUI/UX Enthusiast" );
+	$strings = get_theme_mod( 'stackwise_hero_typing_text', stackwise_get_default_typing_text() );
 	return array_map( 'trim', explode( "\n", $strings ) );
 }
 
@@ -499,16 +540,3 @@ function stackwise_excerpt_more( $more ) {
 	return '&hellip;';
 }
 add_filter( 'excerpt_more', 'stackwise_excerpt_more' );
-
-/**
- * Enqueue block editor assets
- */
-function stackwise_block_editor_assets() {
-	wp_enqueue_style(
-		'stackwise-editor-style',
-		STACKWISE_URI . '/assets/css/editor-style.css',
-		array(),
-		STACKWISE_VERSION
-	);
-}
-add_action( 'enqueue_block_editor_assets', 'stackwise_block_editor_assets' );

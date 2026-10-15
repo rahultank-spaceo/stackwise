@@ -15,9 +15,19 @@
  * @since 1.2.0
  */
 
-$stackwise_section_page = isset( $args['page_id'] ) ? get_post( absint( $args['page_id'] ) ) : null;
+$stackwise_page_id = isset( $args['page_id'] ) ? absint( $args['page_id'] ) : 0;
 
-if ( ! $stackwise_section_page || 'page' !== $stackwise_section_page->post_type || 'publish' !== $stackwise_section_page->post_status || post_password_required( $stackwise_section_page ) ) {
+// No page chosen: hide the section. get_post( 0 ) would return the current global post.
+if ( ! $stackwise_page_id ) {
+	return;
+}
+
+$stackwise_section_page = get_post( $stackwise_page_id );
+
+// Starter content pages stay auto-drafts until the Customizer changes are published.
+$stackwise_allowed_statuses = is_customize_preview() ? array( 'publish', 'auto-draft' ) : array( 'publish' );
+
+if ( ! $stackwise_section_page || 'page' !== $stackwise_section_page->post_type || ! in_array( $stackwise_section_page->post_status, $stackwise_allowed_statuses, true ) || post_password_required( $stackwise_section_page ) ) {
 	return;
 }
 
@@ -53,7 +63,7 @@ setup_postdata( $post );
 						?>
 						<div class="sw-fp-contact-links">
 							<a class="sw-btn sw-btn-secondary" href="<?php echo esc_url( 'mailto:' . antispambot( $stackwise_contact_email ) ); ?>">
-								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"></rect><polyline points="3 7 12 13 21 7"></polyline></svg>
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10"></path><path d="M3 7l9 6l9 -6"></path></svg>
 								<?php echo esc_html( antispambot( $stackwise_contact_email ) ); ?>
 							</a>
 						</div>

@@ -483,21 +483,21 @@
     color: var(--sw-color-bg-primary);
 }
 
-/* Button: Outline */
-.wp-block-button.is-style-sw-outline .wp-block-button__link {
+/* Button: Outline Accent (stackwise-outline) */
+.wp-block-button.is-style-stackwise-outline .wp-block-button__link {
     border: 1px solid currentColor;
     background-color: transparent;
     color: var(--sw-color-accent);
 }
 
-.wp-block-button.is-style-sw-outline .wp-block-button__link:hover,
-.wp-block-button.is-style-sw-outline .wp-block-button__link:focus {
+.wp-block-button.is-style-stackwise-outline .wp-block-button__link:hover,
+.wp-block-button.is-style-stackwise-outline .wp-block-button__link:focus {
     background-color: var(--sw-color-bg-secondary);
     color: var(--sw-color-accent);
 }
 
 /* Paragraph: Terminal */
-p.is-style-sw-terminal {
+p.is-style-stackwise-terminal {
     padding: 0.5em 1em;
     border-left: 3px solid var(--sw-color-accent);
     border-radius: var(--sw-radius-sm);
@@ -508,7 +508,7 @@ p.is-style-sw-terminal {
 }
 
 /* Group: Card */
-.wp-block-group.is-style-sw-card {
+.wp-block-group.is-style-stackwise-card {
     padding: var(--sw-spacing-lg);
     border: 1px solid var(--sw-color-border);
     border-radius: var(--sw-radius-lg);
@@ -516,7 +516,7 @@ p.is-style-sw-terminal {
 }
 
 /* Quote: Accent Border */
-.wp-block-quote.is-style-sw-accent {
+.wp-block-quote.is-style-stackwise-accent {
     padding: var(--sw-spacing-md) var(--sw-spacing-lg);
     border-left: 4px solid var(--sw-color-accent);
     border-radius: 0 var(--sw-radius-md) var(--sw-radius-md) 0;
@@ -524,7 +524,7 @@ p.is-style-sw-terminal {
     font-size: var(--sw-font-size-lg);
 }
 
-.wp-block-quote.is-style-sw-accent cite {
+.wp-block-quote.is-style-stackwise-accent cite {
     font-size: var(--sw-font-size-sm);
     color: var(--sw-color-text-muted);
 }

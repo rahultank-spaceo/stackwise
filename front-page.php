@@ -20,7 +20,7 @@ if ( 'page' !== get_option( 'show_on_front' ) ) {
 get_header();
 ?>
 
-<main id="primary" class="site-main sw-front-page" role="main">
+<main id="primary" class="site-main sw-front-page" role="main" tabindex="-1">
 
 	<?php
 	if ( get_theme_mod( 'stackwise_show_hero', true ) ) :

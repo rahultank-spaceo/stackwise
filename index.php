@@ -15,7 +15,7 @@
 get_header();
 ?>
 
-<main id="primary" class="site-main" role="main">
+<main id="primary" class="site-main" role="main" tabindex="-1">
 	<div class="sw-container">
 		<?php get_template_part( 'template-parts/archive-header' ); ?>
 
