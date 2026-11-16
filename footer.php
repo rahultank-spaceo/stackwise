@@ -26,7 +26,7 @@
 				<div class="sw-footer-top">
 					<div class="sw-footer-brand">
 						<p class="sw-footer-site-title">
-							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
+							<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></a>
 						</p>
 						<?php
 						$stackwise_footer_tagline = get_bloginfo( 'description', 'display' );

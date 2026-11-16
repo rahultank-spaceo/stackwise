@@ -572,7 +572,7 @@ add_action( 'customize_register', 'stackwise_customize_register' );
  * @return void
  */
 function stackwise_customize_partial_blogname() {
-	bloginfo( 'name' );
+	echo esc_html( get_bloginfo( 'name' ) );
 }
 
 /**
@@ -581,7 +581,7 @@ function stackwise_customize_partial_blogname() {
  * @return void
  */
 function stackwise_customize_partial_blogdescription() {
-	bloginfo( 'description' );
+	echo esc_html( get_bloginfo( 'description' ) );
 }
 
 /**

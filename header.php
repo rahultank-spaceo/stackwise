@@ -37,7 +37,7 @@
 				<?php // The page's own h1 is in the content area, so the site title is a paragraph. ?>
 				<p class="site-title">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-						<span class="sw-bracket" aria-hidden="true">&lt;</span><?php bloginfo( 'name' ); ?><span class="sw-bracket" aria-hidden="true">/&gt;</span>
+						<span class="sw-bracket" aria-hidden="true">&lt;</span><?php echo esc_html( get_bloginfo( 'name' ) ); ?><span class="sw-bracket" aria-hidden="true">/&gt;</span>
 					</a>
 				</p>
 			<?php endif; ?>

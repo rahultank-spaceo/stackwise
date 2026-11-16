@@ -1,6 +1,6 @@
 === Stackwise ===
 Contributors: rahultank
-Requires at least: 6.0
+Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
 License: GPLv2 or later
@@ -102,6 +102,11 @@ the stackwise_homepage_* actions from a child theme or plugin.
 Yes. Create a standard WordPress child theme using Stackwise as the Template.
 
 == Changelog ==
+
+= 1.2.2 =
+* Changed: Requires at least is now WordPress 6.4, as the theme uses wp_print_inline_script_tag().
+* Added: Theme URI.
+* Fixed: the site name and tagline are escaped in the header, footer and Customizer preview.
 
 = 1.2.1 =
 * Fixed: keyboard focus stays inside the open mobile menu.
