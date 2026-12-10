@@ -1,8 +1,9 @@
 === Stackwise ===
 Contributors: rahultank
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
+Stable tag: 1.2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +103,14 @@ the stackwise_homepage_* actions from a child theme or plugin.
 Yes. Create a standard WordPress child theme using Stackwise as the Template.
 
 == Changelog ==
+
+= 1.2.4 =
+* Changed: the theme screenshot now uses placeholder text.
+
+= 1.2.3 =
+* Added: Stable tag in readme.txt.
+* Fixed: the post page links (Pages: 1 2) now clear floated images instead of sitting beside them.
+* Changed: Tested up to 7.2.
 
 = 1.2.2 =
 * Changed: Requires at least is now WordPress 6.4, as the theme uses wp_print_inline_script_tag().

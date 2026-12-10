@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Define theme constants
  */
-define( 'STACKWISE_VERSION', '1.2.2' );
+define( 'STACKWISE_VERSION', '1.2.4' );
 define( 'STACKWISE_DIR', get_template_directory() );
 define( 'STACKWISE_URI', get_template_directory_uri() );
 
